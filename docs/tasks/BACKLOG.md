@@ -1,6 +1,6 @@
 # AyurSetu Engineering Backlog
 
-This backlog organizes all **171 tasks** across business domains for sprint planning.
+This backlog organizes all **179 tasks** across business domains for sprint planning.
 
 ---
 
@@ -97,14 +97,22 @@ This backlog organizes all **171 tasks** across business domains for sprint plan
 
 | Task ID | Title | Priority | Dependencies | Document |
 |---|---|---|---|---|
-| **AYU-REQ-001** | Product Requirements Document (PRD) | `CRITICAL` | Project initialization and stakeholder alignment | [PHASE-01-REQUIREMENTS.md](../phases/PHASE-01-REQUIREMENTS.md) |
-| **AYU-REQ-002** | Software Requirements Specification (SRS) | `CRITICAL` | AYU-REQ-001 | [PHASE-01-REQUIREMENTS.md](../phases/PHASE-01-REQUIREMENTS.md) |
-| **AYU-REQ-003** | Project Scope & Domain Boundary Definition | `HIGH` | AYU-REQ-001 | [PHASE-01-REQUIREMENTS.md](../phases/PHASE-01-REQUIREMENTS.md) |
-| **AYU-REQ-004** | Functional Requirements Specification | `CRITICAL` | AYU-REQ-001, AYU-REQ-002 | [PHASE-01-REQUIREMENTS.md](../phases/PHASE-01-REQUIREMENTS.md) |
-| **AYU-REQ-005** | Non-Functional & Regulatory Compliance Requirements | `HIGH` | AYU-REQ-002 | [PHASE-01-REQUIREMENTS.md](../phases/PHASE-01-REQUIREMENTS.md) |
-| **AYU-REQ-006** | MVP Scope & Release Cadence Definition | `HIGH` | AYU-REQ-003, AYU-REQ-004 | [PHASE-01-REQUIREMENTS.md](../phases/PHASE-01-REQUIREMENTS.md) |
-| **AYU-REQ-007** | Feature Dependency & Inter-Domain Matrix | `HIGH` | AYU-REQ-004 | [PHASE-01-REQUIREMENTS.md](../phases/PHASE-01-REQUIREMENTS.md) |
-| **AYU-REQ-008** | Requirements Verification & Acceptance Criteria | `MEDIUM` | AYU-REQ-004, AYU-REQ-005 | [PHASE-01-REQUIREMENTS.md](../phases/PHASE-01-REQUIREMENTS.md) |
+| **AYU-REQ-001** | PRD – Platform Vision, User Personas & Strategic Objectives | `CRITICAL` | Stakeholder alignment and project initiation | [PHASE-01-REQUIREMENTS.md](../phases/PHASE-01-REQUIREMENTS.md) |
+| **AYU-REQ-002** | PRD – Regulatory Consultancy Platform Domain | `CRITICAL` | AYU-REQ-001 | [PHASE-01-REQUIREMENTS.md](../phases/PHASE-01-REQUIREMENTS.md) |
+| **AYU-REQ-003** | PRD – B2B & B2C Marketplace Platform Domain | `CRITICAL` | AYU-REQ-001 | [PHASE-01-REQUIREMENTS.md](../phases/PHASE-01-REQUIREMENTS.md) |
+| **AYU-REQ-004** | PRD – Admin & Operations Governance Domain | `HIGH` | AYU-REQ-002, AYU-REQ-003 | [PHASE-01-REQUIREMENTS.md](../phases/PHASE-01-REQUIREMENTS.md) |
+| **AYU-REQ-005** | SRS – System Boundaries, Context Diagrams & External Interfaces | `CRITICAL` | AYU-REQ-001, AYU-REQ-002, AYU-REQ-003, AYU-REQ-004 | [PHASE-01-REQUIREMENTS.md](../phases/PHASE-01-REQUIREMENTS.md) |
+| **AYU-REQ-006** | SRS – Data Flow & Information Architecture | `HIGH` | AYU-REQ-005 | [PHASE-01-REQUIREMENTS.md](../phases/PHASE-01-REQUIREMENTS.md) |
+| **AYU-REQ-007** | Project Scope Definition & In-Scope / Out-of-Scope Demarcation | `HIGH` | AYU-REQ-001 | [PHASE-01-REQUIREMENTS.md](../phases/PHASE-01-REQUIREMENTS.md) |
+| **AYU-REQ-008** | Functional Requirements – Regulatory Consultancy Domain | `CRITICAL` | AYU-REQ-002 | [PHASE-01-REQUIREMENTS.md](../phases/PHASE-01-REQUIREMENTS.md) |
+| **AYU-REQ-009** | Functional Requirements – Marketplace & Commerce Domain | `CRITICAL` | AYU-REQ-003 | [PHASE-01-REQUIREMENTS.md](../phases/PHASE-01-REQUIREMENTS.md) |
+| **AYU-REQ-010** | Functional Requirements – Admin & Cross-Cutting Domain | `HIGH` | AYU-REQ-004 | [PHASE-01-REQUIREMENTS.md](../phases/PHASE-01-REQUIREMENTS.md) |
+| **AYU-REQ-011** | Non-Functional Requirements – Performance, Scalability & Availability | `HIGH` | AYU-REQ-005 | [PHASE-01-REQUIREMENTS.md](../phases/PHASE-01-REQUIREMENTS.md) |
+| **AYU-REQ-012** | Statutory AYUSH Regulatory Compliance Specifications | `CRITICAL` | AYU-REQ-002, AYU-REQ-003 | [PHASE-01-REQUIREMENTS.md](../phases/PHASE-01-REQUIREMENTS.md) |
+| **AYU-REQ-013** | Security, Privacy & DPDPA Compliance Specifications | `CRITICAL` | AYU-REQ-005 | [PHASE-01-REQUIREMENTS.md](../phases/PHASE-01-REQUIREMENTS.md) |
+| **AYU-REQ-014** | MVP Scope Definition & Release Gate Criteria | `HIGH` | AYU-REQ-007, AYU-REQ-008, AYU-REQ-009, AYU-REQ-010 | [PHASE-01-REQUIREMENTS.md](../phases/PHASE-01-REQUIREMENTS.md) |
+| **AYU-REQ-015** | Feature Dependency & Inter-Domain Matrix | `HIGH` | AYU-REQ-008, AYU-REQ-009, AYU-REQ-010 | [PHASE-01-REQUIREMENTS.md](../phases/PHASE-01-REQUIREMENTS.md) |
+| **AYU-REQ-016** | Requirements Traceability Matrix (RTM) & Acceptance Verification | `MEDIUM` | AYU-REQ-008, AYU-REQ-009, AYU-REQ-010, AYU-REQ-011 | [PHASE-01-REQUIREMENTS.md](../phases/PHASE-01-REQUIREMENTS.md) |
 | **AYU-ROLE-001** | Identify All Platform Users & Archetypes | `CRITICAL` | AYU-REQ-001 | [PHASE-02-ROLES-AND-USER-JOURNEYS.md](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) |
 | **AYU-ROLE-002** | Define Platform-Level Administrative Roles | `CRITICAL` | AYU-ROLE-001 | [PHASE-02-ROLES-AND-USER-JOURNEYS.md](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) |
 | **AYU-ROLE-003** | Define Organization-Level Roles & Tenant Hierarchy | `CRITICAL` | AYU-ROLE-001 | [PHASE-02-ROLES-AND-USER-JOURNEYS.md](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) |

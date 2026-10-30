@@ -1,20 +1,28 @@
 # AyurSetu Global Task Tracker
 
-**Total Tasks:** 171  
+**Total Tasks:** 179  
 **Status Legend:** `BACKLOG` | `READY` | `IN_PROGRESS` | `BLOCKED` | `IN_REVIEW` | `TESTING` | `COMPLETED`  
 
 ---
 
 | Task ID | Task Title | Phase | Priority | Status | Primary Area | Dependencies |
 |---|---|---|---|---|---|---|
-| **AYU-REQ-001** | Product Requirements Document (PRD) | Phase 01 | `CRITICAL` | `BACKLOG` | DOCUMENTATION | Project initialization and stakeholder alignment |
-| **AYU-REQ-002** | Software Requirements Specification (SRS) | Phase 01 | `CRITICAL` | `BACKLOG` | DOCUMENTATION | AYU-REQ-001 |
-| **AYU-REQ-003** | Project Scope & Domain Boundary Definition | Phase 01 | `HIGH` | `BACKLOG` | DOCUMENTATION | AYU-REQ-001 |
-| **AYU-REQ-004** | Functional Requirements Specification | Phase 01 | `CRITICAL` | `BACKLOG` | DOCUMENTATION | AYU-REQ-001, AYU-REQ-002 |
-| **AYU-REQ-005** | Non-Functional & Regulatory Compliance Requirements | Phase 01 | `HIGH` | `BACKLOG` | DOCUMENTATION | AYU-REQ-002 |
-| **AYU-REQ-006** | MVP Scope & Release Cadence Definition | Phase 01 | `HIGH` | `BACKLOG` | DOCUMENTATION | AYU-REQ-003, AYU-REQ-004 |
-| **AYU-REQ-007** | Feature Dependency & Inter-Domain Matrix | Phase 01 | `HIGH` | `BACKLOG` | DOCUMENTATION | AYU-REQ-004 |
-| **AYU-REQ-008** | Requirements Verification & Acceptance Criteria | Phase 01 | `MEDIUM` | `BACKLOG` | DOCUMENTATION | AYU-REQ-004, AYU-REQ-005 |
+| **AYU-REQ-001** | PRD – Platform Vision, User Personas & Strategic Objectives | Phase 01 | `CRITICAL` | `BACKLOG` | DOCUMENTATION | Stakeholder alignment and project initiation |
+| **AYU-REQ-002** | PRD – Regulatory Consultancy Platform Domain | Phase 01 | `CRITICAL` | `BACKLOG` | DOCUMENTATION | AYU-REQ-001 |
+| **AYU-REQ-003** | PRD – B2B & B2C Marketplace Platform Domain | Phase 01 | `CRITICAL` | `BACKLOG` | DOCUMENTATION | AYU-REQ-001 |
+| **AYU-REQ-004** | PRD – Admin & Operations Governance Domain | Phase 01 | `HIGH` | `BACKLOG` | DOCUMENTATION | AYU-REQ-002, AYU-REQ-003 |
+| **AYU-REQ-005** | SRS – System Boundaries, Context Diagrams & External Interfaces | Phase 01 | `CRITICAL` | `BACKLOG` | ARCHITECTURE | AYU-REQ-001, AYU-REQ-002, AYU-REQ-003, AYU-REQ-004 |
+| **AYU-REQ-006** | SRS – Data Flow & Information Architecture | Phase 01 | `HIGH` | `BACKLOG` | ARCHITECTURE | AYU-REQ-005 |
+| **AYU-REQ-007** | Project Scope Definition & In-Scope / Out-of-Scope Demarcation | Phase 01 | `HIGH` | `BACKLOG` | DOCUMENTATION | AYU-REQ-001 |
+| **AYU-REQ-008** | Functional Requirements – Regulatory Consultancy Domain | Phase 01 | `CRITICAL` | `BACKLOG` | DOCUMENTATION | AYU-REQ-002 |
+| **AYU-REQ-009** | Functional Requirements – Marketplace & Commerce Domain | Phase 01 | `CRITICAL` | `BACKLOG` | DOCUMENTATION | AYU-REQ-003 |
+| **AYU-REQ-010** | Functional Requirements – Admin & Cross-Cutting Domain | Phase 01 | `HIGH` | `BACKLOG` | DOCUMENTATION | AYU-REQ-004 |
+| **AYU-REQ-011** | Non-Functional Requirements – Performance, Scalability & Availability | Phase 01 | `HIGH` | `BACKLOG` | DOCUMENTATION | AYU-REQ-005 |
+| **AYU-REQ-012** | Statutory AYUSH Regulatory Compliance Specifications | Phase 01 | `CRITICAL` | `BACKLOG` | DOCUMENTATION | AYU-REQ-002, AYU-REQ-003 |
+| **AYU-REQ-013** | Security, Privacy & DPDPA Compliance Specifications | Phase 01 | `CRITICAL` | `BACKLOG` | DOCUMENTATION | AYU-REQ-005 |
+| **AYU-REQ-014** | MVP Scope Definition & Release Gate Criteria | Phase 01 | `HIGH` | `BACKLOG` | DOCUMENTATION | AYU-REQ-007, AYU-REQ-008, AYU-REQ-009, AYU-REQ-010 |
+| **AYU-REQ-015** | Feature Dependency & Inter-Domain Matrix | Phase 01 | `HIGH` | `BACKLOG` | DOCUMENTATION | AYU-REQ-008, AYU-REQ-009, AYU-REQ-010 |
+| **AYU-REQ-016** | Requirements Traceability Matrix (RTM) & Acceptance Verification | Phase 01 | `MEDIUM` | `BACKLOG` | DOCUMENTATION | AYU-REQ-008, AYU-REQ-009, AYU-REQ-010, AYU-REQ-011 |
 | **AYU-ROLE-001** | Identify All Platform Users & Archetypes | Phase 02 | `CRITICAL` | `BACKLOG` | DOCUMENTATION | AYU-REQ-001 |
 | **AYU-ROLE-002** | Define Platform-Level Administrative Roles | Phase 02 | `CRITICAL` | `BACKLOG` | ARCHITECTURE | AYU-ROLE-001 |
 | **AYU-ROLE-003** | Define Organization-Level Roles & Tenant Hierarchy | Phase 02 | `CRITICAL` | `BACKLOG` | ARCHITECTURE | AYU-ROLE-001 |

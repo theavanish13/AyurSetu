@@ -2,8 +2,8 @@
 
 **Product:** AyurSetu – AYUSH Regulatory Consultancy & Marketplace  
 **Total Phases:** 17  
-**Total Tasks:** 171  
-**Total Subtasks:** 688  
+**Total Tasks:** 179  
+**Total Subtasks:** 750  
 **Status:** All tasks initialized in BACKLOG (Phase 01-17)  
 
 ---
@@ -12,7 +12,7 @@
 
 | Phase | Title | Total Tasks | Total Subtasks | Document Link | Focus Areas |
 |---|---|---|---|---|---|
-| Phase 01 | Project Requirements & Technical Documentation | 8 | 31 | [PHASE-01](../phases/PHASE-01-REQUIREMENTS.md) | DOCUMENTATION |
+| Phase 01 | Project Requirements & Technical Documentation | 16 | 93 | [PHASE-01](../phases/PHASE-01-REQUIREMENTS.md) | DOCUMENTATION, ARCHITECTURE |
 | Phase 02 | User Roles, Permissions & User Journeys | 14 | 55 | [PHASE-02](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) | DOCUMENTATION, ARCHITECTURE |
 | Phase 03 | System Architecture Design | 12 | 40 | [PHASE-03](../phases/PHASE-03-SYSTEM-ARCHITECTURE.md) | ARCHITECTURE |
 | Phase 04 | Database Architecture & Prisma Schema | 11 | 40 | [PHASE-04](../phases/PHASE-04-DATABASE-DESIGN.md) | DATABASE, DOCUMENTATION, DEVOPS |
@@ -36,12 +36,12 @@
 
 | Development Area | Total Subtasks | Distribution Percentage |
 |---|---|---|
-| **BACKEND** | 151 | 21.9% |
-| **FRONTEND** | 149 | 21.7% |
-| **TESTING** | 118 | 17.2% |
-| **INTEGRATION** | 79 | 11.5% |
-| **DOCUMENTATION** | 75 | 10.9% |
-| **ARCHITECTURE** | 59 | 8.6% |
-| **DATABASE** | 38 | 5.5% |
-| **DEVOPS** | 19 | 2.8% |
-| **TOTAL** | **688** | **100.0%** |
+| **BACKEND** | 151 | 20.1% |
+| **FRONTEND** | 149 | 19.9% |
+| **TESTING** | 118 | 15.7% |
+| **INTEGRATION** | 79 | 10.5% |
+| **DOCUMENTATION** | 125 | 16.7% |
+| **ARCHITECTURE** | 71 | 9.5% |
+| **DATABASE** | 38 | 5.1% |
+| **DEVOPS** | 19 | 2.5% |
+| **TOTAL** | **750** | **100.0%** |

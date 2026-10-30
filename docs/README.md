@@ -36,7 +36,7 @@ docs/
 │   └── PHASE-17-DEPLOYMENT-PREPARATION.md
 │
 ├── tasks/                                 # Global tracking and backlog registers
-│   ├── TASK-TRACKER.md                    # Complete tabular register of all 171 tasks
+│   ├── TASK-TRACKER.md                    # Complete tabular register of all 179 tasks
 │   ├── BACKLOG.md                         # Task backlog grouped by business domain
 │   └── BLOCKED-TASKS.md                   # Blocker escalation and resolution register
 │
@@ -60,14 +60,14 @@ docs/
 | Metric | Count | Details |
 |---|---|---|
 | **Development Phases** | **17** | Requirements through Deployment Readiness |
-| **Engineering Tasks** | **171** | Granular, self-contained actionable units |
-| **Granular Subtasks** | **688** | Technical activities with defined areas |
+| **Engineering Tasks** | **179** | Granular, self-contained actionable units |
+| **Granular Subtasks** | **750** | Technical activities with defined areas |
 | **Backend Subtasks** | **151** | Models, controllers, services, queries |
 | **Frontend Subtasks** | **149** | App router layouts, screens, forms, tables |
 | **Integration Subtasks** | **79** | API client connections, contract checks |
 | **Testing Subtasks** | **118** | Unit, integration, security, and stress tests |
-| **Architecture & Database** | **97** | HLD, LLD, ERD, indexing, multi-tenancy |
-| **DevOps & Standards** | **94** | Pipelines, Nginx, SSL, runbooks, specifications |
+| **Architecture & Database** | **109** | HLD, LLD, ERD, indexing, multi-tenancy |
+| **DevOps & Standards** | **144** | Pipelines, Nginx, SSL, runbooks, specifications |
 
 ---
 

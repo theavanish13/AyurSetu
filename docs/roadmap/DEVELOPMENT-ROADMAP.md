@@ -4,8 +4,8 @@
 **Architecture:** Modular Monolith inside npm Workspaces Monorepo  
 **Stack:** Next.js 16+, NestJS, PostgreSQL 16+, Prisma ORM, Tailwind CSS 4, shadcn/ui, TypeScript  
 **Total Development Phases:** 17  
-**Total Engineering Tasks:** 171  
-**Total Granular Subtasks:** 688  
+**Total Engineering Tasks:** 179  
+**Total Granular Subtasks:** 750  
 
 ---
 
@@ -25,7 +25,7 @@
 
 | Phase | Title | Code Prefix | Tasks | Subtasks | Status | Link |
 |---|---|---|---|---|---|---|
-| Phase 01 | Project Requirements & Technical Documentation | `AYU-REQ` | 8 | 31 | BACKLOG | [View Phase](../phases/PHASE-01-REQUIREMENTS.md) |
+| Phase 01 | Project Requirements & Technical Documentation | `AYU-REQ` | 16 | 93 | BACKLOG | [View Phase](../phases/PHASE-01-REQUIREMENTS.md) |
 | Phase 02 | User Roles, Permissions & User Journeys | `AYU-ROLE` | 14 | 55 | BACKLOG | [View Phase](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) |
 | Phase 03 | System Architecture Design | `AYU-ARCH` | 12 | 40 | BACKLOG | [View Phase](../phases/PHASE-03-SYSTEM-ARCHITECTURE.md) |
 | Phase 04 | Database Architecture & Prisma Schema | `AYU-DB` | 11 | 40 | BACKLOG | [View Phase](../phases/PHASE-04-DATABASE-DESIGN.md) |
@@ -48,16 +48,16 @@
 ## 3. Subtask Breakdown by Technical Area
 
 ```
-Backend Activities:       151 subtasks (21.9%)
-Frontend Activities:      149 subtasks (21.7%)
-Testing & QA:             118 subtasks (17.2%)
-Integration & Contracts:  79 subtasks (11.5%)
-Architecture & Design:    59 subtasks (8.6%)
-Database & Migrations:    38 subtasks (5.5%)
-Documentation & Specs:    75 subtasks (10.9%)
-DevOps & Deployment:      19 subtasks (2.8%)
+Backend Activities:       151 subtasks (20.1%)
+Frontend Activities:      149 subtasks (19.9%)
+Testing & QA:             118 subtasks (15.7%)
+Integration & Contracts:  79 subtasks (10.5%)
+Architecture & Design:    71 subtasks (9.5%)
+Database & Migrations:    38 subtasks (5.1%)
+Documentation & Specs:    125 subtasks (16.7%)
+DevOps & Deployment:      19 subtasks (2.5%)
 -------------------------------------------------------------
-Total Engineering Units:  688 subtasks (100.0%)
+Total Engineering Units:  750 subtasks (100.0%)
 ```
 
 ---
