@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { Card, CardHeader, CardTitle, CardContent, Badge } from "@ayursetu/ui";
+import Link from 'next/link';
+import { Card, CardHeader, CardTitle, CardContent, Badge } from '@ayursetu/ui';
 import {
   Users,
   Building2,
@@ -14,25 +14,20 @@ import {
   TrendingUp,
   AlertTriangle,
   Store,
-  Layers,
-} from "lucide-react";
+  Layers
+} from 'lucide-react';
 
 export default function AdminDashboardPage() {
   const navItems = [
-    { name: "Dashboard", icon: TrendingUp, href: "/", active: true },
-    { name: "Users", icon: Users, href: "/users" },
-    { name: "Organizations", icon: Building2, href: "/organizations" },
-    {
-      name: "Manufacturers",
-      icon: ShieldCheck,
-      href: "/manufacturers",
-      count: 4,
-    },
-    { name: "Distributors", icon: Store, href: "/distributors" },
-    { name: "Products", icon: PackageCheck, href: "/products", count: 12 },
-    { name: "Regulatory", icon: FileText, href: "/regulatory", count: 7 },
-    { name: "Consultancy", icon: Briefcase, href: "/consultancy" },
-    { name: "Settings", icon: Settings, href: "/settings" },
+    { name: 'Dashboard', icon: TrendingUp, href: '/', active: true },
+    { name: 'Users', icon: Users, href: '/users' },
+    { name: 'Organizations', icon: Building2, href: '/organizations' },
+    { name: 'Manufacturers', icon: ShieldCheck, href: '/manufacturers', count: 4 },
+    { name: 'Distributors', icon: Store, href: '/distributors' },
+    { name: 'Products', icon: PackageCheck, href: '/products', count: 12 },
+    { name: 'Regulatory', icon: FileText, href: '/regulatory', count: 7 },
+    { name: 'Consultancy', icon: Briefcase, href: '/consultancy' },
+    { name: 'Settings', icon: Settings, href: '/settings' },
   ];
 
   return (
@@ -44,9 +39,7 @@ export default function AdminDashboardPage() {
             AS
           </div>
           <div>
-            <div className="text-base font-bold text-slate-900 leading-none">
-              AyurSetu
-            </div>
+            <div className="text-base font-bold text-slate-900 leading-none">AyurSetu</div>
             <div className="text-xs text-slate-500 mt-1">Admin Dashboard</div>
           </div>
         </div>
@@ -58,14 +51,12 @@ export default function AdminDashboardPage() {
               href={item.href}
               className={`flex items-center justify-between px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
                 item.active
-                  ? "bg-emerald-50 text-emerald-900 font-semibold"
-                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                  ? 'bg-emerald-50 text-emerald-900 font-semibold'
+                  : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
               }`}
             >
               <div className="flex items-center gap-3">
-                <item.icon
-                  className={`h-4 w-4 ${item.active ? "text-emerald-700" : "text-slate-400"}`}
-                />
+                <item.icon className={`h-4 w-4 ${item.active ? 'text-emerald-700' : 'text-slate-400'}`} />
                 <span>{item.name}</span>
               </div>
               {item.count && (
@@ -114,12 +105,8 @@ export default function AdminDashboardPage() {
                 AD
               </div>
               <div className="text-sm">
-                <div className="font-medium text-slate-800 leading-none">
-                  Super Administrator
-                </div>
-                <div className="text-xs text-slate-400 mt-0.5">
-                  admin@ayursetu.internal
-                </div>
+                <div className="font-medium text-slate-800 leading-none">Super Administrator</div>
+                <div className="text-xs text-slate-400 mt-0.5">admin@ayursetu.internal</div>
               </div>
             </div>
           </div>
@@ -128,12 +115,9 @@ export default function AdminDashboardPage() {
         {/* Dashboard Body */}
         <main className="flex-1 p-8 overflow-y-auto">
           <div className="mb-8">
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-              Operations & Compliance Dashboard
-            </h1>
+            <h1 className="text-2xl font-bold tracking-tight text-slate-900">Operations & Compliance Dashboard</h1>
             <p className="text-sm text-slate-500 mt-1">
-              Centralized monitoring of regulatory cases, organization
-              onboarding, and product moderation.
+              Centralized monitoring of regulatory cases, organization onboarding, and product moderation.
             </p>
           </div>
 
@@ -141,9 +125,7 @@ export default function AdminDashboardPage() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
             <Card>
               <CardHeader className="flex flex-row items-center justify-between pb-2">
-                <CardTitle className="text-sm font-medium text-slate-500">
-                  Active Regulatory Cases
-                </CardTitle>
+                <CardTitle className="text-sm font-medium text-slate-500">Active Regulatory Cases</CardTitle>
                 <FileText className="h-4 w-4 text-slate-400" />
               </CardHeader>
               <CardContent>
@@ -156,47 +138,36 @@ export default function AdminDashboardPage() {
 
             <Card>
               <CardHeader className="flex flex-row items-center justify-between pb-2">
-                <CardTitle className="text-sm font-medium text-slate-500">
-                  Pending Verification
-                </CardTitle>
+                <CardTitle className="text-sm font-medium text-slate-500">Pending Verification</CardTitle>
                 <Building2 className="h-4 w-4 text-slate-400" />
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold text-amber-700">4</div>
                 <p className="text-xs text-amber-600 mt-1 flex items-center gap-1">
-                  <Clock className="h-3 w-3" /> Requires statutory document
-                  review
+                  <Clock className="h-3 w-3" /> Requires statutory document review
                 </p>
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader className="flex flex-row items-center justify-between pb-2">
-                <CardTitle className="text-sm font-medium text-slate-500">
-                  Product Moderation Queue
-                </CardTitle>
+                <CardTitle className="text-sm font-medium text-slate-500">Product Moderation Queue</CardTitle>
                 <PackageCheck className="h-4 w-4 text-slate-400" />
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold text-slate-900">12</div>
-                <p className="text-xs text-slate-500 mt-1">
-                  AYUSH labelling & claims check
-                </p>
+                <p className="text-xs text-slate-500 mt-1">AYUSH labelling & claims check</p>
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader className="flex flex-row items-center justify-between pb-2">
-                <CardTitle className="text-sm font-medium text-slate-500">
-                  Verified Organizations
-                </CardTitle>
+                <CardTitle className="text-sm font-medium text-slate-500">Verified Organizations</CardTitle>
                 <Layers className="h-4 w-4 text-slate-400" />
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold text-emerald-800">48</div>
-                <p className="text-xs text-emerald-600 mt-1">
-                  Manufacturers & Distributors
-                </p>
+                <p className="text-xs text-emerald-600 mt-1">Manufacturers & Distributors</p>
               </CardContent>
             </Card>
           </div>
@@ -204,12 +175,8 @@ export default function AdminDashboardPage() {
           {/* Action Queue */}
           <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-base font-semibold text-slate-900">
-                Priority Verification Queue
-              </h2>
-              <span className="text-xs text-slate-500">
-                Auto-refresh every 60s
-              </span>
+              <h2 className="text-base font-semibold text-slate-900">Priority Verification Queue</h2>
+              <span className="text-xs text-slate-500">Auto-refresh every 60s</span>
             </div>
             <div className="space-y-3">
               <div className="flex items-center justify-between p-3 rounded-lg border border-slate-100 bg-slate-50/50">
@@ -217,12 +184,9 @@ export default function AdminDashboardPage() {
                   <AlertTriangle className="h-5 w-5 text-amber-600" />
                   <div>
                     <div className="text-sm font-medium text-slate-800">
-                      Vaidya Herbal Labs Pvt Ltd – Manufacturing Licence Renewal
-                      (Form 25D)
+                      Vaidya Herbal Labs Pvt Ltd – Manufacturing Licence Renewal (Form 25D)
                     </div>
-                    <div className="text-xs text-slate-500">
-                      Submitted 2 hours ago • State: Gujarat
-                    </div>
+                    <div className="text-xs text-slate-500">Submitted 2 hours ago • State: Gujarat</div>
                   </div>
                 </div>
                 <Badge variant="warning">Under Verification</Badge>
@@ -233,12 +197,9 @@ export default function AdminDashboardPage() {
                   <ShieldCheck className="h-5 w-5 text-emerald-600" />
                   <div>
                     <div className="text-sm font-medium text-slate-800">
-                      AyurGlow Organic Cosmetics – Proprietary Formulation Claim
-                      Verification
+                      AyurGlow Organic Cosmetics – Proprietary Formulation Claim Verification
                     </div>
-                    <div className="text-xs text-slate-500">
-                      Submitted yesterday • State: Maharashtra
-                    </div>
+                    <div className="text-xs text-slate-500">Submitted yesterday • State: Maharashtra</div>
                   </div>
                 </div>
                 <Badge variant="secondary">Assigned to Consultant</Badge>

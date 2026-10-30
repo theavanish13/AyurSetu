@@ -6,10 +6,10 @@
 
 ## 1. Technology Stack
 
-- **Frontend**: Next.js 16+ (App Router), React 19, TypeScript, Tailwind CSS 4, shadcn/ui, Lucide React
-- **Backend**: NestJS, Node.js LTS, TypeScript, REST API (`/api/v1`), Swagger / OpenAPI, Class Validator, Helmet
-- **Database & ORM**: PostgreSQL 16+, Prisma ORM
-- **Monorepo Engine**: npm Workspaces + Turborepo
+* **Frontend**: Next.js 16+ (App Router), React 19, TypeScript, Tailwind CSS 4, shadcn/ui, Lucide React
+* **Backend**: NestJS, Node.js LTS, TypeScript, REST API (`/api/v1`), Swagger / OpenAPI, Class Validator, Helmet
+* **Database & ORM**: PostgreSQL 16+, Prisma ORM
+* **Monorepo Engine**: npm Workspaces + Turborepo
 
 ---
 
@@ -55,14 +55,14 @@ ayursetu/
 
 ## 3. Ports & Service Endpoints
 
-| Application / Service     | Default URL                           | Description                                      |
-| :------------------------ | :------------------------------------ | :----------------------------------------------- |
-| **Public Website**        | `http://localhost:3000`               | Marketplace, consumer portal & client onboarding |
-| **Admin Dashboard**       | `http://localhost:3001`               | Compliance officers, moderation & operations     |
-| **Backend REST API**      | `http://localhost:4000/api/v1`        | Central NestJS REST API endpoints                |
-| **API Health Check**      | `http://localhost:4000/api/v1/health` | Real-time system & database health check         |
-| **Swagger Documentation** | `http://localhost:4000/docs`          | Interactive OpenAPI / Swagger UI                 |
-| **PostgreSQL Database**   | `localhost:5432`                      | Relational datastore (`ayursetu_db`)             |
+| Application / Service | Default URL | Description |
+| :--- | :--- | :--- |
+| **Public Website** | `http://localhost:3000` | Marketplace, consumer portal & client onboarding |
+| **Admin Dashboard** | `http://localhost:3001` | Compliance officers, moderation & operations |
+| **Backend REST API** | `http://localhost:4000/api/v1` | Central NestJS REST API endpoints |
+| **API Health Check** | `http://localhost:4000/api/v1/health` | Real-time system & database health check |
+| **Swagger Documentation**| `http://localhost:4000/docs` | Interactive OpenAPI / Swagger UI |
+| **PostgreSQL Database** | `localhost:5432` | Relational datastore (`ayursetu_db`) |
 
 ---
 

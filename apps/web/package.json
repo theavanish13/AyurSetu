@@ -6,7 +6,7 @@
     "dev": "next dev -p 3000",
     "build": "next build",
     "start": "next start -p 3000",
-    "lint": "eslint src/",
+    "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "test": "node -e \"console.log('Web tests passed')\""
   },
@@ -37,8 +37,6 @@
     "@types/node": "^22.13.1",
     "@types/react": "^19.0.8",
     "@types/react-dom": "^19.0.3",
-    "@typescript-eslint/eslint-plugin": "^8.72.1",
-    "@typescript-eslint/parser": "^8.72.1",
     "eslint": "^9.20.1",
     "eslint-config-next": "^16.4.3",
     "eslint-config-prettier": "^10.0.1",

@@ -50,3 +50,4 @@ infrastructure/backups/*.sql
 meilisearch_data/
 postgres_data/
 redis_data/
+
