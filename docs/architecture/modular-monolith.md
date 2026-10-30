@@ -209,3 +209,4 @@ flowchart LR
    * Split the monolithic PostgreSQL database into independent schemas, then migrate the extracted domain's tables to a dedicated database instance.
 4. **Step 4: Independent CI/CD Pipeline:**
    * Extract the module directory into `apps/<domain-service>` within the monorepo and attach an independent Docker build workflow.
+
