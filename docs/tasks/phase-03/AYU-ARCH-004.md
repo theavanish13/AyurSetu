@@ -2,7 +2,7 @@
 
 **Phase:** Phase 03 – System Architecture Design  
 **Task ID:** `AYU-ARCH-004`  
-**Status:** `BACKLOG`  
+**Status:** `COMPLETED`  
 **Priority:** `HIGH`  
 **Lead Workstream:** Architecture & Systems Design Team  
 **Primary Deliverables:** Web Architecture Blueprint in docs/architecture/frontend-web-architecture.md  
@@ -88,14 +88,14 @@ The following repository files and directories are directly touched or created b
 
 ## 6. Acceptance Criteria Checklist
 
-- [ ] Next.js 16 architectural blueprint completed with RSC/RCC demarcations
-- [ ] Hydration, SEO, and client-state caching strategies defined
-- [ ] UI layouts support 8-category catalogue, 3-way compare, and 10-stage tracking
-- [ ] `AYU-ARCH-004-01`: Design Server Component (RSC) vs Client Component boundaries for optimal SSR and TTFB fully implemented and verified
-- [ ] `AYU-ARCH-004-02`: Design URL routing structure for marketplace, regulatory portal, 5-step seller onboarding, and client accounts fully implemented and verified
-- [ ] `AYU-ARCH-004-03`: Design SEO, dynamic metadata generation, schema.org JSON-LD, and OpenGraph tags for Ayurvedic products fully implemented and verified
-- [ ] `AYU-ARCH-004-04`: Design TanStack Query cache hydration, stale-while-revalidate, and optimistic cart updates fully implemented and verified
-- [ ] `AYU-ARCH-004-05`: Design client-side Zustand store architecture (auth, cart tray, 3-way compare tray, RFQ quote builder) fully implemented and verified
+- [x] Next.js 16 architectural blueprint completed with RSC/RCC demarcations
+- [x] Hydration, SEO, and client-state caching strategies defined
+- [x] UI layouts support 8-category catalogue, 3-way compare, and 10-stage tracking
+- [x] `AYU-ARCH-004-01`: Design Server Component (RSC) vs Client Component boundaries for optimal SSR and TTFB fully implemented and verified
+- [x] `AYU-ARCH-004-02`: Design URL routing structure for marketplace, regulatory portal, 5-step seller onboarding, and client accounts fully implemented and verified
+- [x] `AYU-ARCH-004-03`: Design SEO, dynamic metadata generation, schema.org JSON-LD, and OpenGraph tags for Ayurvedic products fully implemented and verified
+- [x] `AYU-ARCH-004-04`: Design TanStack Query cache hydration, stale-while-revalidate, and optimistic cart updates fully implemented and verified
+- [x] `AYU-ARCH-004-05`: Design client-side Zustand store architecture (auth, cart tray, 3-way compare tray, RFQ quote builder) fully implemented and verified
 
 ---
 

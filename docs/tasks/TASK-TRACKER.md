@@ -42,7 +42,7 @@
 | **AYU-ARCH-001** | High-Level Design (HLD) & System Topology | Phase 03 | `CRITICAL` | `COMPLETED` | ARCHITECTURE | AYU-REQ-002, AYU-ROLE-006 |
 | **AYU-ARCH-002** | Low-Level Design (LLD) & Service Interactions | Phase 03 | `CRITICAL` | `COMPLETED` | ARCHITECTURE | AYU-ARCH-001 |
 | **AYU-ARCH-003** | Modular Monolith Architecture & Boundaries | Phase 03 | `HIGH` | `COMPLETED` | ARCHITECTURE | AYU-ARCH-002 |
-| **AYU-ARCH-004** | Public Web Frontend (Next.js 16) Architecture | Phase 03 | `HIGH` | `BACKLOG` | ARCHITECTURE | AYU-ARCH-001 |
+| **AYU-ARCH-004** | Public Web Frontend (Next.js 16) Architecture | Phase 03 | `HIGH` | `COMPLETED` | ARCHITECTURE | AYU-ARCH-001 |
 | **AYU-ARCH-005** | Admin Dashboard (Next.js 16) Architecture | Phase 03 | `HIGH` | `BACKLOG` | ARCHITECTURE | AYU-ARCH-001 |
 | **AYU-ARCH-006** | NestJS Modular Backend Architecture | Phase 03 | `CRITICAL` | `BACKLOG` | ARCHITECTURE | AYU-ARCH-002 |
 | **AYU-ARCH-007** | Authentication & Identity Architecture | Phase 03 | `CRITICAL` | `BACKLOG` | ARCHITECTURE | AYU-ARCH-001, AYU-ROLE-007 |
