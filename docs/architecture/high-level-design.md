@@ -291,3 +291,4 @@ The architecture explicitly embeds compliance mechanisms mandated by Indian stat
 | T+3 Seller Settlement Payouts | `SettlementModule` + Bank Payout Batch Engine | `AYU-ORD-005.md` |
 | Split-Screen Verification Desk | `apps/admin/src/features/verifications/` + `PdfViewer` | `AYU-VRF-006.md` |
 | Tamper-Evident Forensic Audit Logs | `AuditModule.AuditLogInterceptor` | `AYU-BE-010.md` |
+
