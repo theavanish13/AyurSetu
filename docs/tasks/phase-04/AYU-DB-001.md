@@ -2,7 +2,7 @@
 
 **Phase:** Phase 04 – Database Architecture & Prisma Schema  
 **Task ID:** `AYU-DB-001`  
-**Status:** `BACKLOG`  
+**Status:** `COMPLETED`  
 **Priority:** `CRITICAL`  
 **Lead Workstream:** Data Architecture & Database Team  
 **Primary Deliverables:** Data Dictionary in docs/database/data-dictionary.md  
@@ -96,14 +96,14 @@ The following repository files and directories are directly touched or created b
 
 ## 6. Acceptance Criteria Checklist
 
-- [ ] Complete data dictionary documented with PostgreSQL column types, nullability, unique constraints, and foreign key relations
-- [ ] All entities aligned with prototype business logic and statutory requirements
-- [ ] `AYU-DB-001-01`: Define Identity & Organization entities (User, Session, Organization, OrganizationMember, Role, Permission) fully implemented and verified
-- [ ] `AYU-DB-001-02`: Define Regulatory entities (RegulatoryService, RegulatoryApplication, RegulatoryCase, CaseActivity, CaseQuotation) fully implemented and verified
-- [ ] `AYU-DB-001-03`: Define Document Vault entities (Document, DocumentVersion, DocumentAudit, VerificationSubmission) fully implemented and verified
-- [ ] `AYU-DB-001-04`: Define Product & Marketplace entities (Category, Brand, Product, ProductVariant, BatchCOA, Review, ComparisonTray) fully implemented and verified
-- [ ] `AYU-DB-001-05`: Define B2B & Wholesale entities (WholesalePriceTier, RFQ, RFQItem, SupplierQuote, PurchaseOrder, ProductionMilestone) fully implemented and verified
-- [ ] `AYU-DB-001-06`: Define Commerce & Finance entities (Cart, CartItem, Order, OrderItem, Payment, PayoutSettlement, AuditLog) fully implemented and verified
+- [x] Complete data dictionary documented with PostgreSQL column types, nullability, unique constraints, and foreign key relations
+- [x] All entities aligned with prototype business logic and statutory requirements
+- [x] `AYU-DB-001-01`: Define Identity & Organization entities (User, Session, Organization, OrganizationMember, Role, Permission) fully implemented and verified
+- [x] `AYU-DB-001-02`: Define Regulatory entities (RegulatoryService, RegulatoryApplication, RegulatoryCase, CaseActivity, CaseQuotation) fully implemented and verified
+- [x] `AYU-DB-001-03`: Define Document Vault entities (Document, DocumentVersion, DocumentAudit, VerificationSubmission) fully implemented and verified
+- [x] `AYU-DB-001-04`: Define Product & Marketplace entities (Category, Brand, Product, ProductVariant, BatchCOA, Review, ComparisonTray) fully implemented and verified
+- [x] `AYU-DB-001-05`: Define B2B & Wholesale entities (WholesalePriceTier, RFQ, RFQItem, SupplierQuote, PurchaseOrder, ProductionMilestone) fully implemented and verified
+- [x] `AYU-DB-001-06`: Define Commerce & Finance entities (Cart, CartItem, Order, OrderItem, Payment, PayoutSettlement, AuditLog) fully implemented and verified
 
 ---
 
