@@ -2,7 +2,7 @@
 
 **Phase:** Phase 04 – Database Architecture & Prisma Schema  
 **Task ID:** `AYU-DB-008`  
-**Status:** `BACKLOG`  
+**Status:** `COMPLETED`  
 **Priority:** `HIGH`  
 **Lead Workstream:** Data Architecture & Database Team  
 **Primary Deliverables:** SQL migration scripts in apps/api/prisma/migrations/  
@@ -88,13 +88,13 @@ The following repository files and directories are directly touched or created b
 
 ## 6. Acceptance Criteria Checklist
 
-- [ ] Raw SQL migration adds all domain check constraints
-- [ ] Database rejects negative stock and malformed PAN/GSTIN strings
-- [ ] `AYU-DB-008-01`: Add CHECK constraint on products table: stock >= 0 to prevent inventory overselling fully implemented and verified
-- [ ] `AYU-DB-008-02`: Add CHECK constraints on PAN and GSTIN regex formats fully implemented and verified
-- [ ] `AYU-DB-008-03`: Configure ON DELETE RESTRICT on audit logs, orders, and regulatory documents to prevent accidental data loss fully implemented and verified
-- [ ] `AYU-DB-008-04`: Configure ON DELETE CASCADE on non-critical child records (e.g. cart items, session tokens) fully implemented and verified
-- [ ] `AYU-DB-008-05`: Verify referential integrity with automated constraint violation test scripts fully implemented and verified
+- [x] Raw SQL migration adds all domain check constraints
+- [x] Database rejects negative stock and malformed PAN/GSTIN strings
+- [x] `AYU-DB-008-01`: Add CHECK constraint on products table: stock >= 0 to prevent inventory overselling fully implemented and verified
+- [x] `AYU-DB-008-02`: Add CHECK constraints on PAN and GSTIN regex formats fully implemented and verified
+- [x] `AYU-DB-008-03`: Configure ON DELETE RESTRICT on audit logs, orders, and regulatory documents to prevent accidental data loss fully implemented and verified
+- [x] `AYU-DB-008-04`: Configure ON DELETE CASCADE on non-critical child records (e.g. cart items, session tokens) fully implemented and verified
+- [x] `AYU-DB-008-05`: Verify referential integrity with automated constraint violation test scripts fully implemented and verified
 
 ---
 

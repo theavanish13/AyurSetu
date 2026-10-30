@@ -2,7 +2,7 @@
 
 **Phase:** Phase 04 – Database Architecture & Prisma Schema  
 **Task ID:** `AYU-DB-010`  
-**Status:** `BACKLOG`  
+**Status:** `COMPLETED`  
 **Priority:** `HIGH`  
 **Lead Workstream:** Data Architecture & Database Team  
 **Primary Deliverables:** Seed scripts in apps/api/prisma/seed.ts  
@@ -95,14 +95,14 @@ The following repository files and directories are directly touched or created b
 
 ## 6. Acceptance Criteria Checklist
 
-- [ ] Idempotent seed script populates full prototype dataset in under 5 seconds
-- [ ] Test accounts and sample products fully browsable immediately after seeding
-- [ ] `AYU-DB-010-01`: Seed the 8 Ayurvedic categories with descriptions, iconography, and classical citations fully implemented and verified
-- [ ] `AYU-DB-010-02`: Seed the 6 Core Regulatory Services with baseline fees, government fees, and turnaround times fully implemented and verified
-- [ ] `AYU-DB-010-03`: Seed test user personas: Dr. Vikram Patel, Ananya Sharma, Rajesh Gupta, Priya Nair, Ramesh Menon, Admin fully implemented and verified
-- [ ] `AYU-DB-010-04`: Seed verified manufacturer organizations with Level 3 status and sample Form 25D license documents fully implemented and verified
-- [ ] `AYU-DB-010-05`: Seed 20+ realistic Ayurvedic products across all 8 categories with MOQ tiers, Latin names, and batch COAs fully implemented and verified
-- [ ] `AYU-DB-010-06`: Implement idempotent seed execution (npm run db:seed) with clean database wipe option fully implemented and verified
+- [x] Idempotent seed script populates full prototype dataset in under 5 seconds
+- [x] Test accounts and sample products fully browsable immediately after seeding
+- [x] `AYU-DB-010-01`: Seed the 8 Ayurvedic categories with descriptions, iconography, and classical citations fully implemented and verified
+- [x] `AYU-DB-010-02`: Seed the 6 Core Regulatory Services with baseline fees, government fees, and turnaround times fully implemented and verified
+- [x] `AYU-DB-010-03`: Seed test user personas: Dr. Vikram Patel, Ananya Sharma, Rajesh Gupta, Priya Nair, Ramesh Menon, Admin fully implemented and verified
+- [x] `AYU-DB-010-04`: Seed verified manufacturer organizations with Level 3 status and sample Form 25D license documents fully implemented and verified
+- [x] `AYU-DB-010-05`: Seed 20+ realistic Ayurvedic products across all 8 categories with MOQ tiers, Latin names, and batch COAs fully implemented and verified
+- [x] `AYU-DB-010-06`: Implement idempotent seed execution (npm run db:seed) with clean database wipe option fully implemented and verified
 
 ---
 

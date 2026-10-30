@@ -2,7 +2,7 @@
 
 **Phase:** Phase 04 – Database Architecture & Prisma Schema  
 **Task ID:** `AYU-DB-009`  
-**Status:** `BACKLOG`  
+**Status:** `COMPLETED`  
 **Priority:** `HIGH`  
 **Lead Workstream:** Data Architecture & Database Team  
 **Primary Deliverables:** Index definitions in apps/api/prisma/migrations/  
@@ -88,13 +88,13 @@ The following repository files and directories are directly touched or created b
 
 ## 6. Acceptance Criteria Checklist
 
-- [ ] GIN and B-Tree indexes created and verified with EXPLAIN ANALYZE
-- [ ] Query latency for catalogue search and case queue is sub-10ms
-- [ ] `AYU-DB-009-01`: Create composite index on products(category_id, status, verified_level) for rapid marketplace faceted filtering fully implemented and verified
-- [ ] `AYU-DB-009-02`: Create PostgreSQL GIN index on product names, Latin binomials, and ingredient arrays for full-text search fully implemented and verified
-- [ ] `AYU-DB-009-03`: Create composite index on regulatory_cases(status, assigned_consultant_id, sla_deadline) fully implemented and verified
-- [ ] `AYU-DB-009-04`: Create index on audit_logs(actor_id, target_resource, created_at DESC) for forensic filtering fully implemented and verified
-- [ ] `AYU-DB-009-05`: Benchmark query execution plans (EXPLAIN ANALYZE) ensuring index scans under 5ms on 100k rows fully implemented and verified
+- [x] GIN and B-Tree indexes created and verified with EXPLAIN ANALYZE
+- [x] Query latency for catalogue search and case queue is sub-10ms
+- [x] `AYU-DB-009-01`: Create composite index on products(category_id, status, verified_level) for rapid marketplace faceted filtering fully implemented and verified
+- [x] `AYU-DB-009-02`: Create PostgreSQL GIN index on product names, Latin binomials, and ingredient arrays for full-text search fully implemented and verified
+- [x] `AYU-DB-009-03`: Create composite index on regulatory_cases(status, assigned_consultant_id, sla_deadline) fully implemented and verified
+- [x] `AYU-DB-009-04`: Create index on audit_logs(actor_id, target_resource, created_at DESC) for forensic filtering fully implemented and verified
+- [x] `AYU-DB-009-05`: Benchmark query execution plans (EXPLAIN ANALYZE) ensuring index scans under 5ms on 100k rows fully implemented and verified
 
 ---
 

@@ -2,7 +2,7 @@
 
 **Phase:** Phase 04 – Database Architecture & Prisma Schema  
 **Task ID:** `AYU-DB-006`  
-**Status:** `BACKLOG`  
+**Status:** `COMPLETED`  
 **Priority:** `CRITICAL`  
 **Lead Workstream:** Data Architecture & Database Team  
 **Primary Deliverables:** B2B schema additions in apps/api/prisma/schema.prisma  
@@ -95,14 +95,14 @@ The following repository files and directories are directly touched or created b
 
 ## 6. Acceptance Criteria Checklist
 
-- [ ] Schema models support wholesale tiered discounting and multi-item RFQ cart (st.quote)
-- [ ] RFQ bidding, evaluation, and Purchase Order generation structures codified
-- [ ] `AYU-DB-006-01`: Implement WholesalePriceTier model (minQuantity, unitPrice, bulkDiscountPercentage: 8%) fully implemented and verified
-- [ ] `AYU-DB-006-02`: Implement RFQ model (referenceNo: AS-RFQ-YYYY-XXXX, buyerOrgId, status, targetDeliveryDate, paymentTerms) fully implemented and verified
-- [ ] `AYU-DB-006-03`: Implement RFQItem model linking productVariantId, requestedQuantity, targetPrice, and custom packaging specs fully implemented and verified
-- [ ] `AYU-DB-006-04`: Implement SupplierQuote model (supplierOrgId, rfqId, unitPrice, leadTimeDays, validityDate, status) fully implemented and verified
-- [ ] `AYU-DB-006-05`: Implement PurchaseOrder model linking accepted quote, formal terms, GST breakup, and digital signature hash fully implemented and verified
-- [ ] `AYU-DB-006-06`: Implement ProductionMilestone model tracking stage (Raw Material, Batching, QC Lab, e-Way Bill, Dispatch) fully implemented and verified
+- [x] Schema models support wholesale tiered discounting and multi-item RFQ cart (st.quote)
+- [x] RFQ bidding, evaluation, and Purchase Order generation structures codified
+- [x] `AYU-DB-006-01`: Implement WholesalePriceTier model (minQuantity, unitPrice, bulkDiscountPercentage: 8%) fully implemented and verified
+- [x] `AYU-DB-006-02`: Implement RFQ model (referenceNo: AS-RFQ-YYYY-XXXX, buyerOrgId, status, targetDeliveryDate, paymentTerms) fully implemented and verified
+- [x] `AYU-DB-006-03`: Implement RFQItem model linking productVariantId, requestedQuantity, targetPrice, and custom packaging specs fully implemented and verified
+- [x] `AYU-DB-006-04`: Implement SupplierQuote model (supplierOrgId, rfqId, unitPrice, leadTimeDays, validityDate, status) fully implemented and verified
+- [x] `AYU-DB-006-05`: Implement PurchaseOrder model linking accepted quote, formal terms, GST breakup, and digital signature hash fully implemented and verified
+- [x] `AYU-DB-006-06`: Implement ProductionMilestone model tracking stage (Raw Material, Batching, QC Lab, e-Way Bill, Dispatch) fully implemented and verified
 
 ---
 

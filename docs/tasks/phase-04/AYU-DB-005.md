@@ -2,7 +2,7 @@
 
 **Phase:** Phase 04 – Database Architecture & Prisma Schema  
 **Task ID:** `AYU-DB-005`  
-**Status:** `BACKLOG`  
+**Status:** `COMPLETED`  
 **Priority:** `CRITICAL`  
 **Lead Workstream:** Data Architecture & Database Team  
 **Primary Deliverables:** Product catalogue schema additions in apps/api/prisma/schema.prisma  
@@ -95,14 +95,14 @@ The following repository files and directories are directly touched or created b
 
 ## 6. Acceptance Criteria Checklist
 
-- [ ] Models enforce Schedule E1 poison flagging and classical pharmacopeia citations
-- [ ] Variant and batch COA relationships verified with proper foreign key cascades
-- [ ] `AYU-DB-005-01`: Implement Category model supporting the 8 core Ayurvedic categories and hierarchical nesting fully implemented and verified
-- [ ] `AYU-DB-005-02`: Implement Product model with classical reference text, Latin binomials, formulation type, and Schedule E1 flag fully implemented and verified
-- [ ] `AYU-DB-005-03`: Implement ProductVariant model for packaging sizes (e.g. 100ml, 200ml, 500g), SKU codes, and barcodes fully implemented and verified
-- [ ] `AYU-DB-005-04`: Implement BatchCOA model for lab analysis reports (heavy metals, microbiological, pesticide residues) fully implemented and verified
-- [ ] `AYU-DB-005-05`: Implement InventoryItem model supporting multi-warehouse stock levels and reorder alerts fully implemented and verified
-- [ ] `AYU-DB-005-06`: Implement ProductModerationLog model capturing compliance officer remarks and rejection reasons fully implemented and verified
+- [x] Models enforce Schedule E1 poison flagging and classical pharmacopeia citations
+- [x] Variant and batch COA relationships verified with proper foreign key cascades
+- [x] `AYU-DB-005-01`: Implement Category model supporting the 8 core Ayurvedic categories and hierarchical nesting fully implemented and verified
+- [x] `AYU-DB-005-02`: Implement Product model with classical reference text, Latin binomials, formulation type, and Schedule E1 flag fully implemented and verified
+- [x] `AYU-DB-005-03`: Implement ProductVariant model for packaging sizes (e.g. 100ml, 200ml, 500g), SKU codes, and barcodes fully implemented and verified
+- [x] `AYU-DB-005-04`: Implement BatchCOA model for lab analysis reports (heavy metals, microbiological, pesticide residues) fully implemented and verified
+- [x] `AYU-DB-005-05`: Implement InventoryItem model supporting multi-warehouse stock levels and reorder alerts fully implemented and verified
+- [x] `AYU-DB-005-06`: Implement ProductModerationLog model capturing compliance officer remarks and rejection reasons fully implemented and verified
 
 ---
 

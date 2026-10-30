@@ -718,3 +718,4 @@ This unified Entity-Relationship Diagram satisfies all requirements of Task `AYU
 4. **Subtask `AYU-DB-002-04`**: Modeled B2B tiered wholesale pricing, multi-item RFQ tenders (`st.quote`), supplier bids, and purchase orders.
 5. **Subtask `AYU-DB-002-05`**: Modeled 15-minute stock reserved carts, 5-stage order tracking, Razorpay payments, and T+3 seller escrow.
 6. **Subtask `AYU-DB-002-06`**: Synthesized complete unified cross-domain topology in valid Mermaid syntax with unambiguous cardinality and deletion rules.
+

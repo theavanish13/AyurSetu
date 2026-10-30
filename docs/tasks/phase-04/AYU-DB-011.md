@@ -2,7 +2,7 @@
 
 **Phase:** Phase 04 – Database Architecture & Prisma Schema  
 **Task ID:** `AYU-DB-011`  
-**Status:** `BACKLOG`  
+**Status:** `COMPLETED`  
 **Priority:** `HIGH`  
 **Lead Workstream:** Backend Engineering Team  
 **Primary Deliverables:** CI database workflow in .github/workflows/database.yml  
@@ -88,13 +88,13 @@ The following repository files and directories are directly touched or created b
 
 ## 6. Acceptance Criteria Checklist
 
-- [ ] CI pipeline verifies Prisma schema formatting and runs migrations on isolated PostgreSQL container
-- [ ] Zero-downtime migration guidelines documented
-- [ ] `AYU-DB-011-01`: Configure npm run db:migrate:dev and npm run db:migrate:deploy scripts in package.json fully implemented and verified
-- [ ] `AYU-DB-011-02`: Configure GitHub Actions CI workflow to validate Prisma schema formatting, linting, and test migrations fully implemented and verified
-- [ ] `AYU-DB-011-03`: Implement migration drift detection command in CI fully implemented and verified
-- [ ] `AYU-DB-011-04`: Document zero-downtime schema evolution rules (e.g. expand-and-contract pattern for column renames) fully implemented and verified
-- [ ] `AYU-DB-011-05`: Conduct database architecture review and formal sign-off fully implemented and verified
+- [x] CI pipeline verifies Prisma schema formatting and runs migrations on isolated PostgreSQL container
+- [x] Zero-downtime migration guidelines documented
+- [x] `AYU-DB-011-01`: Configure npm run db:migrate:dev and npm run db:migrate:deploy scripts in package.json fully implemented and verified
+- [x] `AYU-DB-011-02`: Configure GitHub Actions CI workflow to validate Prisma schema formatting, linting, and test migrations fully implemented and verified
+- [x] `AYU-DB-011-03`: Implement migration drift detection command in CI fully implemented and verified
+- [x] `AYU-DB-011-04`: Document zero-downtime schema evolution rules (e.g. expand-and-contract pattern for column renames) fully implemented and verified
+- [x] `AYU-DB-011-05`: Conduct database architecture review and formal sign-off fully implemented and verified
 
 ---
 

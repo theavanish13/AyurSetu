@@ -2,7 +2,7 @@
 
 **Phase:** Phase 04 – Database Architecture & Prisma Schema  
 **Task ID:** `AYU-DB-007`  
-**Status:** `BACKLOG`  
+**Status:** `COMPLETED`  
 **Priority:** `CRITICAL`  
 **Lead Workstream:** Data Architecture & Database Team  
 **Primary Deliverables:** Commerce and payment schema additions in apps/api/prisma/schema.prisma  
@@ -96,14 +96,14 @@ The following repository files and directories are directly touched or created b
 
 ## 6. Acceptance Criteria Checklist
 
-- [ ] 5-stage order fulfillment lifecycle and Razorpay payment tracking fully represented
-- [ ] Financial models enforce exact GST and commission arithmetic
-- [ ] `AYU-DB-007-01`: Implement Cart and CartItem models supporting guest carts and 15-minute stock reservation locks fully implemented and verified
-- [ ] `AYU-DB-007-02`: Implement Order model with 5-stage status enum (ORDER_PLACED, PACKED, COURIER, IN_TRANSIT, DELIVERED) fully implemented and verified
-- [ ] `AYU-DB-007-03`: Implement OrderItem model capturing unitPrice, taxAmount (GST 5%/12%/18%), and allocated batchNumber fully implemented and verified
-- [ ] `AYU-DB-007-04`: Implement Payment model tracking Razorpay orderId, paymentId, signatureHash, and status fully implemented and verified
-- [ ] `AYU-DB-007-05`: Implement EscrowHold and PayoutSettlement models tracking T+3 seller payouts, platform commission, and GST ITC fully implemented and verified
-- [ ] `AYU-DB-007-06`: Implement OrderTrackingEvent model recording AWB number, courier updates, and timestamped milestone events fully implemented and verified
+- [x] 5-stage order fulfillment lifecycle and Razorpay payment tracking fully represented
+- [x] Financial models enforce exact GST and commission arithmetic
+- [x] `AYU-DB-007-01`: Implement Cart and CartItem models supporting guest carts and 15-minute stock reservation locks fully implemented and verified
+- [x] `AYU-DB-007-02`: Implement Order model with 5-stage status enum (ORDER_PLACED, PACKED, COURIER, IN_TRANSIT, DELIVERED) fully implemented and verified
+- [x] `AYU-DB-007-03`: Implement OrderItem model capturing unitPrice, taxAmount (GST 5%/12%/18%), and allocated batchNumber fully implemented and verified
+- [x] `AYU-DB-007-04`: Implement Payment model tracking Razorpay orderId, paymentId, signatureHash, and status fully implemented and verified
+- [x] `AYU-DB-007-05`: Implement EscrowHold and PayoutSettlement models tracking T+3 seller payouts, platform commission, and GST ITC fully implemented and verified
+- [x] `AYU-DB-007-06`: Implement OrderTrackingEvent model recording AWB number, courier updates, and timestamped milestone events fully implemented and verified
 
 ---
 

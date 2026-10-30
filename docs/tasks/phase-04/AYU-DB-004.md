@@ -2,7 +2,7 @@
 
 **Phase:** Phase 04 – Database Architecture & Prisma Schema  
 **Task ID:** `AYU-DB-004`  
-**Status:** `BACKLOG`  
+**Status:** `COMPLETED`  
 **Priority:** `CRITICAL`  
 **Lead Workstream:** Data Architecture & Database Team  
 **Primary Deliverables:** Regulatory schema additions in apps/api/prisma/schema.prisma  
@@ -95,14 +95,14 @@ The following repository files and directories are directly touched or created b
 
 ## 6. Acceptance Criteria Checklist
 
-- [ ] 10-stage case lifecycle and 6 core regulatory services represented in schema
-- [ ] Document versioning models support immutable historical revisions
-- [ ] `AYU-DB-004-01`: Implement RegulatoryService model (code, title, description, baseFee, govtFeeEstimate, turnaroundDays) fully implemented and verified
-- [ ] `AYU-DB-004-02`: Implement RegulatoryApplication model (referenceNo, applicantId, organizationId, serviceId, status, intakeData) fully implemented and verified
-- [ ] `AYU-DB-004-03`: Implement RegulatoryCase model with 10-stage status enum, assignedConsultantId, and SLA deadline timestamps fully implemented and verified
-- [ ] `AYU-DB-004-04`: Implement CaseActivity and CaseQuotation models for audit trails, fee breakdown, and milestone payment tracking fully implemented and verified
-- [ ] `AYU-DB-004-05`: Implement Document and DocumentVersion models with S3 storage keys, mimeType, checksum, and verification status fully implemented and verified
-- [ ] `AYU-DB-004-06`: Implement DocumentAudit model tracking viewerId, action, IP address, and timestamp fully implemented and verified
+- [x] 10-stage case lifecycle and 6 core regulatory services represented in schema
+- [x] Document versioning models support immutable historical revisions
+- [x] `AYU-DB-004-01`: Implement RegulatoryService model (code, title, description, baseFee, govtFeeEstimate, turnaroundDays) fully implemented and verified
+- [x] `AYU-DB-004-02`: Implement RegulatoryApplication model (referenceNo, applicantId, organizationId, serviceId, status, intakeData) fully implemented and verified
+- [x] `AYU-DB-004-03`: Implement RegulatoryCase model with 10-stage status enum, assignedConsultantId, and SLA deadline timestamps fully implemented and verified
+- [x] `AYU-DB-004-04`: Implement CaseActivity and CaseQuotation models for audit trails, fee breakdown, and milestone payment tracking fully implemented and verified
+- [x] `AYU-DB-004-05`: Implement Document and DocumentVersion models with S3 storage keys, mimeType, checksum, and verification status fully implemented and verified
+- [x] `AYU-DB-004-06`: Implement DocumentAudit model tracking viewerId, action, IP address, and timestamp fully implemented and verified
 
 ---
 

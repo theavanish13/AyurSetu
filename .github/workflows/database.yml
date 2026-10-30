@@ -1,0 +1,78 @@
+name: Database CI & Migration Validation
+
+on:
+  push:
+    branches: [master, main, develop]
+    paths:
+      - 'prisma/**'
+      - 'apps/api/src/database/**'
+  pull_request:
+    branches: [master, main, develop]
+    paths:
+      - 'prisma/**'
+      - 'apps/api/src/database/**'
+
+jobs:
+  validate-database:
+    name: Prisma Schema & Migration Verification
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: ayursetu
+          POSTGRES_PASSWORD: ayursetu_test_password
+          POSTGRES_DB: ayursetu_test_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout Code Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js Runtime
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install Project Dependencies
+        run: npm ci
+
+      - name: Validate Prisma Schema Formatting
+        run: npx prisma format --schema=prisma/schema.prisma --check
+
+      - name: Validate Prisma Schema Syntax
+        env:
+          DATABASE_URL: postgresql://ayursetu:ayursetu_test_password@localhost:5432/ayursetu_test_db?schema=public
+        run: npx prisma validate --schema=prisma/schema.prisma
+
+      - name: Generate Prisma Client Artifacts
+        env:
+          DATABASE_URL: postgresql://ayursetu:ayursetu_test_password@localhost:5432/ayursetu_test_db?schema=public
+        run: npx prisma generate --schema=prisma/schema.prisma
+
+      - name: Check for Schema Migration Drift
+        env:
+          DATABASE_URL: postgresql://ayursetu:ayursetu_test_password@localhost:5432/ayursetu_test_db?schema=public
+        run: |
+          npx prisma migrate diff \
+            --from-schema-datamodel prisma/schema.prisma \
+            --to-migrations prisma/migrations \
+            --exit-code
+
+      - name: Execute Prisma Migration Deployment on CI Database
+        env:
+          DATABASE_URL: postgresql://ayursetu:ayursetu_test_password@localhost:5432/ayursetu_test_db?schema=public
+        run: npx prisma migrate deploy --schema=prisma/schema.prisma
+
+      - name: Verify Idempotent Seed Execution
+        env:
+          DATABASE_URL: postgresql://ayursetu:ayursetu_test_password@localhost:5432/ayursetu_test_db?schema=public
+        run: npx ts-node prisma/seed.ts

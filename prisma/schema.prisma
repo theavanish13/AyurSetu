@@ -1,5 +1,7 @@
-// AyurSetu - Foundation Prisma Schema
-// Note: Full relational domain schema will be modeled in the dedicated database design phase.
+// AyurSetu - Enterprise Production Prisma Schema
+// Version: 1.0.0
+// Standard: PostgreSQL 16+ / Modular Monolith / 3NF Normalization
+// Prototype Reference: ayursetu-source/genrated-html/AyurSetu-Website (2).html
 
 datasource db {
   provider = "postgresql"
@@ -10,14 +12,20 @@ generator client {
   provider = "prisma-client-js"
 }
 
-enum UserRole {
+// ============================================================================
+// ENUMS
+// ============================================================================
+
+enum PlatformRole {
   SUPER_ADMIN
-  ADMIN
-  REGULATORY_CONSULTANT
-  MANUFACTURER
-  BRAND_OWNER
-  DISTRIBUTOR
-  RETAIL_CUSTOMER
+  REGULATORY_ADMIN
+  MARKETPLACE_ADMIN
+  COMPLIANCE_OFFICER
+  SENIOR_CONSULTANT
+  VAIDYA
+  MANUFACTURER_ADMIN
+  DISTRIBUTOR_ADMIN
+  CONSUMER
 }
 
 enum UserStatus {
@@ -27,85 +35,953 @@ enum UserStatus {
   DEACTIVATED
 }
 
-enum OrganizationType {
-  MANUFACTURER
-  BRAND_OWNER
-  DISTRIBUTOR
-  CONSULTANCY_FIRM
-  LABORATORY
+enum BusinessConstitution {
+  PROPRIETORSHIP
+  PARTNERSHIP
+  LLP
+  PVT_LTD
+  PUBLIC_LTD
+  TRUST
 }
 
-enum VerificationStatus {
-  UNVERIFIED
+enum OrgRole {
+  ORG_OWNER
+  ORG_ADMIN
+  REGULATORY_OFFICER
+  QUALITY_MANAGER
+  SALES_MANAGER
+  MEMBER
+}
+
+enum OrganizationStatus {
+  ACTIVE
   PENDING
-  VERIFIED
+  SUSPENDED
   REJECTED
 }
 
-model User {
-  id               String       @id @default(uuid())
-  email            String       @unique
-  passwordHash     String
-  firstName        String
-  lastName         String
-  phone            String?
-  role             UserRole     @default(RETAIL_CUSTOMER)
-  status           UserStatus   @default(PENDING_VERIFICATION)
-  organizationId   String?
-  organization     Organization? @relation(fields: [organizationId], references: [id], onDelete: SetNull)
-  createdAt        DateTime     @default(now())
-  updatedAt        DateTime     @updatedAt
+enum ApplicationStatus {
+  SUBMITTED
+  CONVERTED_TO_CASE
+  REJECTED
+  WITHDRAWN
+}
 
-  auditLogs        AuditLog[]
+enum CaseStage {
+  APPLICATION_SUBMITTED
+  DOCUMENT_VERIFICATION
+  TECHNICAL_REVIEW
+  QUERY_RAISED
+  QUERY_RESPONDED
+  STATUTORY_FILING
+  INSPECTION_SCHEDULED
+  SCRUTINY_PASSED
+  LICENSE_GRANTED
+  CASE_COMPLETED
+}
+
+enum QuotationStatus {
+  DRAFT
+  SENT
+  ACCEPTED
+  PAID
+  REVISED
+}
+
+enum DocumentType {
+  FORM_25D_LICENSE
+  SCHEDULE_T_GMP
+  NABL_COA_REPORT
+  GST_CERTIFICATE
+  PAN_CARD
+  FORMULATION_MASTER
+}
+
+enum DocumentVerificationStatus {
+  QUARANTINE
+  CLEAN
+  VERIFIED
+  REJECTED
+  EXPIRED
+}
+
+enum VerificationSubmissionStatus {
+  PENDING
+  UNDER_REVIEW
+  APPROVED
+  REJECTED
+}
+
+enum FormulationType {
+  CLASSICAL
+  PATENT_PROPRIETARY
+  COSMETIC
+  FOOD_SUPPLEMENT
+}
+
+enum ProductStatus {
+  DRAFT
+  UNDER_REVIEW
+  PUBLISHED
+  REJECTED
+  DELISTED
+}
+
+enum RfqStatus {
+  DRAFT
+  PUBLISHED
+  QUOTES_RECEIVED
+  ACCEPTED
+  CLOSED
+  CANCELLED
+}
+
+enum SupplierQuoteStatus {
+  SUBMITTED
+  SHORTLISTED
+  ACCEPTED
+  REJECTED
+}
+
+enum OrderStatus {
+  ORDER_PLACED
+  PACKED
+  COURIER
+  IN_TRANSIT
+  DELIVERED
+  CANCELLED
+}
+
+enum OrderType {
+  B2C
+  B2B_WHOLESALE
+}
+
+enum PaymentStatus {
+  CREATED
+  AUTHORIZED
+  CAPTURED
+  REFUNDED
+  FAILED
+}
+
+enum EscrowStatus {
+  HELD
+  DISBURSED
+  REFUNDED
+}
+
+enum PayoutStatus {
+  PROCESSED
+  FAILED
+}
+
+enum MilestoneStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum OtpPurpose {
+  REGISTRATION
+  LOGIN_2FA
+  LICENSE_SUBMIT
+  PASSWORD_RESET
+}
+
+// ============================================================================
+// DOMAIN 1: IDENTITY, AUTHENTICATION & TENANCY
+// ============================================================================
+
+model User {
+  id               String       @id @default(uuid()) @db.Uuid
+  email            String       @unique @db.VarChar(255)
+  phone            String?      @db.VarChar(20)
+  passwordHash     String       @map("password_hash") @db.VarChar(255)
+  firstName        String       @map("first_name") @db.VarChar(100)
+  lastName         String       @map("last_name") @db.VarChar(100)
+  platformRole     PlatformRole @default(CONSUMER) @map("platform_role")
+  status           UserStatus   @default(ACTIVE)
+  emailVerified    Boolean      @default(false) @map("email_verified")
+  phoneVerified    Boolean      @default(false) @map("phone_verified")
+  avatarUrl        String?      @map("avatar_url")
+  createdAt        DateTime     @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt        DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  // Relations
+  memberships           OrganizationMember[]
+  sessions              UserSession[]
+  assignedCases         RegulatoryCase[]         @relation("AssignedConsultant")
+  caseActivities        CaseActivity[]
+  applications          RegulatoryApplication[]  @relation("Applicant")
+  uploadedDocuments     Document[]               @relation("UploadedBy")
+  verifiedDocuments     Document[]               @relation("VerifiedBy")
+  reviewedSubmissions   VerificationSubmission[] @relation("ReviewedBy")
+  submittedVerifications VerificationSubmission[] @relation("SubmittedBy")
+  documentAudits        DocumentAudit[]
+  moderationLogs        ProductModerationLog[]
+  reviews               Review[]
+  comparisonTray        ComparisonTray?
+  cart                  Cart?
+  orders                Order[]
+  auditLogs             AuditLog[]
 
   @@index([email])
-  @@index([role])
+  @@index([phone])
+  @@index([platformRole])
+  @@index([status])
   @@map("users")
 }
 
 model Organization {
-  id                 String             @id @default(uuid())
-  name               String
-  legalName          String
-  type               OrganizationType
-  registrationNumber String?
-  gstin              String?
-  ayushLicenseNumber String?
-  verificationStatus VerificationStatus @default(UNVERIFIED)
-  isVerified         Boolean            @default(false)
-  createdAt          DateTime           @default(now())
-  updatedAt          DateTime           @updatedAt
+  id                 String               @id @default(uuid()) @db.Uuid
+  legalName          String               @map("legal_name") @db.VarChar(255)
+  tradeName          String               @map("trade_name") @db.VarChar(255)
+  constitution       BusinessConstitution @default(PVT_LTD)
+  panNumber          String               @unique @map("pan_number") @db.VarChar(10)
+  gstin              String?              @db.VarChar(15)
+  ayushLicenseNo     String?              @map("ayush_license_no") @db.VarChar(100)
+  licenseValidUntil  DateTime?            @map("license_valid_until") @db.Date
+  verificationLevel  Int                  @default(1) @map("verification_level") @db.SmallInt
+  isVerified         Boolean              @default(false) @map("is_verified")
+  status             OrganizationStatus   @default(PENDING)
+  createdAt          DateTime             @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt          DateTime             @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
 
-  users              User[]
+  // Relations
+  members            OrganizationMember[]
+  regulatoryCases    RegulatoryCase[]
+  applications       RegulatoryApplication[]
+  documents          Document[]
+  verificationSubmissions VerificationSubmission[]
+  brands             Brand[]
+  products           Product[]
+  buyerRfqs          RFQ[]                @relation("BuyerOrg")
+  supplierQuotes     SupplierQuote[]      @relation("SupplierOrg")
+  buyerPOs           PurchaseOrder[]      @relation("BuyerPO")
+  supplierPOs        PurchaseOrder[]      @relation("SupplierPO")
+  b2bOrders          Order[]              @relation("B2BOrg")
+  escrowHolds        EscrowHold[]
+  payoutSettlements  PayoutSettlement[]
+  auditLogs          AuditLog[]
 
-  @@index([type])
-  @@index([verificationStatus])
+  @@index([panNumber])
+  @@index([status])
+  @@index([verificationLevel])
   @@map("organizations")
 }
 
-model AuditLog {
-  id        String   @id @default(uuid())
-  action    String
-  entity    String
-  entityId  String?
-  userId    String?
-  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
-  details   Json?
-  ipAddress String?
-  createdAt DateTime @default(now())
+model OrganizationMember {
+  id             String       @id @default(uuid()) @db.Uuid
+  userId         String       @map("user_id") @db.Uuid
+  organizationId String       @map("organization_id") @db.Uuid
+  role           OrgRole      @default(MEMBER)
+  status         String       @default("ACTIVE") @db.VarChar(30)
+  createdAt      DateTime     @default(now()) @map("created_at") @db.Timestamptz
 
-  @@index([entity, entityId])
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, organizationId])
+  @@index([organizationId])
   @@index([userId])
+  @@map("organization_members")
+}
+
+model UserSession {
+  id           String         @id @default(uuid()) @db.Uuid
+  userId       String         @map("user_id") @db.Uuid
+  ipAddress    String?        @map("ip_address") @db.VarChar(45)
+  userAgent    String?        @map("user_agent")
+  isActive     Boolean        @default(true) @map("is_active")
+  lastActiveAt DateTime       @default(now()) @map("last_active_at") @db.Timestamptz
+  createdAt    DateTime       @default(now()) @map("created_at") @db.Timestamptz
+
+  user         User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  refreshTokens RefreshToken[]
+
+  @@index([userId])
+  @@map("user_sessions")
+}
+
+model RefreshToken {
+  id         String       @id @default(uuid()) @db.Uuid
+  sessionId  String       @map("session_id") @db.Uuid
+  familyId   String       @map("family_id") @db.Uuid
+  tokenHash  String       @map("token_hash") @db.VarChar(64)
+  isUsed     Boolean      @default(false) @map("is_used")
+  isRevoked  Boolean      @default(false) @map("is_revoked")
+  expiresAt  DateTime     @map("expires_at") @db.Timestamptz
+  createdAt  DateTime     @default(now()) @map("created_at") @db.Timestamptz
+
+  session    UserSession  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([familyId])
+  @@index([tokenHash])
+  @@map("refresh_tokens")
+}
+
+model OtpVerification {
+  id                String     @id @default(uuid()) @db.Uuid
+  identifier        String     @db.VarChar(255)
+  otpHash           String     @map("otp_hash") @db.VarChar(64)
+  purpose           OtpPurpose
+  attemptsRemaining Int        @default(5) @map("attempts_remaining") @db.SmallInt
+  expiresAt         DateTime   @map("expires_at") @db.Timestamptz
+  isConsumed        Boolean    @default(false) @map("is_consumed")
+  createdAt         DateTime   @default(now()) @map("created_at") @db.Timestamptz
+
+  @@index([identifier, purpose])
+  @@map("otp_verifications")
+}
+
+model Role {
+  id          String           @id @db.VarChar(50)
+  name        String           @db.VarChar(100)
+  description String?
+  isSystem    Boolean          @default(false) @map("is_system")
+
+  permissions RolePermission[]
+
+  @@map("roles")
+}
+
+model Permission {
+  id          String           @id @db.VarChar(100)
+  module      String           @db.VarChar(50)
+  action      String           @db.VarChar(50)
+  description String?
+
+  roles       RolePermission[]
+
+  @@map("permissions")
+}
+
+model RolePermission {
+  roleId       String     @map("role_id") @db.VarChar(50)
+  permissionId String     @map("permission_id") @db.VarChar(100)
+
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@map("role_permissions")
+}
+
+// ============================================================================
+// DOMAIN 2: REGULATORY CONSULTANCY & LEGAL CASES
+// ============================================================================
+
+model RegulatoryService {
+  id                    String                   @id @db.VarChar(30)
+  title                 String                   @db.VarChar(255)
+  shortDescription      String?                  @map("short_description")
+  statutoryRule         String                   @map("statutory_rule") @db.VarChar(100)
+  baseConsultingFee     Decimal                  @map("base_consulting_fee") @db.Decimal(12, 2)
+  estimatedGovtFee      Decimal                  @map("estimated_govt_fee") @db.Decimal(12, 2)
+  standardTurnaroundDays Int                     @default(15) @map("standard_turnaround_days")
+  isActive              Boolean                  @default(true) @map("is_active")
+
+  applications          RegulatoryApplication[]
+  cases                 RegulatoryCase[]
+
+  @@map("regulatory_services")
+}
+
+model RegulatoryApplication {
+  id                String            @id @default(uuid()) @db.Uuid
+  applicationNumber String            @unique @map("application_number") @db.VarChar(50)
+  applicantId       String            @map("applicant_id") @db.Uuid
+  organizationId    String            @map("organization_id") @db.Uuid
+  serviceId         String            @map("service_id") @db.VarChar(30)
+  intakePayload     Json              @map("intake_payload")
+  status            ApplicationStatus @default(SUBMITTED)
+  createdAt         DateTime          @default(now()) @map("created_at") @db.Timestamptz
+
+  applicant         User              @relation("Applicant", fields: [applicantId], references: [id])
+  organization      Organization      @relation(fields: [organizationId], references: [id])
+  service           RegulatoryService @relation(fields: [serviceId], references: [id])
+  case              RegulatoryCase?
+
+  @@index([organizationId])
+  @@index([serviceId])
+  @@map("regulatory_applications")
+}
+
+model RegulatoryCase {
+  id                     String            @id @default(uuid()) @db.Uuid
+  caseNumber             String            @unique @map("case_number") @db.VarChar(50)
+  applicationId          String?           @unique @map("application_id") @db.Uuid
+  organizationId         String            @map("organization_id") @db.Uuid
+  serviceId              String            @map("service_id") @db.VarChar(30)
+  assignedConsultantId   String?           @map("assigned_consultant_id") @db.Uuid
+  currentStage           CaseStage         @default(APPLICATION_SUBMITTED) @map("current_stage")
+  slaDeadline            DateTime          @map("sla_deadline") @db.Timestamptz
+  statutoryApplicationNo String?           @map("statutory_application_no") @db.VarChar(100)
+  notes                  String?
+  createdAt              DateTime          @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt              DateTime          @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  application            RegulatoryApplication? @relation(fields: [applicationId], references: [id])
+  organization           Organization      @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  service                RegulatoryService @relation(fields: [serviceId], references: [id])
+  assignedConsultant     User?             @relation("AssignedConsultant", fields: [assignedConsultantId], references: [id])
+  activities             CaseActivity[]
+  quotations             CaseQuotation[]
+
+  @@index([organizationId, currentStage])
+  @@index([assignedConsultantId, currentStage])
+  @@index([slaDeadline])
+  @@map("regulatory_cases")
+}
+
+model CaseActivity {
+  id        String    @id @default(uuid()) @db.Uuid
+  caseId    String    @map("case_id") @db.Uuid
+  actorId   String    @map("actor_id") @db.Uuid
+  fromStage CaseStage? @map("from_stage")
+  toStage   CaseStage? @map("to_stage")
+  message   String
+  metadata  Json?
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz
+
+  case      RegulatoryCase @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  actor     User           @relation(fields: [actorId], references: [id])
+
+  @@index([caseId, createdAt])
+  @@map("case_activities")
+}
+
+model CaseQuotation {
+  id              String               @id @default(uuid()) @db.Uuid
+  caseId          String               @map("case_id") @db.Uuid
+  quotationNumber String               @unique @map("quotation_number") @db.VarChar(50)
+  consultingFee   Decimal              @map("consulting_fee") @db.Decimal(12, 2)
+  governmentFee   Decimal              @map("government_fee") @db.Decimal(12, 2)
+  gstAmount       Decimal              @map("gst_amount") @db.Decimal(12, 2)
+  totalAmount     Decimal              @map("total_amount") @db.Decimal(12, 2)
+  status          QuotationStatus      @default(DRAFT)
+  acceptedAt      DateTime?            @map("accepted_at") @db.Timestamptz
+  createdAt       DateTime             @default(now()) @map("created_at") @db.Timestamptz
+
+  case            RegulatoryCase       @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  milestones      QuotationMilestone[]
+
+  @@index([caseId])
+  @@map("case_quotations")
+}
+
+model QuotationMilestone {
+  id            String          @id @default(uuid()) @db.Uuid
+  quotationId   String          @map("quotation_id") @db.Uuid
+  milestoneName String          @map("milestone_name") @db.VarChar(100)
+  amount        Decimal         @db.Decimal(12, 2)
+  status        MilestoneStatus @default(PENDING)
+  dueDate       DateTime?       @map("due_date") @db.Timestamptz
+
+  quotation     CaseQuotation   @relation(fields: [quotationId], references: [id], onDelete: Cascade)
+
+  @@index([quotationId])
+  @@map("quotation_milestones")
+}
+
+// ============================================================================
+// DOMAIN 3: DOCUMENT VAULT & STATUTORY VERIFICATION
+// ============================================================================
+
+model Document {
+  id                 String                     @id @default(uuid()) @db.Uuid
+  organizationId     String                     @map("organization_id") @db.Uuid
+  uploadedById       String                     @map("uploaded_by_id") @db.Uuid
+  documentType       DocumentType               @map("document_type")
+  fileName           String                     @map("file_name") @db.VarChar(255)
+  s3Key              String                     @map("s3_key")
+  mimeType           String                     @map("mime_type") @db.VarChar(100)
+  fileSizeBytes      Int                        @map("file_size_bytes")
+  sha256Checksum     String                     @map("sha256_checksum") @db.VarChar(64)
+  verificationStatus DocumentVerificationStatus @default(QUARANTINE) @map("verification_status")
+  verifiedById       String?                    @map("verified_by_id") @db.Uuid
+  verifiedAt         DateTime?                  @map("verified_at") @db.Timestamptz
+  rejectionReason    String?                    @map("rejection_reason")
+  expiryDate         DateTime?                  @map("expiry_date") @db.Date
+  createdAt          DateTime                   @default(now()) @map("created_at") @db.Timestamptz
+
+  organization       Organization               @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  uploadedBy         User                       @relation("UploadedBy", fields: [uploadedById], references: [id])
+  verifiedBy         User?                      @relation("VerifiedBy", fields: [verifiedById], references: [id])
+  versions           DocumentVersion[]
+  audits             DocumentAudit[]
+  batchCOA           BatchCOA?
+  form25dSubmission  VerificationSubmission[]   @relation("Form25DDoc")
+  gmpSubmission      VerificationSubmission[]   @relation("GMPDoc")
+  nablSubmission     VerificationSubmission[]   @relation("NABLCoadoc")
+  milestones         ProductionMilestone[]
+
+  @@index([organizationId, documentType])
+  @@index([verificationStatus])
+  @@map("documents")
+}
+
+model DocumentVersion {
+  id             String    @id @default(uuid()) @db.Uuid
+  documentId     String    @map("document_id") @db.Uuid
+  versionNumber  Int       @default(1) @map("version_number")
+  s3Key          String    @map("s3_key")
+  sha256Checksum String    @map("sha256_checksum") @db.VarChar(64)
+  archivedAt     DateTime  @default(now()) @map("archived_at") @db.Timestamptz
+
+  document       Document  @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@index([documentId])
+  @@map("document_versions")
+}
+
+model DocumentAudit {
+  id         String   @id @default(uuid()) @db.Uuid
+  documentId String   @map("document_id") @db.Uuid
+  actorId    String   @map("actor_id") @db.Uuid
+  action     String   @db.VarChar(50)
+  ipAddress  String?  @map("ip_address") @db.VarChar(45)
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  actor      User     @relation(fields: [actorId], references: [id])
+
+  @@index([documentId, createdAt])
+  @@map("document_audits")
+}
+
+model VerificationSubmission {
+  id             String                       @id @default(uuid()) @db.Uuid
+  organizationId String                       @map("organization_id") @db.Uuid
+  submittedById  String                       @map("submitted_by_id") @db.Uuid
+  targetLevel    Int                          @default(3) @map("target_level") @db.SmallInt
+  form25dDocId   String?                      @map("form_25d_doc_id") @db.Uuid
+  gmpDocId       String?                      @map("gmp_doc_id") @db.Uuid
+  nablCoaDocId   String?                      @map("nabl_coa_doc_id") @db.Uuid
+  status         VerificationSubmissionStatus @default(PENDING)
+  reviewedById   String?                      @map("reviewed_by_id") @db.Uuid
+  decisionNotes  String?                      @map("decision_notes")
+  reviewedAt     DateTime?                    @map("reviewed_at") @db.Timestamptz
+  createdAt      DateTime                     @default(now()) @map("created_at") @db.Timestamptz
+
+  organization   Organization                 @relation(fields: [organizationId], references: [id])
+  submittedBy    User                         @relation("SubmittedBy", fields: [submittedById], references: [id])
+  reviewedBy     User?                        @relation("ReviewedBy", fields: [reviewedById], references: [id])
+  form25dDoc     Document?                    @relation("Form25DDoc", fields: [form25dDocId], references: [id])
+  gmpDoc         Document?                    @relation("GMPDoc", fields: [gmpDocId], references: [id])
+  nablCoaDoc     Document?                    @relation("NABLCoadoc", fields: [nablCoaDocId], references: [id])
+
+  @@index([organizationId, status])
+  @@map("verification_submissions")
+}
+
+// ============================================================================
+// DOMAIN 4: PRODUCT CATALOGUE & CLASSICAL FORMULATIONS
+// ============================================================================
+
+model Category {
+  id           String     @id @db.VarChar(50)
+  title        String     @db.VarChar(100)
+  parentId     String?    @map("parent_id") @db.VarChar(50)
+  displayOrder Int        @default(0) @map("display_order") @db.SmallInt
+  iconUrl      String?    @map("icon_url")
+  isActive     Boolean    @default(true) @map("is_active")
+
+  parent       Category?  @relation("CategoryHierarchy", fields: [parentId], references: [id])
+  children     Category[] @relation("CategoryHierarchy")
+  products     Product[]
+
+  @@index([parentId])
+  @@map("categories")
+}
+
+model Brand {
+  id             String       @id @default(uuid()) @db.Uuid
+  organizationId String       @map("organization_id") @db.Uuid
+  name           String       @db.VarChar(100)
+  slug           String       @unique @db.VarChar(100)
+  logoUrl        String?      @map("logo_url")
+  isVerified     Boolean      @default(false) @map("is_verified")
+
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  products       Product[]
+
+  @@index([organizationId])
+  @@map("brands")
+}
+
+model Product {
+  id                  String                 @id @default(uuid()) @db.Uuid
+  organizationId      String                 @map("organization_id") @db.Uuid
+  brandId             String?                @map("brand_id") @db.Uuid
+  categoryId          String                 @map("category_id") @db.VarChar(50)
+  slug                String                 @unique @db.VarChar(255)
+  title               String                 @db.VarChar(255)
+  ayurvedicName       String                 @map("ayurvedic_name") @db.VarChar(255)
+  classicalReference  String?                @map("classical_reference") @db.VarChar(255)
+  latinBinomials      String[]               @default([]) @map("latin_binomials")
+  formulationType     FormulationType        @default(CLASSICAL) @map("formulation_type")
+  containsScheduleE1  Boolean                @default(false) @map("contains_schedule_e1")
+  scheduleE1Notes     String?                @map("schedule_e1_notes")
+  verificationLevel   Int                    @default(1) @map("verification_level") @db.SmallInt
+  status              ProductStatus          @default(DRAFT)
+  createdAt           DateTime               @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt           DateTime               @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  organization        Organization           @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  brand               Brand?                 @relation(fields: [brandId], references: [id])
+  category            Category               @relation(fields: [categoryId], references: [id])
+  variants            ProductVariant[]
+  moderationLogs      ProductModerationLog[]
+  reviews             Review[]
+
+  @@index([organizationId, status])
+  @@index([categoryId, status, verificationLevel])
+  @@index([slug])
+  @@map("products")
+}
+
+model ProductVariant {
+  id                 String               @id @default(uuid()) @db.Uuid
+  productId          String               @map("product_id") @db.Uuid
+  sku                String               @unique @db.VarChar(100)
+  packagingSize      String               @map("packaging_size") @db.VarChar(100)
+  retailMrp          Decimal              @map("retail_mrp") @db.Decimal(10, 2)
+  sellingPrice       Decimal              @map("selling_price") @db.Decimal(10, 2)
+  baseMoq            Int                  @default(1) @map("base_moq")
+  bulk5xDiscountPct  Decimal              @default(8.00) @map("bulk_5x_discount_pct") @db.Decimal(5, 2)
+  stockQuantity      Int                  @default(0) @map("stock_quantity")
+
+  product            Product              @relation(fields: [productId], references: [id], onDelete: Cascade)
+  batchCOAs          BatchCOA[]
+  priceTiers         WholesalePriceTier[]
+  rfqItems           RFQItem[]
+  cartItems          CartItem[]
+  orderItems         OrderItem[]
+
+  @@index([productId])
+  @@index([sku])
+  @@map("product_variants")
+}
+
+model BatchCOA {
+  id                   String         @id @default(uuid()) @db.Uuid
+  variantId            String         @map("variant_id") @db.Uuid
+  batchNumber          String         @map("batch_number") @db.VarChar(100)
+  manufacturingDate    DateTime       @map("manufacturing_date") @db.Date
+  expiryDate           DateTime       @map("expiry_date") @db.Date
+  nablLabName          String         @map("nabl_lab_name") @db.VarChar(255)
+  nablReportNo         String         @map("nabl_report_no") @db.VarChar(100)
+  heavyMetalsPass      Boolean        @default(true) @map("heavy_metals_pass")
+  microbiologicalPass  Boolean        @default(true) @map("microbiological_pass")
+  documentId           String?        @unique @map("document_id") @db.Uuid
+  createdAt            DateTime       @default(now()) @map("created_at") @db.Timestamptz
+
+  variant              ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  document             Document?      @relation(fields: [documentId], references: [id])
+  orderItems           OrderItem[]
+
+  @@index([variantId])
+  @@index([batchNumber])
+  @@map("batch_coas")
+}
+
+model ProductModerationLog {
+  id        String   @id @default(uuid()) @db.Uuid
+  productId String   @map("product_id") @db.Uuid
+  auditorId String   @map("auditor_id") @db.Uuid
+  action    String   @db.VarChar(50)
+  comments  String
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  auditor   User     @relation(fields: [auditorId], references: [id])
+
+  @@index([productId])
+  @@map("product_moderation_logs")
+}
+
+model Review {
+  id              String   @id @default(uuid()) @db.Uuid
+  productId       String   @map("product_id") @db.Uuid
+  userId          String   @map("user_id") @db.Uuid
+  rating          Int      @db.SmallInt
+  comment         String?
+  isVerifiedBuyer Boolean  @default(false) @map("is_verified_buyer")
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  product         Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  user            User     @relation(fields: [userId], references: [id])
+
+  @@unique([productId, userId])
+  @@index([productId])
+  @@map("reviews")
+}
+
+model ComparisonTray {
+  id         String   @id @default(uuid()) @db.Uuid
+  userId     String   @unique @map("user_id") @db.Uuid
+  productIds String[] @default([]) @map("product_ids") @db.Uuid
+  updatedAt  DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("comparison_trays")
+}
+
+// ============================================================================
+// DOMAIN 5: B2B WHOLESALE PROCUREMENT & MULTI-ITEM RFQ
+// ============================================================================
+
+model WholesalePriceTier {
+  id                 String         @id @default(uuid()) @db.Uuid
+  variantId          String         @map("variant_id") @db.Uuid
+  minQuantity        Int            @map("min_quantity")
+  unitPrice          Decimal        @map("unit_price") @db.Decimal(10, 2)
+  discountPercentage Decimal        @map("discount_percentage") @db.Decimal(5, 2)
+
+  variant            ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+
+  @@index([variantId])
+  @@map("wholesale_price_tiers")
+}
+
+model RFQ {
+  id                  String          @id @default(uuid()) @db.Uuid
+  referenceNo         String          @unique @map("reference_no") @db.VarChar(50)
+  buyerOrganizationId String          @map("buyer_organization_id") @db.Uuid
+  status              RfqStatus       @default(DRAFT)
+  targetDeliveryDate  DateTime        @map("target_delivery_date") @db.Date
+  paymentTerms        String          @default("30_DAYS_ESCROW") @map("payment_terms") @db.VarChar(100)
+  deliveryState       String          @map("delivery_state") @db.VarChar(100)
+  createdAt           DateTime        @default(now()) @map("created_at") @db.Timestamptz
+
+  buyerOrganization   Organization    @relation("BuyerOrg", fields: [buyerOrganizationId], references: [id])
+  items               RFQItem[]
+  quotes              SupplierQuote[]
+  purchaseOrder       PurchaseOrder?
+
+  @@index([buyerOrganizationId, status])
+  @@map("rfqs")
+}
+
+model RFQItem {
+  id              String         @id @default(uuid()) @db.Uuid
+  rfqId           String         @map("rfq_id") @db.Uuid
+  variantId       String         @map("variant_id") @db.Uuid
+  targetQuantity  Int            @map("target_quantity")
+  targetUnitPrice Decimal?       @map("target_unit_price") @db.Decimal(10, 2)
+  packagingSpec   String?        @map("packaging_spec")
+
+  rfq             RFQ            @relation(fields: [rfqId], references: [id], onDelete: Cascade)
+  variant         ProductVariant @relation(fields: [variantId], references: [id])
+
+  @@index([rfqId])
+  @@map("rfq_items")
+}
+
+model SupplierQuote {
+  id                     String              @id @default(uuid()) @db.Uuid
+  rfqId                  String              @map("rfq_id") @db.Uuid
+  supplierOrganizationId String              @map("supplier_organization_id") @db.Uuid
+  quotedUnitPrice        Decimal             @map("quoted_unit_price") @db.Decimal(12, 2)
+  leadTimeDays           Int                 @map("lead_time_days")
+  quoteValidityDate      DateTime            @map("quote_validity_date") @db.Date
+  status                 SupplierQuoteStatus @default(SUBMITTED)
+  createdAt              DateTime            @default(now()) @map("created_at") @db.Timestamptz
+
+  rfq                    RFQ                 @relation(fields: [rfqId], references: [id], onDelete: Cascade)
+  supplierOrganization   Organization        @relation("SupplierOrg", fields: [supplierOrganizationId], references: [id])
+  purchaseOrder          PurchaseOrder?
+
+  @@index([rfqId, status])
+  @@index([supplierOrganizationId])
+  @@map("supplier_quotes")
+}
+
+model PurchaseOrder {
+  id            String                @id @default(uuid()) @db.Uuid
+  poNumber      String                @unique @map("po_number") @db.VarChar(50)
+  rfqId         String                @unique @map("rfq_id") @db.Uuid
+  quoteId       String                @unique @map("quote_id") @db.Uuid
+  buyerOrgId    String                @map("buyer_org_id") @db.Uuid
+  supplierOrgId String                @map("supplier_org_id") @db.Uuid
+  totalAmount   Decimal               @map("total_amount") @db.Decimal(12, 2)
+  gstAmount     Decimal               @map("gst_amount") @db.Decimal(12, 2)
+  status        String                @default("ISSUED") @db.VarChar(30)
+  createdAt     DateTime              @default(now()) @map("created_at") @db.Timestamptz
+
+  rfq           RFQ                   @relation(fields: [rfqId], references: [id])
+  quote         SupplierQuote         @relation(fields: [quoteId], references: [id])
+  buyerOrg      Organization          @relation("BuyerPO", fields: [buyerOrgId], references: [id])
+  supplierOrg   Organization          @relation("SupplierPO", fields: [supplierOrgId], references: [id])
+  milestones    ProductionMilestone[]
+
+  @@index([buyerOrgId])
+  @@index([supplierOrgId])
+  @@map("purchase_orders")
+}
+
+model ProductionMilestone {
+  id               String          @id @default(uuid()) @db.Uuid
+  poId             String          @map("po_id") @db.Uuid
+  milestoneName    String          @map("milestone_name") @db.VarChar(100)
+  status           MilestoneStatus @default(PENDING)
+  proofDocumentId  String?         @map("proof_document_id") @db.Uuid
+  completedAt      DateTime?       @map("completed_at") @db.Timestamptz
+
+  purchaseOrder    PurchaseOrder   @relation(fields: [poId], references: [id], onDelete: Cascade)
+  proofDocument    Document?       @relation(fields: [proofDocumentId], references: [id])
+
+  @@index([poId])
+  @@map("production_milestones")
+}
+
+// ============================================================================
+// DOMAIN 6: COMMERCE, ORDERS, ESCROW & PAYMENTS
+// ============================================================================
+
+model Cart {
+  id                    String     @id @default(uuid()) @db.Uuid
+  userId                String?    @unique @map("user_id") @db.Uuid
+  sessionToken          String?    @unique @map("session_token") @db.VarChar(100)
+  reservationExpiresAt  DateTime?  @map("reservation_expires_at") @db.Timestamptz
+  createdAt             DateTime   @default(now()) @map("created_at") @db.Timestamptz
+
+  user                  User?      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items                 CartItem[]
+
+  @@map("carts")
+}
+
+model CartItem {
+  id        String         @id @default(uuid()) @db.Uuid
+  cartId    String         @map("cart_id") @db.Uuid
+  variantId String         @map("variant_id") @db.Uuid
+  quantity  Int            @default(1)
+  unitPrice Decimal        @map("unit_price") @db.Decimal(10, 2)
+
+  cart      Cart           @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  variant   ProductVariant @relation(fields: [variantId], references: [id])
+
+  @@unique([cartId, variantId])
+  @@map("cart_items")
+}
+
+model Order {
+  id              String       @id @default(uuid()) @db.Uuid
+  orderNumber     String       @unique @map("order_number") @db.VarChar(50)
+  customerId      String       @map("customer_id") @db.Uuid
+  organizationId  String?      @map("organization_id") @db.Uuid
+  orderType       OrderType    @default(B2C) @map("order_type")
+  status          OrderStatus  @default(ORDER_PLACED)
+  subtotalAmount  Decimal      @map("subtotal_amount") @db.Decimal(12, 2)
+  taxAmount       Decimal      @map("tax_amount") @db.Decimal(12, 2)
+  shippingAmount  Decimal      @default(0.00) @map("shipping_amount") @db.Decimal(12, 2)
+  grandTotal      Decimal      @map("grand_total") @db.Decimal(12, 2)
+  shippingAddress Json         @map("shipping_address")
+  awbNumber       String?      @map("awb_number") @db.VarChar(100)
+  createdAt       DateTime     @default(now()) @map("created_at") @db.Timestamptz
+
+  customer        User         @relation(fields: [customerId], references: [id])
+  organization    Organization? @relation("B2BOrg", fields: [organizationId], references: [id])
+  items           OrderItem[]
+  payments        Payment[]
+  escrowHold      EscrowHold?
+
+  @@index([customerId])
+  @@index([organizationId])
+  @@index([status])
+  @@map("orders")
+}
+
+model OrderItem {
+  id         String         @id @default(uuid()) @db.Uuid
+  orderId    String         @map("order_id") @db.Uuid
+  variantId  String         @map("variant_id") @db.Uuid
+  quantity   Int
+  unitPrice  Decimal        @map("unit_price") @db.Decimal(10, 2)
+  taxRatePct Decimal        @map("tax_rate_pct") @db.Decimal(5, 2)
+  batchCoaId String?        @map("batch_coa_id") @db.Uuid
+
+  order      Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  variant    ProductVariant @relation(fields: [variantId], references: [id])
+  batchCOA   BatchCOA?      @relation(fields: [batchCoaId], references: [id], onDelete: Restrict)
+
+  @@index([orderId])
+  @@map("order_items")
+}
+
+model Payment {
+  id                String        @id @default(uuid()) @db.Uuid
+  orderId           String        @map("order_id") @db.Uuid
+  gateway           String        @default("RAZORPAY") @db.VarChar(30)
+  razorpayOrderId   String        @map("razorpay_order_id") @db.VarChar(100)
+  razorpayPaymentId String?       @map("razorpay_payment_id") @db.VarChar(100)
+  razorpaySignature String?       @map("razorpay_signature") @db.VarChar(255)
+  amountPaise       BigInt        @map("amount_paise")
+  status            PaymentStatus @default(CREATED)
+  createdAt         DateTime      @default(now()) @map("created_at") @db.Timestamptz
+
+  order             Order         @relation(fields: [orderId], references: [id])
+
+  @@index([orderId])
+  @@index([razorpayOrderId])
+  @@map("payments")
+}
+
+model EscrowHold {
+  id               String       @id @default(uuid()) @db.Uuid
+  orderId          String       @unique @map("order_id") @db.Uuid
+  sellerOrgId      String       @map("seller_org_id") @db.Uuid
+  amountHeld       Decimal      @map("amount_held") @db.Decimal(12, 2)
+  commissionAmount Decimal      @map("commission_amount") @db.Decimal(12, 2)
+  status           EscrowStatus @default(HELD)
+  disbursedAt      DateTime?    @map("disbursed_at") @db.Timestamptz
+
+  order            Order        @relation(fields: [orderId], references: [id])
+  sellerOrg        Organization @relation(fields: [sellerOrgId], references: [id])
+
+  @@index([sellerOrgId, status])
+  @@map("escrow_holds")
+}
+
+model PayoutSettlement {
+  id            String       @id @default(uuid()) @db.Uuid
+  sellerOrgId   String       @map("seller_org_id") @db.Uuid
+  payoutBatchId String       @map("payout_batch_id") @db.VarChar(100)
+  netAmount     Decimal      @map("net_amount") @db.Decimal(12, 2)
+  gstTdsAmount  Decimal      @map("gst_tds_amount") @db.Decimal(12, 2)
+  utrNumber     String?      @map("utr_number") @db.VarChar(100)
+  status        PayoutStatus @default(PROCESSED)
+  processedAt   DateTime     @default(now()) @map("processed_at") @db.Timestamptz
+
+  sellerOrg     Organization @relation(fields: [sellerOrgId], references: [id])
+
+  @@index([sellerOrgId])
+  @@map("payout_settlements")
+}
+
+model AuditLog {
+  id             String        @id @default(uuid()) @db.Uuid
+  actorId        String?       @map("actor_id") @db.Uuid
+  organizationId String?       @map("organization_id") @db.Uuid
+  action         String        @db.VarChar(100)
+  resourceType   String        @map("resource_type") @db.VarChar(50)
+  resourceId     String        @map("resource_id") @db.VarChar(100)
+  beforeState    Json?         @map("before_state")
+  afterState     Json?         @map("after_state")
+  previousHash   String?       @map("previous_hash") @db.VarChar(64)
+  currentHash    String?       @map("current_hash") @db.VarChar(64)
+  ipAddress      String?       @map("ip_address") @db.VarChar(45)
+  createdAt      DateTime      @default(now()) @map("created_at") @db.Timestamptz
+
+  actor          User?         @relation(fields: [actorId], references: [id])
+  organization   Organization? @relation(fields: [organizationId], references: [id])
+
+  @@index([resourceType, resourceId])
+  @@index([actorId])
+  @@index([organizationId, createdAt])
   @@map("audit_logs")
 }
-
-model SystemHealth {
-  id            String   @id @default(uuid())
-  service       String   @unique
-  status        String
-  lastCheckedAt DateTime @default(now())
-  metadata      Json?
-
-  @@map("system_health")
-}
-
