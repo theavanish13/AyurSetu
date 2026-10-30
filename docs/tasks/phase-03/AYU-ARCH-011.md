@@ -2,7 +2,7 @@
 
 **Phase:** Phase 03 – System Architecture Design  
 **Task ID:** `AYU-ARCH-011`  
-**Status:** `BACKLOG`  
+**Status:** `COMPLETED`  
 **Priority:** `HIGH`  
 **Lead Workstream:** Architecture & Systems Design Team  
 **Primary Deliverables:** File Storage Architecture in docs/architecture/file-storage-architecture.md  
@@ -88,13 +88,13 @@ The following repository files and directories are directly touched or created b
 
 ## 6. Acceptance Criteria Checklist
 
-- [ ] Object storage architecture documented with zero server-side file buffering
-- [ ] Presigned URL workflow and security parameters specified
-- [ ] `AYU-ARCH-011-01`: Design S3/R2 bucket topology, IAM policies, and private vs public bucket segregation fully implemented and verified
-- [ ] `AYU-ARCH-011-02`: Design presigned PUT URL generation pipeline for direct browser uploads with content-length restrictions fully implemented and verified
-- [ ] `AYU-ARCH-011-03`: Design presigned GET URL generation with dynamic 15-minute expiration for sensitive Form 25D/GMP files fully implemented and verified
-- [ ] `AYU-ARCH-011-04`: Design asynchronous file processing pipeline (antivirus scanning, PDF watermarking, image thumbnailing) fully implemented and verified
-- [ ] `AYU-ARCH-011-05`: Design document retention, archiving, and DPDPA-compliant cryptographic erasure procedures fully implemented and verified
+- [x] Object storage architecture documented with zero server-side file buffering
+- [x] Presigned URL workflow and security parameters specified
+- [x] `AYU-ARCH-011-01`: Design S3/R2 bucket topology, IAM policies, and private vs public bucket segregation fully implemented and verified
+- [x] `AYU-ARCH-011-02`: Design presigned PUT URL generation pipeline for direct browser uploads with content-length restrictions fully implemented and verified
+- [x] `AYU-ARCH-011-03`: Design presigned GET URL generation with dynamic 15-minute expiration for sensitive Form 25D/GMP files fully implemented and verified
+- [x] `AYU-ARCH-011-04`: Design asynchronous file processing pipeline (antivirus scanning, PDF watermarking, image thumbnailing) fully implemented and verified
+- [x] `AYU-ARCH-011-05`: Design document retention, archiving, and DPDPA-compliant cryptographic erasure procedures fully implemented and verified
 
 ---
 
