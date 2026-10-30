@@ -83,3 +83,4 @@ INSERT INTO organizations (id, legal_name, trade_name, pan_number)
 VALUES (gen_random_uuid(), 'Fake Org', 'Fake', '12345INVALID');
 -- Expected result: ERROR 23514: violates check constraint "chk_organizations_pan_format"
 ```
+

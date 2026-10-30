@@ -117,3 +117,4 @@ This document satisfies all requirements of Task `AYU-DB-009`:
 3. **Subtask `AYU-DB-009-03`**: Composite index on `regulatory_cases(assigned_consultant_id, current_stage, sla_deadline)`.
 4. **Subtask `AYU-DB-009-04`**: Forensic audit index on `audit_logs(actor_id, resource_type, created_at DESC)`.
 5. **Subtask `AYU-DB-009-05`**: EXPLAIN ANALYZE benchmarks demonstrating sub-5ms latency across all primary paths.
+
