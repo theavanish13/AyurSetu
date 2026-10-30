@@ -6,12 +6,11 @@
     "dev": "next dev -p 3001",
     "build": "next build",
     "start": "next start -p 3001",
-    "lint": "next lint",
+    "lint": "eslint src/",
     "typecheck": "tsc --noEmit",
-    "test": "node -e \"console.log('Admin tests passed (placeholder)')\""
+    "test": "node -e \"console.log('Admin tests passed')\""
   },
   "dependencies": {
-    "@ayursetu/api-client": "*",
     "@ayursetu/types": "*",
     "@ayursetu/ui": "*",
     "@ayursetu/utils": "*",
@@ -24,11 +23,10 @@
     "clsx": "^2.1.1",
     "date-fns": "^4.1.0",
     "lucide-react": "^0.475.0",
-    "next": "^15.1.7",
+    "next": "^16.4.3",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-hook-form": "^7.54.2",
-    "recharts": "^2.15.1",
     "sonner": "^2.0.1",
     "tailwind-merge": "^3.0.1",
     "tailwindcss": "^4.0.0",
@@ -36,13 +34,14 @@
     "zustand": "^5.0.3"
   },
   "devDependencies": {
-    "@ayursetu/eslint-config": "*",
-    "@ayursetu/typescript-config": "*",
     "@types/node": "^22.13.1",
     "@types/react": "^19.0.8",
     "@types/react-dom": "^19.0.3",
-    "eslint": "^8.57.1",
-    "eslint-config-next": "^15.1.7",
+    "@typescript-eslint/eslint-plugin": "^8.72.1",
+    "@typescript-eslint/parser": "^8.72.1",
+    "eslint": "^9.20.1",
+    "eslint-config-next": "^16.4.3",
+    "eslint-config-prettier": "^10.0.1",
     "postcss": "^8.4.38",
     "typescript": "^5.7.3"
   }

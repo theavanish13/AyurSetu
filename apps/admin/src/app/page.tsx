@@ -6,8 +6,6 @@ import {
   PackageCheck,
   FileText,
   Briefcase,
-  ShoppingCart,
-  CreditCard,
   Settings,
   ShieldCheck,
   Search,
@@ -15,30 +13,26 @@ import {
   Clock,
   TrendingUp,
   AlertTriangle,
+  Store,
+  Layers,
 } from "lucide-react";
 
 export default function AdminDashboardPage() {
   const navItems = [
     { name: "Dashboard", icon: TrendingUp, href: "/", active: true },
-    { name: "Users & Roles", icon: Users, href: "/users" },
+    { name: "Users", icon: Users, href: "/users" },
     { name: "Organizations", icon: Building2, href: "/organizations" },
     {
-      name: "Manufacturer Verification",
+      name: "Manufacturers",
       icon: ShieldCheck,
       href: "/manufacturers",
       count: 4,
     },
-    {
-      name: "Product Moderation",
-      icon: PackageCheck,
-      href: "/products",
-      count: 12,
-    },
-    { name: "Regulatory Cases", icon: FileText, href: "/regulatory", count: 7 },
-    { name: "Consultancy Service", icon: Briefcase, href: "/consultancy" },
-    { name: "Orders & Shipments", icon: ShoppingCart, href: "/orders" },
-    { name: "Payments & Escrow", icon: CreditCard, href: "/payments" },
-    { name: "Platform Settings", icon: Settings, href: "/settings" },
+    { name: "Distributors", icon: Store, href: "/distributors" },
+    { name: "Products", icon: PackageCheck, href: "/products", count: 12 },
+    { name: "Regulatory", icon: FileText, href: "/regulatory", count: 7 },
+    { name: "Consultancy", icon: Briefcase, href: "/consultancy" },
+    { name: "Settings", icon: Settings, href: "/settings" },
   ];
 
   return (
@@ -53,7 +47,7 @@ export default function AdminDashboardPage() {
             <div className="text-base font-bold text-slate-900 leading-none">
               AyurSetu
             </div>
-            <div className="text-xs text-slate-500 mt-1">Admin Backoffice</div>
+            <div className="text-xs text-slate-500 mt-1">Admin Dashboard</div>
           </div>
         </div>
 
@@ -84,7 +78,7 @@ export default function AdminDashboardPage() {
         </nav>
 
         <div className="p-4 border-t border-slate-200 text-xs text-slate-500">
-          AyurSetu v1.0.0-rc1
+          AyurSetu v1.0.0
           <div className="text-slate-400">Environment: Development</div>
         </div>
       </aside>
@@ -135,11 +129,11 @@ export default function AdminDashboardPage() {
         <main className="flex-1 p-8 overflow-y-auto">
           <div className="mb-8">
             <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-              Compliance & Operations Overview
+              Operations & Compliance Dashboard
             </h1>
             <p className="text-sm text-slate-500 mt-1">
-              Real-time monitoring of regulatory applications, marketplace
-              moderation, and system activities.
+              Centralized monitoring of regulatory cases, organization
+              onboarding, and product moderation.
             </p>
           </div>
 
@@ -163,7 +157,7 @@ export default function AdminDashboardPage() {
             <Card>
               <CardHeader className="flex flex-row items-center justify-between pb-2">
                 <CardTitle className="text-sm font-medium text-slate-500">
-                  Pending Manufacturer Verification
+                  Pending Verification
                 </CardTitle>
                 <Building2 className="h-4 w-4 text-slate-400" />
               </CardHeader>
@@ -194,22 +188,20 @@ export default function AdminDashboardPage() {
             <Card>
               <CardHeader className="flex flex-row items-center justify-between pb-2">
                 <CardTitle className="text-sm font-medium text-slate-500">
-                  Escrow Protected Volume
+                  Verified Organizations
                 </CardTitle>
-                <CreditCard className="h-4 w-4 text-slate-400" />
+                <Layers className="h-4 w-4 text-slate-400" />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold text-emerald-800">
-                  ₹42,80,000
-                </div>
+                <div className="text-2xl font-bold text-emerald-800">48</div>
                 <p className="text-xs text-emerald-600 mt-1">
-                  Across 18 wholesale orders
+                  Manufacturers & Distributors
                 </p>
               </CardContent>
             </Card>
           </div>
 
-          {/* Action Queue Placeholder */}
+          {/* Action Queue */}
           <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-base font-semibold text-slate-900">

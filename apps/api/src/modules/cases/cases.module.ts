@@ -1,8 +1,10 @@
 ﻿import { Module } from "@nestjs/common";
+import { CasesController } from "./cases.controller";
+import { CasesService } from "./cases.service";
 
 @Module({
-  controllers: [],
-  providers: [],
-  exports: [],
+  controllers: [CasesController],
+  providers: [CasesService],
+  exports: [CasesService],
 })
 export class CasesModule {}

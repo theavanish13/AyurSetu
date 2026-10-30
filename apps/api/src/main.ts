@@ -2,20 +2,17 @@ import { NestFactory } from "@nestjs/core";
 import { ValidationPipe, Logger } from "@nestjs/common";
 import { SwaggerModule, DocumentBuilder } from "@nestjs/swagger";
 import helmet from "helmet";
-import compression from "compression";
-import cookieParser from "cookie-parser";
+import * as cookieParser from "cookie-parser";
 import { AppModule } from "./app.module";
 import { AllExceptionsFilter } from "./common/filters/http-exception.filter";
 import { TransformInterceptor } from "./common/interceptors/transform.interceptor";
-import { LoggingInterceptor } from "./common/interceptors/logging.interceptor";
 
 async function bootstrap() {
   const logger = new Logger("Bootstrap");
   const app = await NestFactory.create(AppModule);
 
-  // Security headers & utilities
+  // Security headers & cookie parsing
   app.use(helmet());
-  app.use(compression());
   app.use(cookieParser());
 
   // CORS configuration
@@ -29,11 +26,11 @@ async function bootstrap() {
     allowedHeaders: ["Content-Type", "Authorization", "X-Requested-With"],
   });
 
-  // Global API Versioning & Prefix
+  // Global API Prefix
   const API_PREFIX = "api/v1";
   app.setGlobalPrefix(API_PREFIX);
 
-  // Global Pipes & Interceptors
+  // Global Validation & Exception Handling
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
@@ -45,30 +42,16 @@ async function bootstrap() {
     }),
   );
   app.useGlobalFilters(new AllExceptionsFilter());
-  app.useGlobalInterceptors(
-    new LoggingInterceptor(),
-    new TransformInterceptor(),
-  );
+  app.useGlobalInterceptors(new TransformInterceptor());
 
   // Swagger Documentation Setup
   const config = new DocumentBuilder()
     .setTitle("AyurSetu API")
     .setDescription(
-      "AYUSH Regulatory Consultancy & B2B/B2C Marketplace Central Backend API",
+      "AYUSH Regulatory Consultancy & Marketplace Backend REST API",
     )
     .setVersion("1.0")
-    .addBearerAuth(
-      {
-        type: "http",
-        scheme: "bearer",
-        bearerFormat: "JWT",
-        name: "Authorization",
-        description: "Enter your JWT token",
-        in: "header",
-      },
-      "JWT-auth",
-    )
-    .addTag("Health", "System and infrastructure health monitoring")
+    .addTag("Health", "System and database health monitoring")
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
@@ -78,9 +61,7 @@ async function bootstrap() {
 
   const port = process.env.PORT || 4000;
   await app.listen(port);
-  logger.log(
-    `AyurSetu Central API running on http://localhost:${port}/${API_PREFIX}`,
-  );
+  logger.log(`AyurSetu API running on http://localhost:${port}/${API_PREFIX}`);
   logger.log(
     `Interactive API Documentation available at http://localhost:${port}/docs`,
   );

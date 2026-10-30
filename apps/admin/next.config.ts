@@ -6,7 +6,6 @@ const nextConfig: NextConfig = {
     "@ayursetu/types",
     "@ayursetu/validations",
     "@ayursetu/utils",
-    "@ayursetu/api-client",
   ],
   reactStrictMode: true,
 };
