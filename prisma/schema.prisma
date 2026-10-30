@@ -1,0 +1,110 @@
+// AyurSetu - Foundation Prisma Schema
+// Note: Full relational domain schema will be modeled in the dedicated database design phase.
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum UserRole {
+  SUPER_ADMIN
+  ADMIN
+  REGULATORY_CONSULTANT
+  MANUFACTURER
+  BRAND_OWNER
+  DISTRIBUTOR
+  RETAIL_CUSTOMER
+}
+
+enum UserStatus {
+  ACTIVE
+  PENDING_VERIFICATION
+  SUSPENDED
+  DEACTIVATED
+}
+
+enum OrganizationType {
+  MANUFACTURER
+  BRAND_OWNER
+  DISTRIBUTOR
+  CONSULTANCY_FIRM
+  LABORATORY
+}
+
+enum VerificationStatus {
+  UNVERIFIED
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+model User {
+  id               String       @id @default(uuid())
+  email            String       @unique
+  passwordHash     String
+  firstName        String
+  lastName         String
+  phone            String?
+  role             UserRole     @default(RETAIL_CUSTOMER)
+  status           UserStatus   @default(PENDING_VERIFICATION)
+  organizationId   String?
+  organization     Organization? @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+
+  auditLogs        AuditLog[]
+
+  @@index([email])
+  @@index([role])
+  @@map("users")
+}
+
+model Organization {
+  id                 String             @id @default(uuid())
+  name               String
+  legalName          String
+  type               OrganizationType
+  registrationNumber String?
+  gstin              String?
+  ayushLicenseNumber String?
+  verificationStatus VerificationStatus @default(UNVERIFIED)
+  isVerified         Boolean            @default(false)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  users              User[]
+
+  @@index([type])
+  @@index([verificationStatus])
+  @@map("organizations")
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  action    String
+  entity    String
+  entityId  String?
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  details   Json?
+  ipAddress String?
+  createdAt DateTime @default(now())
+
+  @@index([entity, entityId])
+  @@index([userId])
+  @@map("audit_logs")
+}
+
+model SystemHealth {
+  id            String   @id @default(uuid())
+  service       String   @unique
+  status        String
+  lastCheckedAt DateTime @default(now())
+  metadata      Json?
+
+  @@map("system_health")
+}

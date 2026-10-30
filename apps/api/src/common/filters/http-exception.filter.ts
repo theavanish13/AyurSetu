@@ -1,0 +1,63 @@
+import {
+  ExceptionFilter,
+  Catch,
+  ArgumentsHost,
+  HttpException,
+  HttpStatus,
+  Logger,
+} from "@nestjs/common";
+import { Request, Response } from "express";
+
+@Catch()
+export class AllExceptionsFilter implements ExceptionFilter {
+  private readonly logger = new Logger(AllExceptionsFilter.name);
+
+  catch(exception: unknown, host: ArgumentsHost) {
+    const ctx = host.switchToHttp();
+    const response = ctx.getResponse<Response>();
+    const request = ctx.getRequest<Request>();
+
+    const status =
+      exception instanceof HttpException
+        ? exception.getStatus()
+        : HttpStatus.INTERNAL_SERVER_ERROR;
+
+    const exceptionResponse =
+      exception instanceof HttpException ? exception.getResponse() : null;
+
+    let message = "Internal server error";
+    let details: unknown = null;
+
+    if (typeof exceptionResponse === "string") {
+      message = exceptionResponse;
+    } else if (
+      exceptionResponse &&
+      typeof exceptionResponse === "object" &&
+      "message" in exceptionResponse
+    ) {
+      const resp = exceptionResponse as Record<string, unknown>;
+      message = Array.isArray(resp.message)
+        ? resp.message.join(", ")
+        : String(resp.message);
+      details = resp.error || resp;
+    } else if (exception instanceof Error) {
+      message = exception.message;
+    }
+
+    this.logger.error(
+      `[${request.method}] ${request.url} - Status: ${status} - Error: ${message}`,
+      exception instanceof Error ? exception.stack : undefined,
+    );
+
+    response.status(status).json({
+      success: false,
+      error: {
+        code: HttpStatus[status] || "ERROR",
+        message,
+        details: process.env.NODE_ENV === "production" ? undefined : details,
+      },
+      path: request.url,
+      timestamp: new Date().toISOString(),
+    });
+  }
+}
