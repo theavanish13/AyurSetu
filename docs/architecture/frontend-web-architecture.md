@@ -299,3 +299,4 @@ graph TD
 | **`useCartStore`** | `items[]`, `reservationExpiresAt`, `isDrawerOpen` | `localStorage` | Flyout shopping cart drawer and active 15:00 countdown timer. |
 | **`useCompareStore`** | `selectedProducts[]` (max 3), `isModalOpen` | `sessionStorage` | Persistent bottom comparison tray and side-by-side 3-way modal. |
 | **`useQuoteStore`** | `quoteItems[]` (`st.quote`), `targetDeliveryDate` | `localStorage` | Multi-item B2B RFQ builder tray with custom volume inputs. |
+

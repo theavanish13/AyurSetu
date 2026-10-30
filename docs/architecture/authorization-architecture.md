@@ -299,3 +299,4 @@ This document satisfies all criteria of Task `AYU-ARCH-008`:
 3. Strict `OrganizationTenantGuard` validating `X-Organization-Id` against active tenant membership.
 4. ABAC resource ownership assertions blocking cross-tenant tampering.
 5. Unified client `<Gatekeeper>` React component and `usePermission` hook contract.
+

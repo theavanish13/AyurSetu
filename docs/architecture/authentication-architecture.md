@@ -206,3 +206,4 @@ Because access tokens have a maximum lifespan of 15 minutes (`900s`), blackliste
 
 * **DPDPA 2023 Compliance:** User phone numbers and email addresses are treated as sensitive digital personal identifiers. Consent records are stored at registration with timestamps and privacy policy versions.
 * **Audit Trail Integration:** Every successful login, failed attempt, 2FA prompt, password reset, and session revocation generates an immutable log entry in `AuditModule` capturing IP, User-Agent, and event type.
+

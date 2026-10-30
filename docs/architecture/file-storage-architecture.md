@@ -155,3 +155,4 @@ This document satisfies all requirements of Task `AYU-ARCH-011`:
 3. 15-minute presigned GET access URLs with cryptographic audit logging.
 4. Asynchronous ClamAV antivirus scanning, PDF audit watermarking, and Sharp WebP thumbnailing.
 5. Statutory 5-year retention compliance with S3 Glacier lifecycle and DPDPA crypto-shredding procedures.
+
