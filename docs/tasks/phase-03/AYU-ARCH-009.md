@@ -2,7 +2,7 @@
 
 **Phase:** Phase 03 – System Architecture Design  
 **Task ID:** `AYU-ARCH-009`  
-**Status:** `BACKLOG`  
+**Status:** `COMPLETED`  
 **Priority:** `CRITICAL`  
 **Lead Workstream:** Architecture & Systems Design Team  
 **Primary Deliverables:** Data Storage Architecture in docs/architecture/data-storage-architecture.md  
@@ -88,13 +88,13 @@ The following repository files and directories are directly touched or created b
 
 ## 6. Acceptance Criteria Checklist
 
-- [ ] Data storage and caching blueprint documented
-- [ ] Redis key namespacing and distributed locking mechanics specified
-- [ ] `AYU-ARCH-009-01`: Design PostgreSQL connection pooling strategy, schema isolation, and index maintenance plan fully implemented and verified
-- [ ] `AYU-ARCH-009-02`: Design Redis key namespacing convention (session, cache, locks, queues, rate-limiting) fully implemented and verified
-- [ ] `AYU-ARCH-009-03`: Design distributed inventory locking (Redis Redlock) for 15m cart reservation and checkout stock holds fully implemented and verified
-- [ ] `AYU-ARCH-009-04`: Design cache invalidation strategies (event-driven tag invalidation upon product/catalogue updates) fully implemented and verified
-- [ ] `AYU-ARCH-009-05`: Design read-replica readiness and query routing strategy for future high-read scaling fully implemented and verified
+- [x] Data storage and caching blueprint documented
+- [x] Redis key namespacing and distributed locking mechanics specified
+- [x] `AYU-ARCH-009-01`: Design PostgreSQL connection pooling strategy, schema isolation, and index maintenance plan fully implemented and verified
+- [x] `AYU-ARCH-009-02`: Design Redis key namespacing convention (session, cache, locks, queues, rate-limiting) fully implemented and verified
+- [x] `AYU-ARCH-009-03`: Design distributed inventory locking (Redis Redlock) for 15m cart reservation and checkout stock holds fully implemented and verified
+- [x] `AYU-ARCH-009-04`: Design cache invalidation strategies (event-driven tag invalidation upon product/catalogue updates) fully implemented and verified
+- [x] `AYU-ARCH-009-05`: Design read-replica readiness and query routing strategy for future high-read scaling fully implemented and verified
 
 ---
 
