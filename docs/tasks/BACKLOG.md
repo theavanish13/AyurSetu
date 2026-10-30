@@ -1,6 +1,6 @@
 # AyurSetu Engineering Backlog
 
-This backlog organizes all **179 tasks** across business domains for sprint planning.
+This backlog organizes all **181 tasks** across business domains for sprint planning.
 
 ---
 
@@ -113,20 +113,22 @@ This backlog organizes all **179 tasks** across business domains for sprint plan
 | **AYU-REQ-014** | MVP Scope Definition & Release Gate Criteria | `HIGH` | AYU-REQ-007, AYU-REQ-008, AYU-REQ-009, AYU-REQ-010 | [PHASE-01-REQUIREMENTS.md](../phases/PHASE-01-REQUIREMENTS.md) |
 | **AYU-REQ-015** | Feature Dependency & Inter-Domain Matrix | `HIGH` | AYU-REQ-008, AYU-REQ-009, AYU-REQ-010 | [PHASE-01-REQUIREMENTS.md](../phases/PHASE-01-REQUIREMENTS.md) |
 | **AYU-REQ-016** | Requirements Traceability Matrix (RTM) & Acceptance Verification | `MEDIUM` | AYU-REQ-008, AYU-REQ-009, AYU-REQ-010, AYU-REQ-011 | [PHASE-01-REQUIREMENTS.md](../phases/PHASE-01-REQUIREMENTS.md) |
-| **AYU-ROLE-001** | Identify All Platform Users & Archetypes | `CRITICAL` | AYU-REQ-001 | [PHASE-02-ROLES-AND-USER-JOURNEYS.md](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) |
-| **AYU-ROLE-002** | Define Platform-Level Administrative Roles | `CRITICAL` | AYU-ROLE-001 | [PHASE-02-ROLES-AND-USER-JOURNEYS.md](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) |
-| **AYU-ROLE-003** | Define Organization-Level Roles & Tenant Hierarchy | `CRITICAL` | AYU-ROLE-001 | [PHASE-02-ROLES-AND-USER-JOURNEYS.md](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) |
-| **AYU-ROLE-004** | Define Granular Permission Registry | `CRITICAL` | AYU-ROLE-002, AYU-ROLE-003 | [PHASE-02-ROLES-AND-USER-JOURNEYS.md](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) |
-| **AYU-ROLE-005** | Create Role-Permission Matrix | `HIGH` | AYU-ROLE-004 | [PHASE-02-ROLES-AND-USER-JOURNEYS.md](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) |
-| **AYU-ROLE-006** | Define Resource Ownership & Tenant Isolation Rules | `CRITICAL` | AYU-ROLE-003, AYU-ROLE-004 | [PHASE-02-ROLES-AND-USER-JOURNEYS.md](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) |
-| **AYU-ROLE-007** | Document User Registration & Authentication Journeys | `HIGH` | AYU-ROLE-001 | [PHASE-02-ROLES-AND-USER-JOURNEYS.md](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) |
-| **AYU-ROLE-008** | Document Organization Onboarding Journeys | `HIGH` | AYU-ROLE-007 | [PHASE-02-ROLES-AND-USER-JOURNEYS.md](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) |
-| **AYU-ROLE-009** | Document Verification & Moderation Journeys | `HIGH` | AYU-ROLE-008 | [PHASE-02-ROLES-AND-USER-JOURNEYS.md](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) |
-| **AYU-ROLE-010** | Document Regulatory Consultancy Journeys | `CRITICAL` | AYU-ROLE-001, AYU-ROLE-006 | [PHASE-02-ROLES-AND-USER-JOURNEYS.md](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) |
-| **AYU-ROLE-011** | Document B2C Marketplace Discovery & Checkout Journeys | `HIGH` | AYU-ROLE-001 | [PHASE-02-ROLES-AND-USER-JOURNEYS.md](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) |
-| **AYU-ROLE-012** | Document B2B Wholesale & RFQ Journeys | `HIGH` | AYU-ROLE-008, AYU-ROLE-011 | [PHASE-02-ROLES-AND-USER-JOURNEYS.md](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) |
-| **AYU-ROLE-013** | Document Admin Operations & Moderation Journeys | `HIGH` | AYU-ROLE-002 | [PHASE-02-ROLES-AND-USER-JOURNEYS.md](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) |
-| **AYU-ROLE-014** | Document Edge Cases, Failures & Alternative Scenarios | `MEDIUM` | AYU-ROLE-007, AYU-ROLE-010, AYU-ROLE-012 | [PHASE-02-ROLES-AND-USER-JOURNEYS.md](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) |
+| **AYU-ROLE-001** | Stakeholder Identification & User Archetype Personas | `CRITICAL` | AYU-REQ-001, AYU-REQ-002, AYU-REQ-003 | [PHASE-02-ROLES-AND-USER-JOURNEYS.md](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) |
+| **AYU-ROLE-002** | Platform-Level Administrative Roles Definition | `CRITICAL` | AYU-ROLE-001 | [PHASE-02-ROLES-AND-USER-JOURNEYS.md](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) |
+| **AYU-ROLE-003** | Organization-Level Multi-Tenant Roles Definition | `CRITICAL` | AYU-ROLE-001 | [PHASE-02-ROLES-AND-USER-JOURNEYS.md](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) |
+| **AYU-ROLE-004** | Atomic Permission Registry Specification | `CRITICAL` | AYU-ROLE-002, AYU-ROLE-003 | [PHASE-02-ROLES-AND-USER-JOURNEYS.md](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) |
+| **AYU-ROLE-005** | Role-Permission Mapping Matrix & Access Control Policy | `HIGH` | AYU-ROLE-004 | [PHASE-02-ROLES-AND-USER-JOURNEYS.md](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) |
+| **AYU-ROLE-006** | Resource Ownership Rules & Tenant Isolation Architecture | `CRITICAL` | AYU-ROLE-003, AYU-ROLE-005 | [PHASE-02-ROLES-AND-USER-JOURNEYS.md](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) |
+| **AYU-ROLE-007** | User Registration, Verification & Authentication Journeys | `HIGH` | AYU-ROLE-001, AYU-ROLE-006 | [PHASE-02-ROLES-AND-USER-JOURNEYS.md](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) |
+| **AYU-ROLE-008** | Organization Onboarding Journeys (5-Step Wizard & Verification Levels) | `CRITICAL` | AYU-ROLE-007 | [PHASE-02-ROLES-AND-USER-JOURNEYS.md](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) |
+| **AYU-ROLE-009** | Credential Verification & Badging Journeys | `HIGH` | AYU-ROLE-008 | [PHASE-02-ROLES-AND-USER-JOURNEYS.md](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) |
+| **AYU-ROLE-010** | Regulatory Consultancy & Advisory Journeys (10-Stage Lifecycle) | `CRITICAL` | AYU-ROLE-006, AYU-ROLE-008 | [PHASE-02-ROLES-AND-USER-JOURNEYS.md](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) |
+| **AYU-ROLE-011** | B2C Retail Discovery, Comparison & Checkout Journeys | `HIGH` | AYU-ROLE-001 | [PHASE-02-ROLES-AND-USER-JOURNEYS.md](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) |
+| **AYU-ROLE-012** | B2B Wholesale Catalogue, RFQ & Purchase Order Journeys | `CRITICAL` | AYU-ROLE-003, AYU-ROLE-009 | [PHASE-02-ROLES-AND-USER-JOURNEYS.md](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) |
+| **AYU-ROLE-013** | Admin Operations, Product Moderation & Governance Journeys | `HIGH` | AYU-ROLE-002 | [PHASE-02-ROLES-AND-USER-JOURNEYS.md](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) |
+| **AYU-ROLE-014** | Edge Cases, Failures, Revocations & Exception Recovery Journeys | `HIGH` | AYU-ROLE-007, AYU-ROLE-010, AYU-ROLE-012 | [PHASE-02-ROLES-AND-USER-JOURNEYS.md](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) |
+| **AYU-ROLE-015** | Access Control Evaluation Engine Design & Token Claim Schema | `HIGH` | AYU-ROLE-004, AYU-ROLE-005, AYU-ROLE-006 | [PHASE-02-ROLES-AND-USER-JOURNEYS.md](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) |
+| **AYU-ROLE-016** | User Journey Verification Runbook & Acceptance Criteria | `MEDIUM` | AYU-ROLE-007, AYU-ROLE-010, AYU-ROLE-011, AYU-ROLE-012 | [PHASE-02-ROLES-AND-USER-JOURNEYS.md](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) |
 | **AYU-ARCH-001** | High-Level Design (HLD) & System Topology | `CRITICAL` | AYU-REQ-002, AYU-ROLE-006 | [PHASE-03-SYSTEM-ARCHITECTURE.md](../phases/PHASE-03-SYSTEM-ARCHITECTURE.md) |
 | **AYU-ARCH-002** | Low-Level Design (LLD) & Service Interactions | `CRITICAL` | AYU-ARCH-001 | [PHASE-03-SYSTEM-ARCHITECTURE.md](../phases/PHASE-03-SYSTEM-ARCHITECTURE.md) |
 | **AYU-ARCH-003** | Modular Monolith Architecture & Boundaries | `HIGH` | AYU-ARCH-002 | [PHASE-03-SYSTEM-ARCHITECTURE.md](../phases/PHASE-03-SYSTEM-ARCHITECTURE.md) |
