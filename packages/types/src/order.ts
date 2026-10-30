@@ -108,3 +108,4 @@ export interface PayoutSettlement extends BaseEntity {
   status: PayoutStatus;
   processedAt: Date | string;
 }
+

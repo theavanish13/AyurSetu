@@ -12,3 +12,4 @@ export interface AuditLog extends BaseEntity {
   currentHash?: string | null;
   ipAddress?: string | null;
 }
+

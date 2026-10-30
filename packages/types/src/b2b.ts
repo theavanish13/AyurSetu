@@ -76,3 +76,4 @@ export interface WholesalePriceTier extends BaseEntity {
   unitPrice: number;
   discountPct: number;
 }
+
