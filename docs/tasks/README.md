@@ -65,7 +65,7 @@
 
 | Task ID | Task Title | Priority | Status | Subtasks | File Link |
 |---|---|---|---|---|---|
-| `AYU-ARCH-001` | High-Level Design (HLD) & System Topology | `CRITICAL` | `BACKLOG` | 5 | [View Task](./phase-03/AYU-ARCH-001.md) |
+| `AYU-ARCH-001` | High-Level Design (HLD) & System Topology | `CRITICAL` | `COMPLETED` | 5 | [View Task](./phase-03/AYU-ARCH-001.md) |
 | `AYU-ARCH-002` | Low-Level Design (LLD) & Service Interactions | `CRITICAL` | `BACKLOG` | 5 | [View Task](./phase-03/AYU-ARCH-002.md) |
 | `AYU-ARCH-003` | Modular Monolith Architecture & Boundaries | `HIGH` | `BACKLOG` | 5 | [View Task](./phase-03/AYU-ARCH-003.md) |
 | `AYU-ARCH-004` | Public Web Frontend (Next.js 16) Architecture | `HIGH` | `BACKLOG` | 5 | [View Task](./phase-03/AYU-ARCH-004.md) |
