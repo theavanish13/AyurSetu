@@ -2,7 +2,7 @@
 
 **Phase:** Phase 03 – System Architecture Design  
 **Task ID:** `AYU-ARCH-008`  
-**Status:** `BACKLOG`  
+**Status:** `COMPLETED`  
 **Priority:** `CRITICAL`  
 **Lead Workstream:** Architecture & Systems Design Team  
 **Primary Deliverables:** Authorization Architecture Specification in docs/architecture/authorization-architecture.md  
@@ -89,13 +89,13 @@ The following repository files and directories are directly touched or created b
 
 ## 6. Acceptance Criteria Checklist
 
-- [ ] Authorization flow documented with sequence diagrams and decorator contracts
-- [ ] Dual-tenancy isolation and ownership policies verified against data leak scenarios
-- [ ] `AYU-ARCH-008-01`: Design @RequirePermissions() and @RequirePlatformRoles() custom metadata decorators fully implemented and verified
-- [ ] `AYU-ARCH-008-02`: Design PermissionsGuard evaluating user permissions against requested actions with Super Admin bypass fully implemented and verified
-- [ ] `AYU-ARCH-008-03`: Design OrganizationTenantGuard validating X-Organization-Id and active tenant membership fully implemented and verified
-- [ ] `AYU-ARCH-008-04`: Design ResourceOwnershipInterceptor enforcing ABAC ownership assertions on dynamic entities fully implemented and verified
-- [ ] `AYU-ARCH-008-05`: Design client-side <Gatekeeper> wrapper and usePermission hook contract for frontend apps fully implemented and verified
+- [x] Authorization flow documented with sequence diagrams and decorator contracts
+- [x] Dual-tenancy isolation and ownership policies verified against data leak scenarios
+- [x] `AYU-ARCH-008-01`: Design @RequirePermissions() and @RequirePlatformRoles() custom metadata decorators fully implemented and verified
+- [x] `AYU-ARCH-008-02`: Design PermissionsGuard evaluating user permissions against requested actions with Super Admin bypass fully implemented and verified
+- [x] `AYU-ARCH-008-03`: Design OrganizationTenantGuard validating X-Organization-Id and active tenant membership fully implemented and verified
+- [x] `AYU-ARCH-008-04`: Design ResourceOwnershipInterceptor enforcing ABAC ownership assertions on dynamic entities fully implemented and verified
+- [x] `AYU-ARCH-008-05`: Design client-side <Gatekeeper> wrapper and usePermission hook contract for frontend apps fully implemented and verified
 
 ---
 
