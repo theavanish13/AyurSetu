@@ -658,10 +658,12 @@ graph LR
         VerifTable["verification_submissions"]
     end
 
-    subgraph Catalog["Catalog Domain"]
+    subgraph Catalog["Catalog & Inventory Domain"]
         ProductsTable["products"]
         VariantsTable["product_variants"]
         CoasTable["batch_coas"]
+        WarehousesTable["warehouses"]
+        InventoryTable["inventory_items"]
     end
 
     subgraph RFQDomain["B2B RFQ Domain"]
@@ -670,9 +672,10 @@ graph LR
         PosTable["purchase_orders"]
     end
 
-    subgraph Commerce["Commerce Domain"]
+    subgraph Commerce["Commerce & Logistics Domain"]
         OrdersTable["orders"]
         OrderItemsTable["order_items"]
+        TrackingTable["order_tracking_events"]
         PaymentsTable["payments"]
         EscrowTable["escrow_holds"]
     end
@@ -680,6 +683,7 @@ graph LR
     OrgsTable -->|1:N| CasesTable
     OrgsTable -->|1:N| DocsTable
     OrgsTable -->|1:N| ProductsTable
+    OrgsTable -->|1:N| WarehousesTable
     OrgsTable -->|1:N| RfqsTable
     OrgsTable -->|1:N| QuotesTable
     OrgsTable -->|1:N| EscrowTable
@@ -688,10 +692,13 @@ graph LR
     DocsTable -->|1:N| VerifTable
 
     VariantsTable -->|1:N| OrderItemsTable
+    VariantsTable -->|1:N| InventoryTable
+    WarehousesTable -->|1:N| InventoryTable
     CoasTable -->|1:N| OrderItemsTable
 
     OrdersTable -->|1:1| EscrowTable
     OrdersTable -->|1:N| PaymentsTable
+    OrdersTable -->|1:N| TrackingTable
     QuotesTable -->|1:1| PosTable
 ```
 
@@ -705,6 +712,9 @@ graph LR
 | `product_variants` $\rightarrow$ `products` | Foreign Key | `ON DELETE CASCADE` | Removing a parent formulation removes its packaging SKUs. |
 | `order_items` $\rightarrow$ `batch_coas` | Foreign Key | `ON DELETE RESTRICT` | Preserves pharmaceutical batch traceability for dispatched medicines under Rule 161. |
 | `payments` $\rightarrow$ `orders` | Foreign Key | `ON DELETE RESTRICT` | Financial records and payment attempts must never be detached from orders. |
+| `order_tracking_events` $\rightarrow$ `orders` | Foreign Key | `ON DELETE CASCADE` | Removing an order cleans up its shipping milestone logs. |
+| `inventory_items` $\rightarrow$ `warehouses` | Foreign Key | `ON DELETE CASCADE` | Decommissioning a warehouse clears its shelf inventory allocations. |
+| `inventory_items` $\rightarrow$ `product_variants`| Foreign Key | `ON DELETE CASCADE` | Removing a variant removes its warehouse inventory allocations. |
 | `documents` $\rightarrow$ `organizations` | Foreign Key | `ON DELETE CASCADE` | Removing a tenant removes its document vault metadata. |
 
 ---

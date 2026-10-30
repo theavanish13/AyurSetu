@@ -1,5 +1,5 @@
 // AyurSetu - Enterprise Database Seeder
-// Standard: Idempotent upserts for all categories, services, personas, verified orgs, and formulations.
+// Standard: Idempotent upserts for all categories, services, personas, verified orgs, warehouses, and 24 classical formulations.
 // Prototype Reference: ayursetu-source/genrated-html/AyurSetu-Website (2).html
 
 import { PrismaClient, PlatformRole, UserStatus, BusinessConstitution, OrganizationStatus, FormulationType, ProductStatus } from '@prisma/client';
@@ -99,52 +99,52 @@ async function main() {
     },
     {
       id: 'AYU-SRV-LOAN',
-      title: 'Loan License Assistance (Form 25E)',
-      shortDescription: 'Contract manufacturing legal clearance using existing licensed GMP facilities.',
+      title: 'Loan License & Third-Party Manufacturing (Form 25E)',
+      shortDescription: 'Contract manufacturing approvals and loan licensing compliance verification across state boundaries.',
       statutoryRule: 'Drugs and Cosmetics Rules 1945, Rule 153A',
-      baseConsultingFee: 32000.00,
+      baseConsultingFee: 35000.00,
       estimatedGovtFee: 10000.00,
       standardTurnaroundDays: 12,
       isActive: true,
     },
     {
-      id: 'AYU-SRV-EXP',
-      title: 'Export Certificate of Pharmaceutical Product (COPP)',
-      shortDescription: 'WHO-GMP compliant export documentation and Free Sale Certificate procurement.',
-      statutoryRule: 'WHO Technical Report Series & DGFT Policy',
-      baseConsultingFee: 60000.00,
-      estimatedGovtFee: 25000.00,
+      id: 'AYU-SRV-GMP',
+      title: 'Schedule T GMP Audit & Compliance Certification',
+      shortDescription: 'On-site factory audit preparation, batch record SOPs, and Schedule T GMP compliance audit readiness.',
+      statutoryRule: 'Drugs and Cosmetics Rules 1945, Schedule T Good Manufacturing Practices',
+      baseConsultingFee: 55000.00,
+      estimatedGovtFee: 5000.00,
       standardTurnaroundDays: 20,
       isActive: true,
     },
     {
-      id: 'AYU-SRV-CLASS',
-      title: 'Ayurvedic Product Classification Audit',
-      shortDescription: 'Pre-filing advisory distinguishing Classical, Proprietary, Cosmetic, and Food Supplement.',
-      statutoryRule: 'Section 3(a) Drugs & Cosmetics Act 1940',
-      baseConsultingFee: 18000.00,
-      estimatedGovtFee: 0.00,
-      standardTurnaroundDays: 5,
+      id: 'AYU-SRV-PROD-APP',
+      title: 'Product Permission & Classical Formulation Approval',
+      shortDescription: 'Statutory approval for new Ayurvedic proprietary medicines and classical texts cross-referencing.',
+      statutoryRule: 'Drugs and Cosmetics Rules 1945, Rule 158B Table 1 & Table 2',
+      baseConsultingFee: 25000.00,
+      estimatedGovtFee: 3000.00,
+      standardTurnaroundDays: 10,
+      isActive: true,
+    },
+    {
+      id: 'AYU-SRV-EXP-FSC',
+      title: 'Free Sale Certificate (FSC) & CoPP for Global Export',
+      shortDescription: 'Certificate of Pharmaceutical Product (CoPP) and Free Sale Certificates for WHO-GMP exports.',
+      statutoryRule: 'Ministry of AYUSH Export Guidelines & WHO Guidelines for Herbal Medicines',
+      baseConsultingFee: 40000.00,
+      estimatedGovtFee: 12000.00,
+      standardTurnaroundDays: 14,
       isActive: true,
     },
     {
       id: 'AYU-SRV-LABEL',
-      title: 'Label, Claims & Schedule E1 Scrutiny',
-      shortDescription: 'Statutory label text review preventing Magic Remedies Act and Rule 161 non-compliances.',
-      statutoryRule: 'Drugs & Cosmetics Rule 161 and Magic Remedies Act 1954',
-      baseConsultingFee: 15000.00,
+      title: 'Statutory Label Claims & Rule 161 Compliance Audit',
+      shortDescription: 'Vetting packaging artwork, ingredient listings, cautionary statements, and Magic Remedies Act compliance.',
+      statutoryRule: 'Drugs and Cosmetics Rules 1945, Rule 161 & DMR Act 1954',
+      baseConsultingFee: 18000.00,
       estimatedGovtFee: 0.00,
-      standardTurnaroundDays: 4,
-      isActive: true,
-    },
-    {
-      id: 'AYU-SRV-GMP',
-      title: 'Schedule T GMP Compliance & Pre-Audit Guidance',
-      shortDescription: 'Plant layout evaluation, SOP documentation, and hygiene validation prior to state inspection.',
-      statutoryRule: 'Drugs and Cosmetics Rules 1945, Schedule T (Part I & II)',
-      baseConsultingFee: 75000.00,
-      estimatedGovtFee: 5000.00,
-      standardTurnaroundDays: 25,
+      standardTurnaroundDays: 5,
       isActive: true,
     },
   ];
@@ -158,9 +158,9 @@ async function main() {
   }
 
   // ==========================================================================
-  // 3. SEED ORGANIZATIONS
+  // 3. SEED ORGANIZATIONS & WAREHOUSES
   // ==========================================================================
-  console.log('🏢 Seeding Verified Organizations...');
+  console.log('🏢 Seeding Verified Organizations & Warehouses...');
   const orgKerala = await prisma.organization.upsert({
     where: { panNumber: 'AABCK1234F' },
     update: {},
@@ -207,6 +207,52 @@ async function main() {
       verificationLevel: 2,
       isVerified: true,
       status: OrganizationStatus.ACTIVE,
+    },
+  });
+
+  // Seed Warehouses
+  const warehouseKerala = await prisma.warehouse.upsert({
+    where: {
+      organizationId_code: {
+        organizationId: orgKerala.id,
+        code: 'WH-KL-001',
+      },
+    },
+    update: {},
+    create: {
+      organizationId: orgKerala.id,
+      code: 'WH-KL-001',
+      name: 'Kerala Central Ayurvedic Logistics Hub',
+      addressLine1: 'Plot 45, Aluva Industrial Development Area',
+      addressLine2: 'Near Periyar River Bridge',
+      city: 'Kochi',
+      state: 'Kerala',
+      postalCode: '683101',
+      contactName: 'K. Unnikrishnan',
+      contactPhone: '+919847001122',
+      isActive: true,
+    },
+  });
+
+  await prisma.warehouse.upsert({
+    where: {
+      organizationId_code: {
+        organizationId: orgDistributor.id,
+        code: 'WH-MH-001',
+      },
+    },
+    update: {},
+    create: {
+      organizationId: orgDistributor.id,
+      code: 'WH-MH-001',
+      name: 'Dhanvantari Western Regional Distribution Hub',
+      addressLine1: 'Building B3, Indian Logistics Park, Mankoli',
+      city: 'Bhiwandi',
+      state: 'Maharashtra',
+      postalCode: '421302',
+      contactName: 'Nitin Sawant',
+      contactPhone: '+919820003344',
+      isActive: true,
     },
   });
 
@@ -321,10 +367,13 @@ async function main() {
   }
 
   // ==========================================================================
-  // 5. SEED REALISTIC AYURVEDIC PRODUCTS (20+ FORMULATIONS)
+  // 5. SEED 24 AUTHENTIC AYURVEDIC FORMULATIONS (3 PER CATEGORY)
   // ==========================================================================
-  console.log('🌿 Seeding 20+ Realistic Ayurvedic Formulations with Packaging SKUs & COAs...');
+  console.log('🌿 Seeding 24 Authentic Classical & Proprietary Formulations across 8 Categories...');
   const productsSeedData = [
+    // ------------------------------------------------------------------------
+    // CATEGORY 1: Classical Asava & Arishta (3 Formulations)
+    // ------------------------------------------------------------------------
     {
       slug: 'ashwagandharishta-classical-450ml',
       title: 'Ashwagandharishta Classical Fermented Formulation',
@@ -340,6 +389,38 @@ async function main() {
         { sku: 'AS-ASH-200ML', packagingSize: '200 ml Bottle', retailMrp: 150.00, sellingPrice: 135.00, baseMoq: 24, bulk5xDiscountPct: 8.00, stock: 600 },
       ],
     },
+    {
+      slug: 'draksharishta-classical-fermented-450ml',
+      title: 'Draksharishta Classical Respiratory & Digestive Elixir',
+      ayurvedicName: 'द्राक्षारिष्टम्',
+      categoryId: 'classical-asava-arishta',
+      classicalReference: 'Sharangadhara Samhita, Madhyama Khanda 10/68-72',
+      latinBinomials: ['Vitis vinifera', 'Woodfordia fruticosa', 'Cinnamomum zeylanicum'],
+      formulationType: FormulationType.CLASSICAL,
+      containsScheduleE1: false,
+      verificationLevel: 3,
+      variants: [
+        { sku: 'AS-DRK-450ML', packagingSize: '450 ml Bottle', retailMrp: 260.00, sellingPrice: 230.00, baseMoq: 12, bulk5xDiscountPct: 8.00, stock: 500 },
+      ],
+    },
+    {
+      slug: 'dashamularishta-vitality-tonic-450ml',
+      title: 'Dashamularishta Classical Restorative Post-Partum & Vitality Tonic',
+      ayurvedicName: 'दशमूलारिष्टम्',
+      categoryId: 'classical-asava-arishta',
+      classicalReference: 'Bhaishajya Ratnavali, Sharangadhara Samhita 10/77-92',
+      latinBinomials: ['Aegle marmelos', 'Premna serratifolia', 'Oroxylum indicum', 'Stereospermum suaveolens'],
+      formulationType: FormulationType.CLASSICAL,
+      containsScheduleE1: false,
+      verificationLevel: 4,
+      variants: [
+        { sku: 'AS-DSM-450ML', packagingSize: '450 ml Bottle', retailMrp: 310.00, sellingPrice: 275.00, baseMoq: 12, bulk5xDiscountPct: 8.00, stock: 400 },
+      ],
+    },
+
+    // ------------------------------------------------------------------------
+    // CATEGORY 2: Medicated Ghruta & Taila (3 Formulations)
+    // ------------------------------------------------------------------------
     {
       slug: 'brahmi-ghrita-medicated-ghee',
       title: 'Brahmi Ghrita Pure Medicated Cow Ghee',
@@ -371,6 +452,24 @@ async function main() {
       ],
     },
     {
+      slug: 'ksheerabala-taila-101-avartana',
+      title: 'Ksheerabala Taila 101 Avartana Neurological Drops',
+      ayurvedicName: 'क्षीरबला तैलम् (१०१ आवर्तन)',
+      categoryId: 'medicated-ghruta-taila',
+      classicalReference: 'Sahasrayogam, Taila Prakarana 45',
+      latinBinomials: ['Sida cordifolia', 'Sesamum indicum', 'Bos taurus (Milk)'],
+      formulationType: FormulationType.CLASSICAL,
+      containsScheduleE1: false,
+      verificationLevel: 4,
+      variants: [
+        { sku: 'AS-KBT-25ML', packagingSize: '25 ml Dropper Bottle', retailMrp: 450.00, sellingPrice: 395.00, baseMoq: 10, bulk5xDiscountPct: 8.00, stock: 320 },
+      ],
+    },
+
+    // ------------------------------------------------------------------------
+    // CATEGORY 3: Vati & Gutika (3 Formulations)
+    // ------------------------------------------------------------------------
+    {
       slug: 'yogaraj-guggulu-classical-tablets',
       title: 'Yogaraj Guggulu Classical Joint Support Tablets',
       ayurvedicName: 'योगराज गुग्गुलु',
@@ -385,6 +484,38 @@ async function main() {
         { sku: 'AS-YGG-120T', packagingSize: '120 Tablets (500mg)', retailMrp: 480.00, sellingPrice: 410.00, baseMoq: 10, bulk5xDiscountPct: 8.00, stock: 400 },
       ],
     },
+    {
+      slug: 'chandraprabha-vati-urinary-care',
+      title: 'Chandraprabha Vati Classical Kidney & Urinary Support',
+      ayurvedicName: 'चन्द्रप्रभावटी',
+      categoryId: 'vati-gutika',
+      classicalReference: 'Sharangadhara Samhita, Madhyama Khanda 7/40-49',
+      latinBinomials: ['Commiphora mukul', 'Asphaltum punjabianum', 'Cinnamomum camphora'],
+      formulationType: FormulationType.CLASSICAL,
+      containsScheduleE1: false,
+      verificationLevel: 3,
+      variants: [
+        { sku: 'AS-CPV-60T', packagingSize: '60 Tablets (500mg)', retailMrp: 240.00, sellingPrice: 210.00, baseMoq: 15, bulk5xDiscountPct: 8.00, stock: 700 },
+      ],
+    },
+    {
+      slug: 'arogyavardhini-vati-liver-detox',
+      title: 'Arogyavardhini Vati Classical Hepato-Protective Pills',
+      ayurvedicName: 'आरोग्यवर्धिनी वटी',
+      categoryId: 'vati-gutika',
+      classicalReference: 'Rasa Ratna Samucchaya 20/87-93',
+      latinBinomials: ['Picrorhiza kurroa', 'Terminalia chebula', 'Plumbago zeylanica'],
+      formulationType: FormulationType.CLASSICAL,
+      containsScheduleE1: false,
+      verificationLevel: 4,
+      variants: [
+        { sku: 'AS-AGV-80T', packagingSize: '80 Tablets (250mg)', retailMrp: 290.00, sellingPrice: 255.00, baseMoq: 12, bulk5xDiscountPct: 8.00, stock: 620 },
+      ],
+    },
+
+    // ------------------------------------------------------------------------
+    // CATEGORY 4: Churna & Kwatha (3 Formulations)
+    // ------------------------------------------------------------------------
     {
       slug: 'triphala-churna-standardized-fine',
       title: 'Triphala Churna Micro-Pulverized Pure Powder',
@@ -415,6 +546,24 @@ async function main() {
       ],
     },
     {
+      slug: 'avipattikar-churna-digestive-relief',
+      title: 'Avipattikar Churna Hyperacidity & Pitta Balancing Powder',
+      ayurvedicName: 'अविपत्तिकर चूर्णम्',
+      categoryId: 'churna-kwatha',
+      classicalReference: 'Bhaishajya Ratnavali, Amlapitta Rogadhikara 25-29',
+      latinBinomials: ['Operculina turpethum', 'Zingiber officinale', 'Piper nigrum', 'Piper longum'],
+      formulationType: FormulationType.CLASSICAL,
+      containsScheduleE1: false,
+      verificationLevel: 3,
+      variants: [
+        { sku: 'AS-AVC-100G', packagingSize: '100 g Stand-up Pouch', retailMrp: 140.00, sellingPrice: 120.00, baseMoq: 15, bulk5xDiscountPct: 8.00, stock: 850 },
+      ],
+    },
+
+    // ------------------------------------------------------------------------
+    // CATEGORY 5: Bhasma & Rasashastra (3 Formulations)
+    // ------------------------------------------------------------------------
+    {
       slug: 'swarna-bhasma-purified-125mg',
       title: 'Swarna Bhasma 100% Calx of Gold (100 Putas)',
       ayurvedicName: 'स्वर्ण भस्म',
@@ -429,6 +578,39 @@ async function main() {
         { sku: 'AS-SWB-500MG', packagingSize: '500 mg Micro Container', retailMrp: 10500.00, sellingPrice: 9800.00, baseMoq: 1, bulk5xDiscountPct: 8.00, stock: 20 },
       ],
     },
+    {
+      slug: 'vatsanabha-shodhit-satva',
+      title: 'Shodhita Vatsanabha Classical Detoxified Formulation',
+      ayurvedicName: 'शोधित वत्सनाभ',
+      categoryId: 'bhasma-rasashastra',
+      classicalReference: 'Rasa Tarangini, Taranga 24/18-20',
+      latinBinomials: ['Aconitum chasmanthum'],
+      formulationType: FormulationType.CLASSICAL,
+      containsScheduleE1: true,
+      scheduleE1Notes: 'Caution: To be taken under medical supervision only. Contains Schedule E1 substance.',
+      verificationLevel: 3,
+      variants: [
+        { sku: 'AS-VAT-10G', packagingSize: '10 g Glass Container', retailMrp: 390.00, sellingPrice: 350.00, baseMoq: 5, bulk5xDiscountPct: 8.00, stock: 150 },
+      ],
+    },
+    {
+      slug: 'shankha-bhasma-calcium-purified',
+      title: 'Shankha Bhasma Purified Conch Shell Bio-Calcium Calx',
+      ayurvedicName: 'शंख भस्म',
+      categoryId: 'bhasma-rasashastra',
+      classicalReference: 'Rasa Tarangini, Taranga 12/17-21',
+      latinBinomials: ['Turbinella pyrum', 'Citrus limon'],
+      formulationType: FormulationType.CLASSICAL,
+      containsScheduleE1: false,
+      verificationLevel: 3,
+      variants: [
+        { sku: 'AS-SKB-10G', packagingSize: '10 g Glass Jar', retailMrp: 120.00, sellingPrice: 105.00, baseMoq: 20, bulk5xDiscountPct: 8.00, stock: 400 },
+      ],
+    },
+
+    // ------------------------------------------------------------------------
+    // CATEGORY 6: Avaleha & Paka (3 Formulations)
+    // ------------------------------------------------------------------------
     {
       slug: 'chyawanprash-ashtavarga-special',
       title: 'Special Chyawanprash with Ashtavarga and Fresh Amla',
@@ -445,6 +627,38 @@ async function main() {
       ],
     },
     {
+      slug: 'vasavaleha-bronchial-support-jam',
+      title: 'Vasavaleha Classical Adhatoda Bronchial Care Confection',
+      ayurvedicName: 'वासावलेह',
+      categoryId: 'avaleha-paka',
+      classicalReference: 'Bhaishajya Ratnavali, Rajayakshma Rogadhikara',
+      latinBinomials: ['Justicia adhatoda (Vasa)', 'Piper longum', 'Clerodendrum serratum'],
+      formulationType: FormulationType.CLASSICAL,
+      containsScheduleE1: false,
+      verificationLevel: 3,
+      variants: [
+        { sku: 'AS-VAS-250G', packagingSize: '250 g Glass Jar', retailMrp: 220.00, sellingPrice: 195.00, baseMoq: 10, bulk5xDiscountPct: 8.00, stock: 500 },
+      ],
+    },
+    {
+      slug: 'brahma-rasayana-cognitive-jam',
+      title: 'Brahma Rasayana Premium Cognitive & Memory Rejuvenator',
+      ayurvedicName: 'ब्रह्म रसायन',
+      categoryId: 'avaleha-paka',
+      classicalReference: 'Charaka Samhita, Chikitsa Sthana 1/1:57-74',
+      latinBinomials: ['Phyllanthus emblica', 'Terminalia chebula', 'Boerhavia diffusa'],
+      formulationType: FormulationType.CLASSICAL,
+      containsScheduleE1: false,
+      verificationLevel: 4,
+      variants: [
+        { sku: 'AS-BMR-500G', packagingSize: '500 g Glass Jar', retailMrp: 480.00, sellingPrice: 420.00, baseMoq: 8, bulk5xDiscountPct: 8.00, stock: 350 },
+      ],
+    },
+
+    // ------------------------------------------------------------------------
+    // CATEGORY 7: Standardized Herbal Extracts (3 Formulations)
+    // ------------------------------------------------------------------------
+    {
       slug: 'ashwagandha-ghan-satva-extract',
       title: 'Standardized Ashwagandha Ghan Satva 5% Withanolides',
       ayurvedicName: 'अश्वगंधा घन सत्व',
@@ -458,6 +672,38 @@ async function main() {
         { sku: 'AS-AGS-60C', packagingSize: '60 Veg Capsules (500mg)', retailMrp: 499.00, sellingPrice: 429.00, baseMoq: 10, bulk5xDiscountPct: 8.00, stock: 750 },
       ],
     },
+    {
+      slug: 'curcumin-95-standardized-extract',
+      title: 'Curcumin 95% Standardized Turmeric Extract (Ghan Satva)',
+      ayurvedicName: 'हरिद्रा घन सत्व (९५% करक्यूमिन)',
+      categoryId: 'standardized-extracts',
+      classicalReference: 'Ayurvedic Pharmacopoeia of India (API)',
+      latinBinomials: ['Curcuma longa'],
+      formulationType: FormulationType.PATENT_PROPRIETARY,
+      containsScheduleE1: false,
+      verificationLevel: 4,
+      variants: [
+        { sku: 'AS-CUR-60C', packagingSize: '60 Veg Capsules (500mg)', retailMrp: 599.00, sellingPrice: 519.00, baseMoq: 10, bulk5xDiscountPct: 8.00, stock: 600 },
+      ],
+    },
+    {
+      slug: 'guduchi-giloy-ghan-vati-pure',
+      title: 'Guduchi (Giloy) Ghan Vati Standardized Aqueous Extract',
+      ayurvedicName: 'गुडूची घन वटी',
+      categoryId: 'standardized-extracts',
+      classicalReference: 'Ayurvedic Pharmacopoeia of India (API), Siddha Yoga Samgraha',
+      latinBinomials: ['Tinospora cordifolia'],
+      formulationType: FormulationType.CLASSICAL,
+      containsScheduleE1: false,
+      verificationLevel: 4,
+      variants: [
+        { sku: 'AS-GDV-60T', packagingSize: '60 Tablets (500mg)', retailMrp: 175.00, sellingPrice: 150.00, baseMoq: 20, bulk5xDiscountPct: 8.00, stock: 950 },
+      ],
+    },
+
+    // ------------------------------------------------------------------------
+    // CATEGORY 8: AYUSH Cosmetics & Topical Ointments (3 Formulations)
+    // ------------------------------------------------------------------------
     {
       slug: 'kumkumadi-tailam-radiance-oil',
       title: 'Authentic Kumkumadi Tailam Saffron Radiance Facial Oil',
@@ -473,18 +719,31 @@ async function main() {
       ],
     },
     {
-      slug: 'vatsanabha-shodhit-satva',
-      title: 'Shodhita Vatsanabha Classical Detoxified Formulation',
-      ayurvedicName: 'शोधित वत्सनाभ',
-      categoryId: 'bhasma-rasashastra',
-      classicalReference: 'Rasa Tarangini, Taranga 24/18-20',
-      latinBinomials: ['Aconitum chasmanthum'],
-      formulationType: FormulationType.CLASSICAL,
-      containsScheduleE1: true,
-      scheduleE1Notes: 'Caution: To be taken under medical supervision only. Contains Schedule E1 substance.',
-      verificationLevel: 3,
+      slug: 'nalpamaradi-thailam-radiance',
+      title: 'Nalpamaradi Thailam Ayurvedic Skin Brightening & De-tan Oil',
+      ayurvedicName: 'नाल्पामरादि तैलम्',
+      categoryId: 'ayush-cosmetics-topicals',
+      classicalReference: 'Sahasrayogam, Taila Yoga Prakarana',
+      latinBinomials: ['Ficus benghalensis', 'Ficus microcarpa', 'Ficus religiosa', 'Ficus racemosa', 'Curcuma longa'],
+      formulationType: FormulationType.COSMETIC,
+      containsScheduleE1: false,
+      verificationLevel: 4,
       variants: [
-        { sku: 'AS-VAT-10G', packagingSize: '10 g Glass Container', retailMrp: 390.00, sellingPrice: 350.00, baseMoq: 5, bulk5xDiscountPct: 8.00, stock: 150 },
+        { sku: 'AS-NPT-200ML', packagingSize: '200 ml Bottle', retailMrp: 580.00, sellingPrice: 499.00, baseMoq: 8, bulk5xDiscountPct: 8.00, stock: 420 },
+      ],
+    },
+    {
+      slug: 'shatadhauta-ghruta-salve',
+      title: 'Shatadhauta Ghruta 100-Times Washed Ghee Skin Soothing Salve',
+      ayurvedicName: 'शतधौत घृतम्',
+      categoryId: 'ayush-cosmetics-topicals',
+      classicalReference: 'Charaka Samhita, Chikitsa Sthana 21/80',
+      latinBinomials: ['Desi Cow Ghee', 'Nelumbo nucifera'],
+      formulationType: FormulationType.COSMETIC,
+      containsScheduleE1: false,
+      verificationLevel: 4,
+      variants: [
+        { sku: 'AS-SDG-50G', packagingSize: '50 g Glass Pot', retailMrp: 650.00, sellingPrice: 575.00, baseMoq: 6, bulk5xDiscountPct: 8.00, stock: 280 },
       ],
     },
   ];
@@ -544,13 +803,14 @@ async function main() {
       });
 
       // Seed sample NABL Batch COA for high-level variants
+      const batchNo = `BATCH-2026-${v.sku.slice(3, 8)}`;
       await prisma.batchCOA.upsert({
         where: { id: `00000000-0000-0000-0000-${v.sku.slice(0, 12).replace(/[^a-f0-9]/gi, '0').padEnd(12, '0')}` },
         update: {},
         create: {
           id: `00000000-0000-0000-0000-${v.sku.slice(0, 12).replace(/[^a-f0-9]/gi, '0').padEnd(12, '0')}`,
           variantId: variant.id,
-          batchNumber: `BATCH-2026-${v.sku.slice(3, 8)}`,
+          batchNumber: batchNo,
           manufacturingDate: new Date('2026-01-15'),
           expiryDate: new Date('2029-01-14'),
           nablLabName: 'National AYUSH Analytical Testing Lab, New Delhi',
@@ -559,10 +819,34 @@ async function main() {
           microbiologicalPass: true,
         },
       });
+
+      // Seed warehouse InventoryItem
+      await prisma.inventoryItem.upsert({
+        where: {
+          warehouseId_variantId_batchNumber: {
+            warehouseId: warehouseKerala.id,
+            variantId: variant.id,
+            batchNumber: batchNo,
+          },
+        },
+        update: {
+          quantityOnHand: v.stock,
+        },
+        create: {
+          warehouseId: warehouseKerala.id,
+          variantId: variant.id,
+          batchNumber: batchNo,
+          quantityOnHand: v.stock,
+          quantityReserved: 0,
+          reorderThreshold: Math.max(10, Math.floor(v.stock * 0.1)),
+          reorderQuantity: Math.max(50, Math.floor(v.stock * 0.4)),
+          aisleLocation: `Aisle-${v.sku.slice(3, 5)}-Bay1`,
+        },
+      });
     }
   }
 
-  console.log('✅ AyurSetu Enterprise Database Seeding Completed Successfully!');
+  console.log('✅ AyurSetu Enterprise Database Seeding Completed Successfully with 24 Formulations & Warehouses!');
 }
 
 main()

@@ -373,6 +373,41 @@ User reviews and 3-way side-by-side comparison tray state.
 | **`reviews`** | `id` (UUID PK), `product_id` (FK), `user_id` (FK), `rating` (1-5), `comment`, `is_verified_buyer` | Unique: `(product_id, user_id)` |
 | **`comparison_trays`**| `id` (UUID PK), `user_id` (FK), `product_ids` (UUID[], max 3) | Preserves client 3-way compare selection |
 
+### 5.9 Tables: `warehouses` & `inventory_items`
+Multi-warehouse storage locations and batch inventory tracking with reorder alerts.
+
+#### Table: `warehouses`
+| Column | PostgreSQL Type | Nullable | Default | Constraints & Description |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `UUID` | No | `gen_random_uuid()` | Primary Key |
+| `organization_id` | `UUID` | No | None | FK $\rightarrow$ `organizations(id)` ON DELETE CASCADE |
+| `code` | `VARCHAR(50)` | No | None | Warehouse code (e.g. `WH-KL-001`), Unique per organization |
+| `name` | `VARCHAR(255)` | No | None | Facility name |
+| `address_line1` | `VARCHAR(255)` | No | None | Street / Industrial area |
+| `address_line2` | `VARCHAR(255)` | Yes | None | Building / Landmark |
+| `city` | `VARCHAR(100)` | No | None | City |
+| `state` | `VARCHAR(100)` | No | None | State |
+| `postal_code` | `VARCHAR(20)` | No | None | Postal PIN code |
+| `contact_name` | `VARCHAR(150)` | Yes | None | Logistics warehouse supervisor |
+| `contact_phone` | `VARCHAR(20)` | Yes | None | Contact number |
+| `is_active` | `BOOLEAN` | No | `true` | Operational status |
+| `created_at` | `TIMESTAMPTZ` | No | `now()` | Inception timestamp |
+| `updated_at` | `TIMESTAMPTZ` | No | `now()` | Auto-updated timestamp |
+
+#### Table: `inventory_items`
+| Column | PostgreSQL Type | Nullable | Default | Constraints & Description |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `UUID` | No | `gen_random_uuid()` | Primary Key |
+| `warehouse_id` | `UUID` | No | None | FK $\rightarrow$ `warehouses(id)` ON DELETE CASCADE |
+| `variant_id` | `UUID` | No | None | FK $\rightarrow$ `product_variants(id)` ON DELETE CASCADE |
+| `batch_number` | `VARCHAR(100)` | Yes | None | Manufacturing batch identifier |
+| `quantity_on_hand`| `INTEGER` | No | `0` | Available physical stock (Check: `>= 0`) |
+| `quantity_reserved`| `INTEGER` | No | `0` | Reserved for active carts/orders (Check: `>= 0`) |
+| `reorder_threshold`| `INTEGER` | No | `10` | Low-stock alert threshold |
+| `reorder_quantity` | `INTEGER` | No | `50` | Recommended replenishment quantity |
+| `aisle_location` | `VARCHAR(50)` | Yes | None | Warehouse bin/shelf location |
+| `updated_at` | `TIMESTAMPTZ` | No | `now()` | Last stock update timestamp |
+
 ---
 
 ## 6. Domain 5: B2B Wholesale Procurement & Multi-Item RFQ
@@ -490,7 +525,23 @@ Individual line items allocated to orders with batch traceability.
 | `tax_rate_pct` | `NUMERIC(5,2)` | No | None | GST slab applied (5%, 12%, 18%) |
 | `batch_coa_id` | `UUID` | Yes | None | FK $\rightarrow$ `batch_coas(id)` (Batch traceability) |
 
-### 7.4 Table: `payments`
+### 7.4 Table: `order_tracking_events`
+Chronological courier delivery milestones and live location updates.
+
+| Column | PostgreSQL Type | Nullable | Default | Constraints & Description |
+| :--- | :--- | :---: | :--- | :--- |
+| `id` | `UUID` | No | `gen_random_uuid()` | Primary Key |
+| `order_id` | `UUID` | No | None | FK $\rightarrow$ `orders(id)` ON DELETE CASCADE |
+| `stage` | `VARCHAR(30)` | No | None | Enum: `ORDER_PLACED`, `PACKED`, `COURIER`, `IN_TRANSIT`, `DELIVERED`, `CANCELLED` |
+| `location` | `VARCHAR(150)` | Yes | None | Hub / Transit city (e.g. `Bhiwandi Hub, Thane`) |
+| `description` | `VARCHAR(500)` | Yes | None | Courier status remarks |
+| `awb_number` | `VARCHAR(100)` | Yes | None | Courier AWB tracking number |
+| `courier_partner`| `VARCHAR(100)` | Yes | None | Carrier name (e.g. `Delhivery`, `BlueDart`, `Shiprocket`) |
+| `event_timestamp`| `TIMESTAMPTZ` | No | `now()` | Timestamp of physical event |
+| `raw_payload` | `JSONB` | Yes | None | Raw webhook payload from logistics partner |
+| `created_at` | `TIMESTAMPTZ` | No | `now()` | Inception timestamp |
+
+### 7.5 Table: `payments`
 Razorpay transaction records, payment signatures, and authorization states.
 
 | Column | PostgreSQL Type | Nullable | Default | Constraints & Description |
@@ -505,7 +556,7 @@ Razorpay transaction records, payment signatures, and authorization states.
 | `status` | `VARCHAR(30)` | No | `'CREATED'` | Enum: `CREATED`, `AUTHORIZED`, `CAPTURED`, `REFUNDED`, `FAILED` |
 | `created_at` | `TIMESTAMPTZ` | No | `now()` | Inception timestamp |
 
-### 7.5 Tables: `escrow_holds` & `payout_settlements`
+### 7.6 Tables: `escrow_holds` & `payout_settlements`
 T+3 seller payouts, platform commissions, and GST input tax credit (ITC) reconciliation.
 
 | Table | Primary Columns | Relationships & Constraints |
@@ -513,7 +564,7 @@ T+3 seller payouts, platform commissions, and GST input tax credit (ITC) reconci
 | **`escrow_holds`** | `id` (UUID PK), `order_id` (FK), `seller_org_id` (FK), `amount_held`, `commission_amount`, `status` (`HELD`, `DISBURSED`, `REFUNDED`), `disbursed_at` | Escrow held until order reaches `DELIVERED` status + 3 days return window |
 | **`payout_settlements`**| `id` (UUID PK), `seller_org_id` (FK), `payout_batch_id`, `net_amount`, `gst_tds_amount`, `utr_number`, `status` (`PROCESSED`, `FAILED`), `processed_at` | Seller bank disbursement record |
 
-### 7.6 Table: `audit_logs`
+### 7.7 Table: `audit_logs`
 Cryptographically hash-chained immutable forensic audit trail.
 
 | Column | PostgreSQL Type | Nullable | Default | Constraints & Description |

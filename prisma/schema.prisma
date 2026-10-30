@@ -263,6 +263,7 @@ model Organization {
   b2bOrders          Order[]              @relation("B2BOrg")
   escrowHolds        EscrowHold[]
   payoutSettlements  PayoutSettlement[]
+  warehouses         Warehouse[]
   auditLogs          AuditLog[]
 
   @@index([panNumber])
@@ -659,6 +660,7 @@ model ProductVariant {
   rfqItems           RFQItem[]
   cartItems          CartItem[]
   orderItems         OrderItem[]
+  inventoryItems     InventoryItem[]
 
   @@index([productId])
   @@index([sku])
@@ -700,6 +702,51 @@ model ProductModerationLog {
 
   @@index([productId])
   @@map("product_moderation_logs")
+}
+
+model Warehouse {
+  id             String          @id @default(uuid()) @db.Uuid
+  organizationId String          @map("organization_id") @db.Uuid
+  code           String          @db.VarChar(50)
+  name           String          @db.VarChar(255)
+  addressLine1   String          @map("address_line1") @db.VarChar(255)
+  addressLine2   String?         @map("address_line2") @db.VarChar(255)
+  city           String          @db.VarChar(100)
+  state          String          @db.VarChar(100)
+  postalCode     String          @map("postal_code") @db.VarChar(20)
+  contactName    String?         @map("contact_name") @db.VarChar(150)
+  contactPhone   String?         @map("contact_phone") @db.VarChar(20)
+  isActive       Boolean         @default(true) @map("is_active")
+  createdAt      DateTime        @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime        @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  organization   Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  inventoryItems InventoryItem[]
+
+  @@unique([organizationId, code])
+  @@index([organizationId, isActive])
+  @@map("warehouses")
+}
+
+model InventoryItem {
+  id               String         @id @default(uuid()) @db.Uuid
+  warehouseId      String         @map("warehouse_id") @db.Uuid
+  variantId        String         @map("variant_id") @db.Uuid
+  batchNumber      String?        @map("batch_number") @db.VarChar(100)
+  quantityOnHand   Int            @default(0) @map("quantity_on_hand")
+  quantityReserved Int            @default(0) @map("quantity_reserved")
+  reorderThreshold Int            @default(10) @map("reorder_threshold")
+  reorderQuantity  Int            @default(50) @map("reorder_quantity")
+  aisleLocation    String?        @map("aisle_location") @db.VarChar(50)
+  updatedAt        DateTime       @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  warehouse        Warehouse      @relation(fields: [warehouseId], references: [id], onDelete: Cascade)
+  variant          ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+
+  @@unique([warehouseId, variantId, batchNumber])
+  @@index([warehouseId])
+  @@index([variantId])
+  @@map("inventory_items")
 }
 
 model Review {
@@ -889,6 +936,7 @@ model Order {
   items           OrderItem[]
   payments        Payment[]
   escrowHold      EscrowHold?
+  trackingEvents  OrderTrackingEvent[]
 
   @@index([customerId])
   @@index([organizationId])
@@ -911,6 +959,25 @@ model OrderItem {
 
   @@index([orderId])
   @@map("order_items")
+}
+
+model OrderTrackingEvent {
+  id             String      @id @default(uuid()) @db.Uuid
+  orderId        String      @map("order_id") @db.Uuid
+  stage          OrderStatus
+  location       String?     @db.VarChar(150)
+  description    String?     @db.VarChar(500)
+  awbNumber      String?     @map("awb_number") @db.VarChar(100)
+  courierPartner String?     @map("courier_partner") @db.VarChar(100)
+  eventTimestamp DateTime    @default(now()) @map("event_timestamp") @db.Timestamptz
+  rawPayload     Json?       @map("raw_payload")
+  createdAt      DateTime    @default(now()) @map("created_at") @db.Timestamptz
+
+  order          Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId, eventTimestamp])
+  @@index([awbNumber])
+  @@map("order_tracking_events")
 }
 
 model Payment {
