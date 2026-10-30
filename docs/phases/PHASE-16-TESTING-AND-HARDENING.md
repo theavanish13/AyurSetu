@@ -2,62 +2,58 @@
 
 **Phase Number:** 16  
 **Status:** BACKLOG  
-**Focus Areas:** TESTING, SECURITY, QUALITY  
+**Focus Areas:** TESTING, INTEGRATION, SECURITY  
 
 ---
 
 ## 1. Phase Overview & Objectives
 
-This phase addresses critical commerce, operational administration, quality verification, and technical readiness required for the AyurSetu platform.
+This phase conducts comprehensive end-to-end integration testing, performance load testing, security vulnerability assessments, and technical hardening across all layers of the AyurSetu platform. It verifies multi-tenant isolation, 10-stage regulatory state machines, B2B wholesale pricing arithmetic, high-concurrency inventory locking, and statutory compliance (DPDPA, Drugs and Cosmetics Act).
 
 ---
 
 ## 2. Parallel Development Strategy
 
-* **Full-Stack Execution:** Backend services, database state machines, and frontend admin/web interfaces are constructed in parallel.
-* **Continuous Testing:** Every task mandates automated unit, integration, and security test coverage.
-* **Release Readiness:** Operations and DevOps tasks ensure that the built platform can be packaged, configured, and deployed cleanly.
+* **Test Suites in Parallel:** Backend unit/e2e suites, Playwright browser journeys, and k6 load tests are executed across dedicated staging environments.
+* **Hardening Workstream:** Security vulnerability remediations and index optimizations proceed concurrently with QA sign-offs.
 
 ---
 
 ## 3. Tasks & Subtasks Breakdown
 
-### AYU-TST-001 – Backend Unit & Service Mocking Test Suite
+### AYU-TST-001 – NestJS Unit & RBAC Guard Test Suite
 
-**Description:** Write comprehensive Jest unit tests for all services across the 20 NestJS domain modules using mocked PrismaService.
+**Description:** Build complete unit test coverage across all controllers, domain services, custom decorators, and authorization guards.
 
 **Priority:** CRITICAL
 
 **Status:** BACKLOG
 
 **Dependencies:**
-* AYU-ORD-001
-* AYU-REG-006
-* AYU-AUTH-001
+* AYU-VRF-001
+* AYU-BE-001
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-TST-001-01 | Implement mock factory for PrismaService and database models | TESTING |
-| AYU-TST-001-02 | Write unit tests for AuthService, UsersService, OrganizationsService (>80% coverage) | TESTING |
-| AYU-TST-001-03 | Write unit tests for RegulatoryService, CasesService, QuotationsService (>80% coverage) | TESTING |
-| AYU-TST-001-04 | Write unit tests for ProductsService, InventoryService, OrdersService (>80% coverage) | TESTING |
-| AYU-TST-001-05 | Execute npm run test and verify 100% pass rate | TESTING |
-
+| AYU-TST-001-01 | Write Jest unit tests for all 20 domain module services with mocked Prisma repositories | TESTING |
+| AYU-TST-001-02 | Write unit tests for JwtAuthGuard, PermissionsGuard, and OrganizationTenantGuard | TESTING |
+| AYU-TST-001-03 | Write unit tests for ScheduleE1CheckerService and Drugs & Magic Remedies keyword scanner | TESTING |
+| AYU-TST-001-04 | Write unit tests for fee estimator math, wholesale MOQ discount formula, and GST calculations | TESTING |
+| AYU-TST-001-05 | Enforce minimum 85% branch and line coverage threshold in CI configuration | TESTING |
 
 **Acceptance Criteria:**
-* All business services achieve >=80% statement coverage
-* Zero test failures across all suites
+* Unit test suite executes in under 60 seconds with zero failures
+* Code coverage exceeds 85% across backend application
 
 **Deliverables:**
-* Service unit test suites in apps/api/src/modules/*/tests/
-* Coverage report
+* Unit tests in apps/api/src/**/*.spec.ts
 
 ---
-### AYU-TST-002 – Controller & API Integration Test Suite
+### AYU-TST-002 – Multi-Tenant API Supertest Integration Suite
 
-**Description:** Write Supertest integration tests verifying controller endpoints, DTO validation pipes, status codes, and exception filters.
+**Description:** Build comprehensive API integration test suites verifying multi-tenant isolation, cross-organization data boundaries, and token lifecycles.
 
 **Priority:** CRITICAL
 
@@ -65,232 +61,231 @@ This phase addresses critical commerce, operational administration, quality veri
 
 **Dependencies:**
 * AYU-TST-001
-* AYU-API-008
+* AYU-DB-003
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-TST-002-01 | Configure Supertest test harness with mocked JWT auth guard | TESTING |
-| AYU-TST-002-02 | Write integration tests for Auth and User controllers | TESTING |
-| AYU-TST-002-03 | Write integration tests for Regulatory and Case controllers | TESTING |
-| AYU-TST-002-04 | Write integration tests for Products, Inventory, and Order controllers | TESTING |
-
+| AYU-TST-002-01 | Configure dedicated PostgreSQL test database container with automated migration and teardown | TESTING |
+| AYU-TST-002-02 | Write Supertest e2e suite verifying complete user registration, OTP verification, and login cycle | TESTING |
+| AYU-TST-002-03 | Write test asserting cross-tenant data isolation: User in Org A receives 403 when requesting Org B resources | TESTING |
+| AYU-TST-002-04 | Write test asserting that deactivated organizations have all API access blocked immediately | TESTING |
+| AYU-TST-002-05 | Write test validating token refresh rotation, replay detection, and session invalidation | TESTING |
 
 **Acceptance Criteria:**
-* Endpoints return expected HTTP status codes and standard JSON envelopes
-* Validation rejections tested
+* Integration test suite validates multi-tenant isolation across all domain endpoints
+* All tests pass on isolated test database
 
 **Deliverables:**
-* Controller integration tests
-* Test report
+* Integration tests in apps/api/test/
 
 ---
-### AYU-TST-003 – Database Migration & Integrity Regression Tests
+### AYU-TST-003 – Playwright Multi-Persona Browser Journey Suite
 
-**Description:** Execute automated migration rollback, forward replay, and foreign key constraint regression tests against PostgreSQL.
+**Description:** Build end-to-end browser automation suites validating critical user journeys across all 6 stakeholder personas.
+
+**Priority:** CRITICAL
+
+**Status:** BACKLOG
+
+**Dependencies:**
+* AYU-FE-001
+* AYU-FE-002
+
+**Subtasks:**
+
+| ID | Subtask | Area |
+|---|---|---|
+| AYU-TST-003-01 | Configure Playwright in monorepo with cross-browser matrix (Chromium, Firefox, WebKit) and mobile emulation | TESTING |
+| AYU-TST-003-02 | Automate Persona 1 (Dr. Vikram Patel): 5-step seller registration wizard and product SKU listing | TESTING |
+| AYU-TST-003-03 | Automate Persona 2 (Priya Nair): Regulatory fee estimation, application intake, and milestone tracking | TESTING |
+| AYU-TST-003-04 | Automate Persona 3 (Rajesh Gupta): Wholesale catalog browsing, 5× MOQ discount check, and multi-item RFQ tender | TESTING |
+| AYU-TST-003-05 | Automate Persona 4 (Ananya Sharma): B2C search, 3-way product comparison, cart reservation, and checkout | TESTING |
+| AYU-TST-003-06 | Automate Persona 5 & 6 (Admin & Consultant): Verification review desk, dossier drafting, and moderation | TESTING |
+
+**Acceptance Criteria:**
+* Complete persona user journeys execute cleanly in headless browser test runs
+* Visual regression and navigation failures captured with screenshots and trace logs
+
+**Deliverables:**
+* Playwright test suites in apps/web/e2e/ and apps/admin/e2e/
+
+---
+### AYU-TST-004 – High-Concurrency Load Testing (k6 / Artillery)
+
+**Description:** Conduct stress and load testing simulating peak traffic, concurrent checkouts, and inventory race conditions.
 
 **Priority:** HIGH
 
 **Status:** BACKLOG
 
 **Dependencies:**
-* AYU-DB-010
+* AYU-MKT-004
+* AYU-ORD-001
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-TST-003-01 | Write script testing migration rollback and re-application on clean DB | TESTING |
-| AYU-TST-003-02 | Verify foreign key cascade/restrict actions and check constraints | TESTING |
-| AYU-TST-003-03 | Verify unique constraint enforcement on duplicate records | TESTING |
-
+| AYU-TST-004-01 | Create k6 load testing scripts simulating 5,000 concurrent browsing users on public marketplace | TESTING |
+| AYU-TST-004-02 | Create checkout spike test simulating 500 concurrent buyers attempting to purchase limited-stock inventory (10 units) | TESTING |
+| AYU-TST-004-03 | Verify that Redis distributed locking (Redlock) prevents overselling with zero negative stock occurrences | TESTING |
+| AYU-TST-004-04 | Benchmark API response latency under load, asserting p95 response time < 250ms for read endpoints | TESTING |
+| AYU-TST-004-05 | Identify database connection pool bottlenecks and optimize connection sizing | TESTING |
 
 **Acceptance Criteria:**
-* Migrations apply and roll back cleanly without data loss
-* Constraints prevent corrupted data states
+* Zero overselling under high concurrency; Redis stock locks hold reliably
+* p95 response time remains below 250ms under 5,000 concurrent simulated users
 
 **Deliverables:**
-* Database integrity test scripts
-* Migration test report
+* Load testing scripts in tests/load/
 
 ---
-### AYU-TST-004 – Frontend Unit & Component Test Suite
+### AYU-TST-005 – Security Hardening, OWASP Top 10 & DPDPA Penetration Test
 
-**Description:** Write React Testing Library component tests for shared UI primitives in @ayursetu/ui and critical form wizards in apps/web & apps/admin.
+**Description:** Execute comprehensive vulnerability scanning, SQL injection checks, XSS filtering, CORS policies, and privacy compliance.
 
-**Priority:** HIGH
+**Priority:** CRITICAL
+
+**Status:** BACKLOG
+
+**Dependencies:**
+* AYU-ARCH-007
+* AYU-BE-005
+
+**Subtasks:**
+
+| ID | Subtask | Area |
+|---|---|---|
+| AYU-TST-005-01 | Run OWASP ZAP automated vulnerability scan against web, admin, and API endpoints | TESTING |
+| AYU-TST-005-02 | Verify SQL injection immunity: all queries utilize Prisma parameterized statements or strictly sanitized SQL | SECURITY |
+| AYU-TST-005-03 | Verify XSS prevention: DOMPurify and React escaping sanitize all user inputs and rich text | SECURITY |
+| AYU-TST-005-04 | Configure strict Content Security Policy (CSP), HSTS, and X-Frame-Options headers | SECURITY |
+| AYU-TST-005-05 | Conduct DPDPA privacy audit ensuring PII encryption and compliant data subject access/deletion endpoints | SECURITY |
+
+**Acceptance Criteria:**
+* Zero critical or high vulnerabilities detected in security scans
+* Full compliance with OWASP Top 10 and Indian DPDPA standards
+
+**Deliverables:**
+* Security report in docs/security/security-audit-report.md
+
+---
+### AYU-TST-006 – Cross-Browser & Device Responsiveness Testing
+
+**Description:** Validate visual fidelity, touch interactions, and layout stability across desktop, tablet, and mobile form factors.
+
+**Priority:** MEDIUM
 
 **Status:** BACKLOG
 
 **Dependencies:**
 * AYU-FE-010
-* AYU-AUTH-001
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-TST-004-01 | Configure Jest / Testing Library environment for Next.js 16 components | TESTING |
-| AYU-TST-004-02 | Write component tests for Button, Input, DataTable, and Modal in @ayursetu/ui | TESTING |
-| AYU-TST-004-03 | Write form tests for LoginForm, RegistrationForm, and ProductCreationWizard | TESTING |
-
-
-**Acceptance Criteria:**
-* Components render correctly and fire expected callbacks on interaction
-* Validation errors assert properly
-
-**Deliverables:**
-* Frontend component test suites
-* Render verification report
-
----
-### AYU-TST-005 – End-to-End API Integration & Contract Validation
-
-**Description:** Validate end-to-end API contracts between Next.js frontend clients and NestJS backend endpoints using automated contract verification.
-
-**Priority:** CRITICAL
-
-**Status:** BACKLOG
-
-**Dependencies:**
-* AYU-TST-002
-* AYU-FE-008
-
-**Subtasks:**
-
-| ID | Subtask | Area |
-|---|---|---|
-| AYU-TST-005-01 | Test user registration -> login -> token refresh flow end-to-end | INTEGRATION |
-| AYU-TST-005-02 | Test regulatory service selection -> application submission -> case tracking flow | INTEGRATION |
-| AYU-TST-005-03 | Test product listing -> moderation approval -> marketplace discovery -> checkout flow | INTEGRATION |
-| AYU-TST-005-04 | Test RFQ creation -> supplier quotation -> comparison -> PO generation flow | INTEGRATION |
-
+| AYU-TST-006-01 | Test public marketplace across mobile viewports (iOS Safari, Android Chrome, 375px to 430px) | TESTING |
+| AYU-TST-006-02 | Test admin dashboard across tablet and desktop resolutions (1024px, 1440px, 1920px) | TESTING |
+| AYU-TST-006-03 | Verify touch gesture support on 3-way product comparison matrix and image gallery carousels | TESTING |
+| AYU-TST-006-04 | Check Cumulative Layout Shift (CLS < 0.1) and Largest Contentful Paint (LCP < 2.5s) on mobile devices | TESTING |
+| AYU-TST-006-05 | Document responsive layout test results across target matrix | DOCUMENTATION |
 
 **Acceptance Criteria:**
-* All 4 core business flows execute end-to-end without API contract mismatches
-* Data integrity preserved
+* Core Web Vitals meet Google benchmarks on mobile and desktop
+* Responsive layouts render with zero visual artifacts or overflow
 
 **Deliverables:**
-* End-to-end integration test suites
-* Contract verification report
+* Cross-browser test report in docs/testing/cross-browser-report.md
 
 ---
-### AYU-TST-006 – Role-Based Access Control & Security Pentest Suite
+### AYU-TST-007 – Database Failover & Connection Pool Stress Testing
 
-**Description:** Execute automated security audit tests verifying that unauthenticated or unauthorized users cannot access restricted resources.
-
-**Priority:** CRITICAL
-
-**Status:** BACKLOG
-
-**Dependencies:**
-* AYU-RBAC-002
-* AYU-RBAC-003
-
-**Subtasks:**
-
-| ID | Subtask | Area |
-|---|---|---|
-| AYU-TST-006-01 | Test access to all admin endpoints with Customer and Seller roles (verify 403) | TESTING |
-| AYU-TST-006-02 | Test cross-tenant data tampering by swapping X-Organization-Id header | TESTING |
-| AYU-TST-006-03 | Audit OWASP Top 10 vulnerabilities (SQLi, IDOR, XSS, CSRF) | TESTING |
-
-
-**Acceptance Criteria:**
-* Zero unauthorized access breaches across all endpoints
-* IDOR and tenant leaks strictly impossible
-
-**Deliverables:**
-* Security penetration test suite
-* Security audit sign-off report
-
----
-### AYU-TST-007 – Webhook Idempotency & Concurrency Stress Testing
-
-**Description:** Execute concurrency stress tests firing concurrent payments, inventory checkout races, and duplicate webhook submissions.
+**Description:** Validate database resilience, transaction rollbacks, connection timeout recovery, and replica failover behavior.
 
 **Priority:** HIGH
 
 **Status:** BACKLOG
 
 **Dependencies:**
-* AYU-ORD-005
-* AYU-ORD-007
+* AYU-DB-008
+* AYU-BE-003
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-TST-007-01 | Write load test script simulating 50 concurrent buyers checking out the last 5 inventory units | TESTING |
-| AYU-TST-007-02 | Write test simulating duplicate payment webhooks arriving simultaneously | TESTING |
-| AYU-TST-007-03 | Verify database locks and transaction rollback integrity under race conditions | TESTING |
-
+| AYU-TST-007-01 | Simulate database connection drop during multi-table transaction and assert complete rollback | TESTING |
+| AYU-TST-007-02 | Test Prisma connection pool recovery after temporary PostgreSQL server restarts | TESTING |
+| AYU-TST-007-03 | Test Redis cache unavailability: verify that app falls back gracefully to database reads without crashing | TESTING |
+| AYU-TST-007-04 | Verify slow query logging alerts and query timeout enforcement (default 5s) | TESTING |
+| AYU-TST-007-05 | Document database disaster resilience findings | DOCUMENTATION |
 
 **Acceptance Criteria:**
-* Zero overselling occurs (exact stock maintained)
-* Duplicate webhooks result in exactly one processed order
+* Database transactions rollback cleanly on error with zero orphaned child records
+* Application recovers automatically when PostgreSQL/Redis connectivity is restored
 
 **Deliverables:**
-* Concurrency stress test scripts
-* Stress test report
+* Resilience test report in docs/testing/database-resilience-report.md
 
 ---
-### AYU-TST-008 – Frontend Accessibility (WCAG 2.1 AA) & SEO Audit
+### AYU-TST-008 – Chaos Engineering & Dropped Webhook Recovery Verification
 
-**Description:** Run automated accessibility (axe-core / Lighthouse) and SEO audits across all public and admin pages.
+**Description:** Inject failures into payment webhooks, S3 uploads, and email gateways to verify automated background recovery systems.
 
-**Priority:** MEDIUM
+**Priority:** HIGH
 
 **Status:** BACKLOG
 
 **Dependencies:**
-* AYU-MKT-009
-* AYU-FE-011
+* AYU-ORD-003
+* AYU-BE-008
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-TST-008-01 | Run axe-core accessibility scanner on homepage, PDP, cart, and registration views | TESTING |
-| AYU-TST-008-02 | Verify color contrast, ARIA landmarks, form labels, and focus indicators | TESTING |
-| AYU-TST-008-03 | Run Lighthouse audit verifying SEO and Performance scores > 90 | TESTING |
-
+| AYU-TST-008-01 | Simulate 100% dropped payment webhooks and verify that BullMQ cron reconciles all paid orders within 15m | TESTING |
+| AYU-TST-008-02 | Simulate S3 presigned upload failure and verify client retry prompt and clean state | TESTING |
+| AYU-TST-008-03 | Simulate email dispatch failure and verify BullMQ exponential backoff retries and DLQ routing | TESTING |
+| AYU-TST-008-04 | Simulate sudden consultant reassignment and verify zero orphaned case activities or missing documents | TESTING |
+| AYU-TST-008-05 | Write automated chaos test scripts in tests/chaos/ | TESTING |
 
 **Acceptance Criteria:**
-* Zero critical or serious WCAG 2.1 AA violations
-* Lighthouse SEO score >= 90
+* Automated reconciliation crons recover 100% of simulated dropped payments
+* Background job retries handle third-party service outages gracefully
 
 **Deliverables:**
-* Accessibility audit report
-* Lighthouse test report
+* Chaos engineering tests in tests/chaos/
 
 ---
-### AYU-TST-009 – Cross-Browser & Mobile Viewport Compatibility Audit
+### AYU-TST-009 – Production Readiness Sign-Off Matrix
 
-**Description:** Verify visual layout, touch gestures, and interactive components across Chrome, Firefox, Safari, Edge, and iOS/Android viewports.
+**Description:** Compile final QA verification matrices, sign-offs, and compliance attestations required before production release.
 
-**Priority:** MEDIUM
+**Priority:** CRITICAL
 
 **Status:** BACKLOG
 
 **Dependencies:**
-* AYU-TST-008
+* AYU-TST-001
+* AYU-TST-005
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-TST-009-01 | Audit responsive layout on iPhone (390px), Android (360px), iPad (768px), Desktop (1440px) | TESTING |
-| AYU-TST-009-02 | Verify touch target sizes (>48px) and scroll behavior on mobile Safari and Chrome | TESTING |
-| AYU-TST-009-03 | Document any browser-specific rendering fixes | TESTING |
-
+| AYU-TST-009-01 | Verify 100% pass rate across all unit, integration, and E2E test suites | TESTING |
+| AYU-TST-009-02 | Verify that all 16 requirements and all 16 user journeys have passing automated tests | TESTING |
+| AYU-TST-009-03 | Compile compliance sign-off document for AYUSH statutory regulations and DPDPA data privacy | DOCUMENTATION |
+| AYU-TST-009-04 | Conduct formal architecture and engineering leadership review | ARCHITECTURE |
+| AYU-TST-009-05 | Sign off on Phase 16 completion and authorize production deployment preparation | TESTING |
 
 **Acceptance Criteria:**
-* All critical flows usable without horizontal scrolling or broken elements on mobile devices
+* Complete test suite passes with zero open blockers
+* Formal QA sign-off granted across all business domains
 
 **Deliverables:**
-* Cross-browser compatibility matrix
-* Responsive test sign-off
-
----
+* Sign-off matrix in docs/testing/production-signoff-matrix.md

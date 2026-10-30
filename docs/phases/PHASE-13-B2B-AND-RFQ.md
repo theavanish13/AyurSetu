@@ -2,96 +2,89 @@
 
 **Phase Number:** 13  
 **Status:** BACKLOG  
-**Focus Areas:** B2B, WHOLESALE, RFQ  
+**Focus Areas:** BACKEND, FRONTEND, INTEGRATION, TESTING  
 
 ---
 
 ## 1. Phase Overview & Objectives
 
-This phase addresses critical commerce, operational administration, quality verification, and technical readiness required for the AyurSetu platform.
+This phase implements the B2B Wholesale, Bulk Procurement, and Request for Quotation (RFQ) business domain. It delivers wholesale catalog gating (Level 2/3 credentials), tiered MOQ pricing, the 8% volume discount on 5× MOQ from the prototype, the multi-item quote tray (`st.quote`), supplier bidding desks, side-by-side quote comparisons, and Purchase Order (PO) issuance.
 
 ---
 
 ## 2. Parallel Development Strategy
 
-* **Full-Stack Execution:** Backend services, database state machines, and frontend admin/web interfaces are constructed in parallel.
-* **Continuous Testing:** Every task mandates automated unit, integration, and security test coverage.
-* **Release Readiness:** Operations and DevOps tasks ensure that the built platform can be packaged, configured, and deployed cleanly.
+* **Pricing & Bidding APIs First:** The wholesale pricing engine, MOQ discount rules, and RFQ submission endpoints are finalized first.
+* **Dual Portals:** Buyer procurement screens (`apps/web`) and manufacturer bidding desks (`apps/admin` / seller portal) are built simultaneously.
 
 ---
 
 ## 3. Tasks & Subtasks Breakdown
 
-### AYU-B2B-001 – B2B Wholesale Catalogue & Tiered Pricing
+### AYU-B2B-001 – Wholesale Catalog Gating & Verification Check
 
-**Description:** Implement B2B wholesale pricing tables with tiered volume discount brackets (e.g. 50-100 units @ 15% off, 100-500 @ 25% off) gated to verified distributors.
+**Description:** Implement access gating restricting wholesale pricing, bulk volume tiers, and RFQ tenders to verified businesses.
 
 **Priority:** CRITICAL
 
 **Status:** BACKLOG
 
 **Dependencies:**
-* AYU-PROD-004
-* AYU-RBAC-007
+* AYU-VRF-004
+* AYU-BE-001
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-B2B-001-01 | Implement TieredPricing entity and DTOs in database and API | BACKEND |
-| AYU-B2B-001-02 | Implement WholesaleCatalogueService filtering listings with wholesale terms | BACKEND |
-| AYU-B2B-001-03 | Build TieredPricingTable editor in seller product manager in apps/web | FRONTEND |
-| AYU-B2B-001-04 | Build WholesalePricingCard on PDP visible to verified distributors | FRONTEND |
-| AYU-B2B-001-05 | Integrate wholesale pricing with user verification status check | INTEGRATION |
-| AYU-B2B-001-06 | Write tests verifying unverified users cannot view wholesale tiers | TESTING |
-
+| AYU-B2B-001-01 | Implement WholesaleGatingGuard asserting caller belongs to organization with verifiedLevel >= 2 and valid GSTIN | BACKEND |
+| AYU-B2B-001-02 | Display retail MSRP to unauthenticated or retail buyers with "Unlock Wholesale Pricing" modal CTA | FRONTEND |
+| AYU-B2B-001-03 | Build WholesaleOnboardingModal guiding prospective distributors to upload GSTIN and Wholesale Drug Licence | FRONTEND |
+| AYU-B2B-001-04 | Provide verified distributor toggle in catalog view displaying wholesale unit rates and standard MOQs | FRONTEND |
+| AYU-B2B-001-05 | Write tests ensuring unverified accounts cannot view wholesale margins or initiate RFQs | TESTING |
 
 **Acceptance Criteria:**
-* Tiered discounts calculate accurately based on order volume
-* Gated strictly to VERIFIED distributors
+* Wholesale catalog margins protected behind verified business credentials
+* Unverified users guided smoothly to business onboarding
 
 **Deliverables:**
-* Wholesale pricing API
-* Tiered pricing editor UI
-* Gated pricing card
-* Tests
+* Gating guard in apps/api/src/common/guards/wholesale-gating.guard.ts
 
 ---
-### AYU-B2B-002 – Minimum Order Quantity (MOQ) & Bulk Packaging Rules
+### AYU-B2B-002 – Tiered Wholesale Pricing & 5x MOQ 8% Volume Discount Engine
 
-**Description:** Implement MOQ validation, master carton packaging rules, and sample request restrictions for wholesale items.
+**Description:** Implement the mathematical wholesale pricing engine applying base MOQ discounts and an additional 8% discount for 5× MOQ orders.
 
-**Priority:** HIGH
+**Priority:** CRITICAL
 
 **Status:** BACKLOG
 
 **Dependencies:**
 * AYU-B2B-001
+* AYU-CAT-002
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-B2B-002-01 | Add moq and masterCartonUnits columns to ProductVariant model | BACKEND |
-| AYU-B2B-002-02 | Implement validation enforcing quantity >= MOQ and multiples of packaging units | BACKEND |
-| AYU-B2B-002-03 | Build BulkQuantitySelector with increment steps and MOQ warning badges in apps/web | FRONTEND |
-| AYU-B2B-002-04 | Integrate MOQ validation with cart and RFQ flows | INTEGRATION |
-| AYU-B2B-002-05 | Write unit tests for MOQ boundary conditions | TESTING |
-
+| AYU-B2B-002-01 | Codify wholesale formula: Base Wholesale Price at Standard MOQ; Tier 2 (5× MOQ) = Base Wholesale Price * 0.92 (8% off) | BACKEND |
+| AYU-B2B-002-02 | Implement GET /b2b/products/:id/price-tiers returning MOQ breaks, unit rates, and estimated gross savings | BACKEND |
+| AYU-B2B-002-03 | Build WholesalePricingTierCard in PDP showing interactive tier buttons (Standard MOQ vs 5× Bulk Tier) | FRONTEND |
+| AYU-B2B-002-04 | Enforce strict cart quantity step intervals matching minimum order quantities | FRONTEND |
+| AYU-B2B-002-05 | Write unit tests verifying calculation precision and rounding according to Indian accounting standards | TESTING |
+| AYU-B2B-002-06 | Verify pricing tier outputs against prototype reference benchmarks (e.g. Ashwagandha 50 units ₹349; 250 units ₹321) | TESTING |
 
 **Acceptance Criteria:**
-* Adding fewer units than MOQ triggers validation error
-* Increments snap to carton quantities
+* Pricing calculations match prototype math with 100% precision
+* 5× MOQ bulk tier provides exact 8% additional savings
 
 **Deliverables:**
-* MOQ validation logic
-* BulkQuantitySelector UI component
-* Unit tests
+* Pricing engine in apps/api/src/modules/b2b/pricing.service.ts
 
 ---
-### AYU-B2B-003 – Request for Quotation (RFQ) Creation Workflow
+### AYU-B2B-003 – Multi-Item RFQ Builder (st.quote) Tray & Tender Submission
 
-**Description:** Implement RFQ creation wizard allowing distributors to request customized formulations, private label packaging, or bulk volumes.
+**Description:** Build the persistent multi-item quote compilation tray (st.quote) and bulk RFQ tender dispatch workflow.
 
 **Priority:** CRITICAL
 
@@ -99,31 +92,30 @@ This phase addresses critical commerce, operational administration, quality veri
 
 **Dependencies:**
 * AYU-B2B-002
+* AYU-FE-008
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-B2B-003-01 | Define CreateRfqDto (targetPrice, targetDeliveryDate, specs, items) | BACKEND |
-| AYU-B2B-003-02 | Implement RfqService.create generating RFQ number (AYU-RFQ-YYYY-XXXX) | BACKEND |
-| AYU-B2B-003-03 | Build RfqCreationWizard in apps/web with item builder and specification upload | FRONTEND |
-| AYU-B2B-003-04 | Connect RFQ wizard to API and verify status defaults to OPEN | INTEGRATION |
-| AYU-B2B-003-05 | Write unit and integration tests for RFQ creation | TESTING |
-
+| AYU-B2B-003-01 | Implement useQuoteStore (st.quote) in apps/web allowing users to compile multi-item quote lists | FRONTEND |
+| AYU-B2B-003-02 | Build QuoteTray drawer displaying compiled items with custom requested quantity and target unit price fields | FRONTEND |
+| AYU-B2B-003-03 | Implement RFQ tender submission modal with delivery pincode, target delivery date, and payment terms preferences | FRONTEND |
+| AYU-B2B-003-04 | Implement POST /api/v1/b2b/rfq persisting RFQ tender with generated reference code (e.g. AS-RFQ-2026-0042) | BACKEND |
+| AYU-B2B-003-05 | Clear quote tray and display submission success page with tracking link upon successful dispatch | FRONTEND |
+| AYU-B2B-003-06 | Write Playwright tests verifying multi-item quote tray compilation and RFQ submission | TESTING |
 
 **Acceptance Criteria:**
-* Distributor can specify multiple items with desired batch sizes
-* Generates unique RFQ tracking code
+* B2B buyers can compile bespoke multi-item RFQ tenders with custom volume requests
+* Tenders persist with unique tracking reference codes
 
 **Deliverables:**
-* RFQ API endpoints
-* RFQ creation wizard in apps/web
-* Test suite
+* RFQ builder in apps/web/src/features/b2b/components/QuoteTray.tsx
 
 ---
-### AYU-B2B-004 – Supplier RFQ Matching & Broadcast Engine
+### AYU-B2B-004 – RFQ Broadcast & Targeted Supplier Routing Service
 
-**Description:** Implement matching engine broadcasting RFQs to verified AYUSH manufacturers capable of fulfilling the requested category and volume.
+**Description:** Implement backend routing broadcasting RFQ tenders to verified manufacturers in matching categories or specific targeted facilities.
 
 **Priority:** HIGH
 
@@ -131,31 +123,29 @@ This phase addresses critical commerce, operational administration, quality veri
 
 **Dependencies:**
 * AYU-B2B-003
+* AYU-BE-009
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-B2B-004-01 | Implement RfqMatchingService finding qualified manufacturers based on licenses and categories | BACKEND |
-| AYU-B2B-004-02 | Implement SupplierRfqInbox endpoint returning broadcasted opportunities | BACKEND |
-| AYU-B2B-004-03 | Build SupplierRfqInboxPage with filters and bidding deadline timers in apps/web | FRONTEND |
-| AYU-B2B-004-04 | Integrate RFQ broadcast with in-app notification alerts | INTEGRATION |
-| AYU-B2B-004-05 | Write tests verifying only verified manufacturers receive broadcasts | TESTING |
-
+| AYU-B2B-004-01 | Implement RFQRoutingService matching tender category tags to verified Level 3 manufacturers | BACKEND |
+| AYU-B2B-004-02 | Support targeted tender dispatch (direct RFQ to specific manufacturer selected by buyer) | BACKEND |
+| AYU-B2B-004-03 | Dispatch instant notifications (Email, portal alert, WhatsApp) to matching manufacturer production leads | BACKEND |
+| AYU-B2B-004-04 | Implement RFQ expiration timer (default 14 days) automatically closing bidding when deadline expires | BACKEND |
+| AYU-B2B-004-05 | Write tests validating supplier routing accuracy and tender visibility restrictions | TESTING |
 
 **Acceptance Criteria:**
-* Matches manufacturers by license category (e.g. Classical vs Proprietary)
-* Deadline countdown rendered
+* RFQs routed accurately to qualified licensed manufacturers
+* Target delivery deadlines and expiration dates enforced
 
 **Deliverables:**
-* Matching service API
-* Supplier RFQ inbox UI
-* Matching algorithm tests
+* Routing service in apps/api/src/modules/b2b/rfq-routing.service.ts
 
 ---
-### AYU-B2B-005 – Supplier Quotation Submission & Cost Breakdown
+### AYU-B2B-005 – Manufacturer Bidding & Quotation Submission Desk UI
 
-**Description:** Implement quotation submission for suppliers detailing unit price, batch lead time, packaging fees, delivery terms (Incoterms), and validity date.
+**Description:** Build the bidding workspace in seller console for manufacturers to review tenders, input unit rates, lead times, and terms.
 
 **Priority:** CRITICAL
 
@@ -163,31 +153,30 @@ This phase addresses critical commerce, operational administration, quality veri
 
 **Dependencies:**
 * AYU-B2B-004
+* AYU-FE-002
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-B2B-005-01 | Define SubmitQuoteDto with itemized pricing, lead time, and validUntil | BACKEND |
-| AYU-B2B-005-02 | Implement RfqService.submitQuote with duplicate quote prevention | BACKEND |
-| AYU-B2B-005-03 | Build SupplierQuoteForm in apps/web with item-level cost calculator | FRONTEND |
-| AYU-B2B-005-04 | Connect quote form to API and verify status changes to QUOTE_SUBMITTED | INTEGRATION |
-| AYU-B2B-005-05 | Write unit tests for quote submission and validation rules | TESTING |
-
+| AYU-B2B-005-01 | Implement RFQInboxTable showing open tenders matching manufacturer license categories | FRONTEND |
+| AYU-B2B-005-02 | Build RFQBidModal allowing manufacturer to input proposed unit rate, batch lead time (days), and validity | FRONTEND |
+| AYU-B2B-005-03 | Support payment terms selection (e.g. 30% Advance, 70% against BL/Dispatch; 100% LC) | FRONTEND |
+| AYU-B2B-005-04 | Implement POST /b2b/rfq/:id/quote persisting formal quotation and transitioning quote status to SUBMITTED | BACKEND |
+| AYU-B2B-005-05 | Alert buyer via portal notification and email when new supplier quotation arrives | BACKEND |
+| AYU-B2B-005-06 | Write Playwright tests verifying bidding flow and quote submission | TESTING |
 
 **Acceptance Criteria:**
-* Suppliers can provide detailed cost breakdowns
-* Quote validity date enforced
+* Manufacturers have dedicated bidding workspace to review volume requests and submit formal quotations
+* Buyers alerted immediately when quotes arrive
 
 **Deliverables:**
-* Supplier quotation API
-* Quotation submission form
-* Quote validation tests
+* Bidding desk in apps/admin/src/features/b2b/ManufacturerBidding.tsx
 
 ---
-### AYU-B2B-006 – Quotation Revision & Counter-offer Negotiation
+### AYU-B2B-006 – Side-by-Side Supplier Quotation Comparison Matrix
 
-**Description:** Implement revision cycle allowing buyers to request adjustments (lower price, faster lead time) and suppliers to counter-propose.
+**Description:** Build the comparative evaluation interface in apps/web allowing buyers to compare bids across price, lead time, GMP, and terms.
 
 **Priority:** HIGH
 
@@ -200,58 +189,55 @@ This phase addresses critical commerce, operational administration, quality veri
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-B2B-006-01 | Implement QuoteRevisionsService recording negotiation rounds (v1, v2, v3) | BACKEND |
-| AYU-B2B-006-02 | Build NegotiationMessageThread in apps/web with counter-offer inputs | FRONTEND |
-| AYU-B2B-006-03 | Integrate negotiation thread with API and test revision history display | INTEGRATION |
-| AYU-B2B-006-04 | Write tests verifying revision history preservation and quote status updating | TESTING |
-
+| AYU-B2B-006-01 | Implement QuoteComparisonPage displaying side-by-side comparison table of all received bids | FRONTEND |
+| AYU-B2B-006-02 | Compare metrics: Offered Unit Rate (highlight lowest), Total Batch Cost, Lead Time Days (highlight fastest) | FRONTEND |
+| AYU-B2B-006-03 | Compare facility credibility: Verification Level, Schedule T GMP status, NABL COA guarantee | FRONTEND |
+| AYU-B2B-006-04 | Implement one-click "Accept This Quotation & Issue Purchase Order" CTA button | FRONTEND |
+| AYU-B2B-006-05 | Automatically reject other competing bids with polite status notification upon winner selection | BACKEND |
+| AYU-B2B-006-06 | Write Playwright test verifying bid comparison rendering and quote acceptance | TESTING |
 
 **Acceptance Criteria:**
-* Maintains complete audit history of all counter-proposals
-* Both parties notified on new counter-offer
+* Buyers can compare multiple supplier bids side-by-side across all critical procurement parameters
+* Accepting a quotation initiates formal Purchase Order issuance
 
 **Deliverables:**
-* Quote revision API
-* Negotiation thread UI component
-* Test suite
+* Quote comparison in apps/web/src/features/b2b/pages/QuoteComparisonPage.tsx
 
 ---
-### AYU-B2B-007 – Multi-Supplier Quotation Comparison Matrix
+### AYU-B2B-007 – Purchase Order (PO) Generation & Digital Acceptance
 
-**Description:** Build side-by-side comparison matrix allowing buyers to compare bids from multiple suppliers on price, lead time, and seller ratings.
+**Description:** Implement formal PO generation with statutory GST calculations, legal delivery terms, and digital acceptance signatures.
 
 **Priority:** HIGH
 
 **Status:** BACKLOG
 
 **Dependencies:**
-* AYU-B2B-005
+* AYU-B2B-006
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-B2B-007-01 | Implement RfqController.getComparisonMatrix endpoint returning normalized bids | BACKEND |
-| AYU-B2B-007-02 | Build ComparisonMatrixTable in apps/web highlighting lowest price and fastest delivery | FRONTEND |
-| AYU-B2B-007-03 | Integrate matrix with AcceptQuote action button | INTEGRATION |
-| AYU-B2B-007-04 | Write tests verifying matrix data normalization | TESTING |
-
+| AYU-B2B-007-01 | Implement PurchaseOrderService generating binding PO document with unique identifier (AS-PO-YYYY-XXXX) | BACKEND |
+| AYU-B2B-007-02 | Include itemized SKU quantities, accepted rates, HSN codes, GST 12%/18% tax breakdown, and delivery schedule | BACKEND |
+| AYU-B2B-007-03 | Implement digital acceptance workflow capturing signatory name, IP address, and timestamp hash | BACKEND |
+| AYU-B2B-007-04 | Generate downloadable statutory Purchase Order PDF document with QR code verification | BACKEND |
+| AYU-B2B-007-05 | Write tests validating PO data integrity and digital signature recording | TESTING |
 
 **Acceptance Criteria:**
-* Side-by-side comparison table clearly displays best value and delivery metrics
-* One-click bid selection
+* Legally compliant Purchase Order generated upon quote acceptance
+* PDF PO downloadable with complete GST and delivery terms
 
 **Deliverables:**
-* Comparison matrix API
-* ComparisonMatrixTable UI component
-* Tests
+* PO service in apps/api/src/modules/b2b/po.service.ts
 
 ---
-### AYU-B2B-008 – B2B Purchase Order (PO) Generation & Acceptance
+### AYU-B2B-008 – B2B Production & Dispatch Milestones Tracking
 
-**Description:** Implement automated Purchase Order generation upon quote acceptance with binding terms, payment milestones, and digital signature.
+**Description:** Implement milestone state tracking for custom manufacturing runs from raw material staging to dispatch and delivery.
 
-**Priority:** CRITICAL
+**Priority:** HIGH
 
 **Status:** BACKLOG
 
@@ -262,54 +248,45 @@ This phase addresses critical commerce, operational administration, quality veri
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-B2B-008-01 | Implement PurchaseOrderService creating PO from accepted quotation | BACKEND |
-| AYU-B2B-008-02 | Build PurchaseOrderDetailView with milestone payment schedule in apps/web | FRONTEND |
-| AYU-B2B-008-03 | Build SupplierPoAcceptModal allowing manufacturer confirmation | FRONTEND |
-| AYU-B2B-008-04 | Connect PO workflow to API and verify status moves to PO_ISSUED -> PO_ACCEPTED | INTEGRATION |
-| AYU-B2B-008-05 | Write tests verifying quotation acceptance closes competing bids | TESTING |
-
+| AYU-B2B-008-01 | Codify production stages: PO_ACCEPTED -> ADVANCE_DEPOSITED -> PRODUCTION_STARTED -> QC_TESTED -> DISPATCH_READY -> DELIVERED | BACKEND |
+| AYU-B2B-008-02 | Build milestone update controls in seller console allowing production managers to log progress | FRONTEND |
+| AYU-B2B-008-03 | Mandate laboratory test COA upload before advancing to DISPATCH_READY | BACKEND |
+| AYU-B2B-008-04 | Implement e-Way bill and packing list attachment uploader | FRONTEND |
+| AYU-B2B-008-05 | Build buyer production timeline dashboard showing live manufacturing status and dispatch dates | FRONTEND |
 
 **Acceptance Criteria:**
-* Accepting one bid automatically declines competing quotations
-* Generates formal Purchase Order document
+* Milestone tracking provides complete visibility into custom production batches
+* Quality lab COA and e-Way bill mandatory prior to dispatch
 
 **Deliverables:**
-* PO generation API
-* PO detail view UI
-* Supplier acceptance modal
-* Tests
+* Milestones in apps/web/src/features/b2b/ProductionTracker.tsx
 
 ---
-### AYU-B2B-009 – B2B Milestone-based Order Tracking
+### AYU-B2B-009 – B2B Wholesale & RFQ E2E Integration Testing Suite
 
-**Description:** Implement milestone tracking for wholesale production: Raw Material Sourcing -> Batch Manufacturing -> Quality Testing (COA) -> Dispatch.
+**Description:** Write comprehensive automated test suites verifying wholesale gating, 5× MOQ discounts, RFQ bidding, and PO issuance.
 
 **Priority:** HIGH
 
 **Status:** BACKLOG
 
 **Dependencies:**
-* AYU-B2B-008
+* AYU-B2B-001
+* AYU-B2B-007
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-B2B-009-01 | Implement ProductionMilestonesService updating batch production stages | BACKEND |
-| AYU-B2B-009-02 | Build MilestoneTrackerStepper component in apps/web displaying batch stages | FRONTEND |
-| AYU-B2B-009-03 | Build UpdateMilestoneModal in seller portal with COA upload requirement | FRONTEND |
-| AYU-B2B-009-04 | Integrate milestone tracking with notification alerts | INTEGRATION |
-| AYU-B2B-009-05 | Write tests verifying COA upload is mandatory before marking Quality Testing complete | TESTING |
-
+| AYU-B2B-009-01 | Write test verifying that retail users cannot access wholesale catalogue discounts | TESTING |
+| AYU-B2B-009-02 | Write test asserting 5× MOQ bulk pricing applies exact 8% discount to base wholesale rate | TESTING |
+| AYU-B2B-009-03 | Write test walking RFQ through creation, supplier quote submission, comparison, and PO generation | TESTING |
+| AYU-B2B-009-04 | Write test verifying that production milestones require lab COA before dispatch | TESTING |
+| AYU-B2B-009-05 | Achieve >85% code coverage across B2B and RFQ domain modules | TESTING |
 
 **Acceptance Criteria:**
-* Batch milestone transitions require proof documents where applicable
-* Buyer tracked in real time
+* Complete B2B lifecycle validated by automated integration tests
+* Pricing formulas and access gating verified against regressions
 
 **Deliverables:**
-* Milestone tracking API
-* MilestoneStepper UI component
-* Update modal
-* Tests
-
----
+* B2B tests in apps/api/test/b2b.e2e-spec.ts

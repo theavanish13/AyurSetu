@@ -2,63 +2,58 @@
 
 **Phase Number:** 09  
 **Status:** BACKLOG  
-**Focus Areas:** REGULATORY, CONSULTANCY, WORKFLOW  
+**Focus Areas:** BACKEND, FRONTEND, INTEGRATION, TESTING  
 
 ---
 
 ## 1. Phase Overview & Objectives
 
-This phase delivers key functional capabilities for AyurSetu, establishing parallel execution paths across backend services, frontend applications, API contracts, and quality verification.
+This phase implements the complete Regulatory Consultancy business domain defined in the prototype. It delivers the 6 core regulatory services, dynamic fee estimator calculation, the 4-question interactive classification checker, the 10-stage regulatory case state machine, consultant workload balancing, milestone quotations, and statutory query resolution.
 
 ---
 
 ## 2. Parallel Development Strategy
 
-* **API Contract Alignment:** Backend DTOs and frontend client interfaces are aligned via `@ayursetu/types` and `@ayursetu/validations`.
-* **Parallel Workstreams:**
-  * **Backend Team:** Delivers controllers, services, Prisma queries, and unit tests.
-  * **Frontend Team:** Delivers screens, forms, tables, and mock integration states.
-* **Continuous Integration:** Automated Jest tests and Playwright/Supertest integration tests ensure zero regressions upon merge.
+* **State Machine & Rules First:** The 10-stage case transition rules, fee estimator math, and classification decision trees are finalized in backend services.
+* **Dual Workspaces:** Client portal screens (apps/web) and consultant case review desks (apps/admin) are built in parallel.
 
 ---
 
 ## 3. Tasks & Subtasks Breakdown
 
-### AYU-REG-001 – Regulatory Service Catalogue & Pricing
+### AYU-REG-001 – 6 Core Regulatory Services Catalog
 
-**Description:** Implement catalog for regulatory services: Manufacturing License, Loan License, Product Classification, Claims Review, GMP Guidance, Export Documentation.
+**Description:** Implement the regulatory service catalog API and UI supporting the 6 core AYUSH services established in the prototype.
 
 **Priority:** CRITICAL
 
 **Status:** BACKLOG
 
 **Dependencies:**
-* AYU-DB-009
-* AYU-RBAC-001
+* AYU-DB-004
+* AYU-BE-001
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-REG-001-01 | Implement RegulatoryService CRUD endpoints with base fee, estimated turnaround time | BACKEND |
-| AYU-REG-001-02 | Build RegulatoryServicesCatalog page with service cards and detail view in apps/web | FRONTEND |
-| AYU-REG-001-03 | Build RegulatoryServiceManagement desk in apps/admin for configuring services | FRONTEND |
-| AYU-REG-001-04 | Connect service catalog to API and test live browsing | INTEGRATION |
-| AYU-REG-001-05 | Write unit tests for regulatory service catalog APIs | TESTING |
-
+| AYU-REG-001-01 | Seed and model the 6 core services: mfg, loan, class, label, gmp, export | DATABASE |
+| AYU-REG-001-02 | Implement GET /api/v1/regulatory/services delivering service codes, descriptions, timelines, and base fees | BACKEND |
+| AYU-REG-001-03 | Implement RegulatoryServiceCards component in apps/web displaying services with iconography and turnaround days | FRONTEND |
+| AYU-REG-001-04 | Implement ServiceDetailModal showing statutory documentation prerequisites and step-by-step guidance | FRONTEND |
+| AYU-REG-001-05 | Write tests asserting service catalogue payload completeness | TESTING |
 
 **Acceptance Criteria:**
-* All 6 core AYUSH regulatory services listed with clear scope, prerequisites, and fees
+* All 6 services browsable on public site with accurate statutory guidelines and turnaround estimates
+* API delivers strongly-typed service entities
 
 **Deliverables:**
-* Regulatory services API
-* Public service catalog UI
-* Admin service management desk
+* Regulatory services in apps/api/src/modules/regulatory/
 
 ---
-### AYU-REG-002 – Dynamic Service Form & Requirement Configuration
+### AYU-REG-002 – Dynamic Fee Estimator & Cost Calculation Engine
 
-**Description:** Implement dynamic form schema configuration allowing administrators to define service-specific questionnaires and required upload checklists.
+**Description:** Implement the dynamic fee estimator replicating the exact pricing formula from the prototype.
 
 **Priority:** HIGH
 
@@ -71,90 +66,24 @@ This phase delivers key functional capabilities for AyurSetu, establishing paral
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-REG-002-01 | Define JSONSchema-based dynamic form definition model in database | BACKEND |
-| AYU-REG-002-02 | Build DynamicFormRenderer component in @ayursetu/ui parsing JSONSchema to react-hook-form | FRONTEND |
-| AYU-REG-002-03 | Build SchemaBuilder in apps/admin for editing service requirements | FRONTEND |
-| AYU-REG-002-04 | Integrate dynamic renderer with application submission flow | INTEGRATION |
-| AYU-REG-002-05 | Write tests validating dynamic form parsing and schema validation | TESTING |
-
-
-**Acceptance Criteria:**
-* Services render customized questionnaires dynamically based on administrative config
-* Required fields enforced
-
-**Deliverables:**
-* Dynamic schema API
-* DynamicFormRenderer component
-* Admin SchemaBuilder UI
-
----
-### AYU-REG-003 – Service Application Submission Workflow
-
-**Description:** Implement multi-step application filing workflow for clients applying for regulatory licenses or consultation.
-
-**Priority:** CRITICAL
-
-**Status:** BACKLOG
-
-**Dependencies:**
-* AYU-REG-002
-* AYU-AUTH-007
-
-**Subtasks:**
-
-| ID | Subtask | Area |
-|---|---|---|
-| AYU-REG-003-01 | Define CreateServiceApplicationDto capturing answers and document references | BACKEND |
-| AYU-REG-003-02 | Implement ServiceApplicationsService.create generating tracking number (AYU-APP-YYYY-XXXX) | BACKEND |
-| AYU-REG-003-03 | Build ApplicationWizard in apps/web with draft saving and step navigation | FRONTEND |
-| AYU-REG-003-04 | Integrate application wizard with API and verify draft saving | INTEGRATION |
-| AYU-REG-003-05 | Write tests for application creation and validation enforcement | TESTING |
-
+| AYU-REG-002-01 | Codify fee formula: Total = Service Base Fee + (Number of Formulations * Formulation Fee) + Govt Statutory Fee | BACKEND |
+| AYU-REG-002-02 | Implement POST /api/v1/regulatory/estimate-fee calculating itemized fee breakdowns and 18% GST | BACKEND |
+| AYU-REG-002-03 | Build interactive FeeEstimatorWidget in apps/web with service dropdown, formulation slider, and live total | FRONTEND |
+| AYU-REG-002-04 | Display itemized breakdown (Consultancy Fee, SLA Statutory Application Fee, Inspection Prep, GST) | FRONTEND |
+| AYU-REG-002-05 | Connect "Proceed with this Estimate" CTA directly into regulatory application intake flow | FRONTEND |
+| AYU-REG-002-06 | Write unit tests verifying calculation accuracy against prototype reference figures | TESTING |
 
 **Acceptance Criteria:**
-* Unique tracking number generated
-* Application state transitions from DRAFT to SUBMITTED upon completion
+* Fee calculator math matches prototype outputs exactly
+* Itemized statutory vs consultancy fee breakdown clearly visible to clients
 
 **Deliverables:**
-* Service application API
-* Application wizard UI
-* Application test suite
+* Fee estimator in apps/web/src/features/regulatory/components/FeeEstimator.tsx
 
 ---
-### AYU-REG-004 – AYUSH Product Classification Engine
+### AYU-REG-003 – 4-Question Interactive Classification Checker
 
-**Description:** Implement automated and assisted classification engine for determining if a formulation is Classical Ayurvedic, Proprietary, or Food/Cosmetic.
-
-**Priority:** HIGH
-
-**Status:** BACKLOG
-
-**Dependencies:**
-* AYU-REG-003
-
-**Subtasks:**
-
-| ID | Subtask | Area |
-|---|---|---|
-| AYU-REG-004-01 | Implement classification algorithm checking ingredients against Ayurvedic Pharmacopoeia of India (API) | BACKEND |
-| AYU-REG-004-02 | Implement ClassificationController endpoint (POST /api/v1/regulatory/classify) | BACKEND |
-| AYU-REG-004-03 | Build ProductClassificationTool wizard in apps/web with ingredient input and instant recommendations | FRONTEND |
-| AYU-REG-004-04 | Connect classification tool to API and display regulatory guidance | INTEGRATION |
-| AYU-REG-004-05 | Write tests covering classical vs proprietary classification rules | TESTING |
-
-
-**Acceptance Criteria:**
-* Accurately identifies Classical formulations requiring textual references vs Proprietary requiring clinical safety data
-
-**Deliverables:**
-* Classification API engine
-* Interactive classification UI
-* Algorithm unit tests
-
----
-### AYU-REG-005 – GMP & Compliance Checklist System
-
-**Description:** Implement Schedule T GMP self-assessment checklist and deficiency tracker for manufacturing premises.
+**Description:** Implement the interactive diagnostic tool guiding users to correct regulatory classification (ASU Drug vs Food/Nutraceutical vs Cosmetic).
 
 **Priority:** HIGH
 
@@ -167,124 +96,174 @@ This phase delivers key functional capabilities for AyurSetu, establishing paral
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-REG-005-01 | Define Schedule T checklist data model (Premises, Machinery, Quality Control, Sanitation) | BACKEND |
-| AYU-REG-005-02 | Implement GmpChecklistService calculating compliance readiness score | BACKEND |
-| AYU-REG-005-03 | Build GmpAssessmentWizard in apps/web with progress meters and section tabs | FRONTEND |
-| AYU-REG-005-04 | Integrate checklist wizard with backend and generate deficiency report | INTEGRATION |
-| AYU-REG-005-05 | Write tests for score calculation and report generation | TESTING |
-
+| AYU-REG-003-01 | Codify the 4 diagnostic questions from the prototype (Ingestion mode, Therapeutic claims, Classical citation, Extract ratio) | BACKEND |
+| AYU-REG-003-02 | Implement ClassificationRulesEngine evaluating answers and outputting recommended regulatory route | BACKEND |
+| AYU-REG-003-03 | Build interactive ClassificationWizard component in apps/web with step-by-step card choices | FRONTEND |
+| AYU-REG-003-04 | Display diagnostic outcome card (e.g. "Prescribed Route: ASU Classical Drug under Rule 158B") with statutory notes | FRONTEND |
+| AYU-REG-003-05 | Write tests validating classification outcomes for classical ghritas, patent capsules, and herbal teas | TESTING |
 
 **Acceptance Criteria:**
-* Readiness score accurately calculated
-* Exportable deficiency summary generated
+* 4-question wizard accurately classifies Ayurvedic products according to AYUSH and FSSAI statutory definitions
+* Outcome card provides direct application CTA with pre-filled classification data
 
 **Deliverables:**
-* GMP checklist API
-* Assessment wizard UI
-* Calculation test suite
+* Classification tool in apps/web/src/features/regulatory/components/ClassificationChecker.tsx
 
 ---
-### AYU-REG-006 – Regulatory Case Management Lifecycle
+### AYU-REG-004 – Regulatory Application Intake & Questionnaire Flow
 
-**Description:** Implement core case state machine: INTAKE -> QUOTED -> ASSIGNED -> IN_REVIEW -> DEFICIENCY_ISSUED -> RESUBMITTED -> APPROVED -> CLOSED.
+**Description:** Implement the structured application intake form collecting formulation details, factory premises, and business records.
 
 **Priority:** CRITICAL
 
 **Status:** BACKLOG
 
 **Dependencies:**
-* AYU-REG-003
+* AYU-REG-001
+* AYU-DOC-002
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-REG-006-01 | Implement CasesService with transition validation and state guards | BACKEND |
-| AYU-REG-006-02 | Implement CasesController endpoints (create, findById, updateStatus, getHistory) | BACKEND |
-| AYU-REG-006-03 | Build CaseDetailView with interactive state progress stepper in apps/web & apps/admin | FRONTEND |
-| AYU-REG-006-04 | Connect case detail view to API and verify real-time status changes | INTEGRATION |
-| AYU-REG-006-05 | Write tests verifying illegal state transitions are blocked | TESTING |
-
+| AYU-REG-004-01 | Implement ApplicationIntakeDto with serviceCode, businessDetails, formulationList, and contactSignatory | BACKEND |
+| AYU-REG-004-02 | Implement POST /api/v1/regulatory/applications generating tracking reference (e.g. AS-REG-2026-0312) | BACKEND |
+| AYU-REG-004-03 | Build multi-step application form in apps/web with file upload zone for initial premise documents | FRONTEND |
+| AYU-REG-004-04 | Dispatch confirmation email and SMS with application tracking link upon submission | BACKEND |
+| AYU-REG-004-05 | Write E2E test verifying application intake and reference code generation | TESTING |
 
 **Acceptance Criteria:**
-* Every state transition creates immutable history entry
-* Illegal transitions throw 400 Bad Request
+* Clients can submit detailed regulatory applications with attached premise documents
+* Tracking reference generated and delivered via SMS and email
 
 **Deliverables:**
-* Case lifecycle service
-* Case detail UI with stepper
-* State machine unit tests
+* Intake flow in apps/web/src/features/regulatory/
 
 ---
-### AYU-REG-007 – Consultant Assignment & Workload Distribution
+### AYU-REG-005 – 10-Stage Regulatory Case State Machine
 
-**Description:** Implement administrative workflow for assigning regulatory cases to certified consultants based on specialization and capacity.
+**Description:** Implement the centralized state machine governing all 10 lifecycle stages from New Enquiry through Licence Grant.
+
+**Priority:** CRITICAL
+
+**Status:** BACKLOG
+
+**Dependencies:**
+* AYU-REG-004
+* AYU-DB-004
+
+**Subtasks:**
+
+| ID | Subtask | Area |
+|---|---|---|
+| AYU-REG-005-01 | Codify CaseStatus enum: NEW_ENQUIRY, CLASSIFICATION_REVIEW, DOCUMENTS_PENDING, FILE_AUDIT, QUOTATION_SENT, PAYMENT_PENDING, IN_PROGRESS, SUBMITTED, QUERY_RECEIVED, COMPLETED | BACKEND |
+| AYU-REG-005-02 | Implement CaseStateMachine service enforcing legal state transitions and blocking invalid jumps | BACKEND |
+| AYU-REG-005-03 | Implement transition hooks updating SLA timers, dispatching notifications, and recording case activities | BACKEND |
+| AYU-REG-005-04 | Implement SLA breach calculation engine tracking hours remaining per stage | BACKEND |
+| AYU-REG-005-05 | Implement CaseActivity timeline logger capturing all state changes and actor comments | BACKEND |
+| AYU-REG-005-06 | Write unit tests asserting state transition constraints and timeline recording | TESTING |
+
+**Acceptance Criteria:**
+* Case transitions strictly follow the 10-stage state machine
+* Invalid transitions rejected with 400 Bad Request
+* SLA timers accurately record duration in each stage
+
+**Deliverables:**
+* State machine in apps/api/src/modules/regulatory/case-state-machine.ts
+
+---
+### AYU-REG-006 – Consultant Workload Balancing & Assignment Service
+
+**Description:** Implement intelligent consultant assignment routing cases based on state licensing expertise and workload limits (max 25 cases).
 
 **Priority:** HIGH
 
 **Status:** BACKLOG
 
 **Dependencies:**
-* AYU-REG-006
-* AYU-RBAC-007
+* AYU-REG-005
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-REG-007-01 | Implement CasesService.assignConsultant with capacity checks | BACKEND |
-| AYU-REG-007-02 | Build AssignConsultantModal with consultant roster, current active cases, and ratings in apps/admin | FRONTEND |
-| AYU-REG-007-03 | Integrate assignment action with API and verify notifications dispatched | INTEGRATION |
-| AYU-REG-007-04 | Write tests verifying consultant access rights are granted to assigned case only | TESTING |
-
+| AYU-REG-006-01 | Implement ConsultantAssignmentService routing cases by state jurisdiction (e.g. R. Menon for Kerala SLA) | BACKEND |
+| AYU-REG-006-02 | Enforce maximum concurrency limit of 25 active cases per consultant | BACKEND |
+| AYU-REG-006-03 | Provide admin override endpoint (PATCH /regulatory/cases/:id/reassign) for manual reassignment | BACKEND |
+| AYU-REG-006-04 | Dispatch consultant assignment alert via portal notification and email | BACKEND |
+| AYU-REG-006-05 | Write tests verifying assignment load balancing across multiple active consultants | TESTING |
 
 **Acceptance Criteria:**
-* Consultant assigned receives access to case documents
-* Assignment logged in case activity log
+* Cases automatically assigned to qualified consultants under workload threshold
+* Admins can reassign cases with full audit trail
 
 **Deliverables:**
-* Assignment API endpoint
-* Assignment modal UI
-* Access grant test suite
+* Assignment service in apps/api/src/modules/regulatory/
 
 ---
-### AYU-REG-008 – Regulatory Quotations & Fee Estimation Engine
+### AYU-REG-007 – Quotation Generation & Milestone Payment Processing
 
-**Description:** Implement quotation generation for custom consultancy cases detailing government statutory fees, professional fees, and GST.
+**Description:** Implement formal regulatory quotation generation, client authorization, and milestone fee payments.
 
 **Priority:** HIGH
 
 **Status:** BACKLOG
 
 **Dependencies:**
-* AYU-REG-006
+* AYU-REG-005
+* AYU-ORD-002
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-REG-008-01 | Define Quotation entity and line item pricing breakdown DTOs | BACKEND |
-| AYU-REG-008-02 | Implement QuotationsService.create and calculateTotalWithTax | BACKEND |
-| AYU-REG-008-03 | Build QuotationBuilderModal in apps/admin for drafting estimates | FRONTEND |
-| AYU-REG-008-04 | Build QuotationReviewCard with breakdown in client portal apps/web | FRONTEND |
-| AYU-REG-008-05 | Connect quotation creation and client viewing APIs | INTEGRATION |
-| AYU-REG-008-06 | Write tests for tax calculations and quote expiration | TESTING |
-
+| AYU-REG-007-01 | Implement consultant quotation creation endpoint with line-item breakdown, GST, and terms | BACKEND |
+| AYU-REG-007-02 | Transition case status to QUOTATION_SENT upon quotation dispatch | BACKEND |
+| AYU-REG-007-03 | Build quotation review modal in apps/web with "Accept Quotation & Authorise" CTA | FRONTEND |
+| AYU-REG-007-04 | Integrate Razorpay payment gateway for milestone fee payment, transitioning case to IN_PROGRESS | BACKEND |
+| AYU-REG-007-05 | Generate printable PDF quotation and tax invoice upon payment confirmation | BACKEND |
 
 **Acceptance Criteria:**
-* 18% GST calculated accurately on professional fees
-* Government statutory fees separated from service charges
+* Formal quotation sent to client with transparent fee breakdown
+* Client acceptance and payment advances case to IN_PROGRESS automatically
 
 **Deliverables:**
-* Quotation API service
-* Admin QuotationBuilder
-* Client Quote card
-* Tax tests
+* Quotations module in apps/api/src/modules/regulatory/
 
 ---
-### AYU-REG-009 – Client Quotation Acceptance & Milestone Payment
+### AYU-REG-008 – Statutory Dossier Preparation & Review Pipeline
 
-**Description:** Implement client acceptance workflow for quotations, digital approval recording, and milestone payment initiation.
+**Description:** Build the collaborative workspace for compiling Form 24D/25D dossiers, facility SOPs, and technical documents.
+
+**Priority:** HIGH
+
+**Status:** BACKLOG
+
+**Dependencies:**
+* AYU-REG-005
+* AYU-DOC-002
+
+**Subtasks:**
+
+| ID | Subtask | Area |
+|---|---|---|
+| AYU-REG-008-01 | Implement dossier checklist generator based on service code and state SLA requirements | BACKEND |
+| AYU-REG-008-02 | Implement consultant dossier draft editor with rich text notes and document attachments | FRONTEND |
+| AYU-REG-008-03 | Provide client document request drawer allowing consultants to request specific missing proofs | FRONTEND |
+| AYU-REG-008-04 | Implement official government submission logging (Ack No, submission date, portal receipt) advancing to SUBMITTED | BACKEND |
+| AYU-REG-008-05 | Write tests validating dossier completeness check before submission is permitted | TESTING |
+
+**Acceptance Criteria:**
+* Consultants can compile complete statutory dossiers with attached verified documents
+* Government filing acknowledgment details recorded before advancing to SUBMITTED
+
+**Deliverables:**
+* Dossier pipeline in apps/admin/src/features/regulatory/
+
+---
+### AYU-REG-009 – Statutory Query Requisition & Resolution Workflow
+
+**Description:** Implement handling of State Licensing Authority queries, defect notices, label amendments, and resubmissions.
 
 **Priority:** HIGH
 
@@ -297,114 +276,107 @@ This phase delivers key functional capabilities for AyurSetu, establishing paral
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-REG-009-01 | Implement QuotationsController.acceptQuote and recordClientAcceptance | BACKEND |
-| AYU-REG-009-02 | Build AcceptQuoteModal with terms checkbox and digital signature capture in apps/web | FRONTEND |
-| AYU-REG-009-03 | Integrate quotation acceptance with payment initiation | INTEGRATION |
-| AYU-REG-009-04 | Write tests verifying case status advances to QUOTE_ACCEPTED | TESTING |
-
-
-**Acceptance Criteria:**
-* Acceptance records client IP, timestamp, and signature statement
-* Case automatically advances
-
-**Deliverables:**
-* Quote acceptance API
-* Acceptance modal UI
-* Workflow integration tests
-
----
-### AYU-REG-010 – Case Activity Stream, Timeline & Milestone Tracking
-
-**Description:** Implement immutable timeline of case milestones, document uploads, messages, queries, and administrative decisions.
-
-**Priority:** HIGH
-
-**Status:** BACKLOG
-
-**Dependencies:**
-* AYU-REG-006
-
-**Subtasks:**
-
-| ID | Subtask | Area |
-|---|---|---|
-| AYU-REG-010-01 | Implement CaseActivitiesService recording activity events automatically | BACKEND |
-| AYU-REG-010-02 | Build ActivityTimeline component with icons, timestamps, and author avatars in @ayursetu/ui | FRONTEND |
-| AYU-REG-010-03 | Connect timeline to API in client portal and admin case views | INTEGRATION |
-| AYU-REG-010-04 | Write tests verifying timeline event generation on all state changes | TESTING |
-
+| AYU-REG-009-01 | Implement consultant query entry form (query text, SLA response deadline, flagged documents) | FRONTEND |
+| AYU-REG-009-02 | Transition case to QUERY_RECEIVED and trigger high-priority client alert (SMS, email, portal) | BACKEND |
+| AYU-REG-009-03 | Build client query response portal allowing upload of amended labels or additional affidavits | FRONTEND |
+| AYU-REG-009-04 | Implement consultant review and submission of response dossier back to statutory authority | BACKEND |
+| AYU-REG-009-05 | Write tests verifying query escalation alerts if response is pending at T-48h before deadline | TESTING |
 
 **Acceptance Criteria:**
-* All events rendered in reverse chronological order with formatted timestamps and actor details
+* Statutory queries tracked with countdown deadlines to prevent application cancellation
+* Clients can submit revised documentation directly against the specific query
 
 **Deliverables:**
-* Case activity API
-* Timeline UI component
-* Activity test suite
+* Query workflow in apps/admin/src/features/regulatory/ and apps/web/src/features/regulatory/
 
 ---
-### AYU-REG-011 – Consultant Case Review Workspace & Defect Tagging
+### AYU-REG-010 – Client Regulatory Dashboard & Milestone Tracker UI
 
-**Description:** Implement specialized workspace for regulatory consultants to review client application answers, inspect documents, and raise defects.
+**Description:** Build the client-facing tracking dashboard in apps/web displaying live progress across all 10 stages with assigned consultant details.
 
 **Priority:** CRITICAL
 
 **Status:** BACKLOG
 
 **Dependencies:**
-* AYU-REG-007
-* AYU-REG-010
+* AYU-REG-005
+* AYU-FE-001
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-REG-011-01 | Implement CaseReviewController endpoints (addRemark, flagDeficiency, requestDocument) | BACKEND |
-| AYU-REG-011-02 | Build ConsultantWorkspaceLayout with split view (documents left, review panel right) in apps/web | FRONTEND |
-| AYU-REG-011-03 | Build DeficiencyTaggingModal allowing specific sections to be flagged | FRONTEND |
-| AYU-REG-011-04 | Integrate consultant workspace with API and test query loop | INTEGRATION |
-| AYU-REG-011-05 | Write tests verifying client notification on defect issuance | TESTING |
-
+| AYU-REG-010-01 | Implement 10-stage horizontal stepper component with current stage highlighting and completion checkmarks | FRONTEND |
+| AYU-REG-010-02 | Display assigned consultant card (e.g. Ramesh Menon, Senior Regulatory Specialist, direct messaging button) | FRONTEND |
+| AYU-REG-010-03 | Display timeline activity feed with timestamped logs, officer remarks, and document updates | FRONTEND |
+| AYU-REG-010-04 | Display pending action banners (e.g. "Action Required: Authority asked for label revision by 21 Oct") | FRONTEND |
+| AYU-REG-010-05 | Provide downloadable granted license button upon case reaching COMPLETED stage | FRONTEND |
+| AYU-REG-010-06 | Write Playwright test verifying client dashboard rendering across different case stages | TESTING |
 
 **Acceptance Criteria:**
-* Consultant can flag specific document deficiencies
-* Client alerted with actionable items
+* Client dashboard provides crystal-clear visibility into case status, SLA countdown, and next steps
+* Granted licenses downloadable immediately upon completion
 
 **Deliverables:**
-* Consultant review API
-* Split-screen workspace UI
-* Deficiency modal
-* Tests
+* Client dashboard in apps/web/src/features/regulatory/components/CaseDashboard.tsx
 
 ---
-### AYU-REG-012 – Client Regulatory Self-Service Dashboard
+### AYU-REG-011 – Consultant Case Management Desk UI
 
-**Description:** Build responsive client portal dashboard summarizing active applications, case progress, pending actions, and certificates.
+**Description:** Build the operational workspace in apps/admin for regulatory consultants to manage caseloads, audit files, and update stages.
+
+**Priority:** CRITICAL
+
+**Status:** BACKLOG
+
+**Dependencies:**
+* AYU-REG-005
+* AYU-FE-002
+
+**Subtasks:**
+
+| ID | Subtask | Area |
+|---|---|---|
+| AYU-REG-011-01 | Implement consultant caseload dashboard showing active cases, pending audits, and urgent SLA deadlines | FRONTEND |
+| AYU-REG-011-02 | Build case detail workspace with client overview, uploaded documents list, and stage transition controls | FRONTEND |
+| AYU-REG-011-03 | Implement stage advance modal requiring mandatory justification notes and document verification check | FRONTEND |
+| AYU-REG-011-04 | Implement client messaging drawer for direct case inquiries and document requests | FRONTEND |
+| AYU-REG-011-05 | Implement granted license upload modal advancing case to COMPLETED and triggering celebration alert | FRONTEND |
+| AYU-REG-011-06 | Write Playwright tests verifying consultant stage transitions and document audits | TESTING |
+
+**Acceptance Criteria:**
+* Consultants have high-efficiency tools to advance cases, inspect files, and communicate with clients
+* Stage transitions enforce mandatory checklist completion
+
+**Deliverables:**
+* Consultant desk in apps/admin/src/features/regulatory/
+
+---
+### AYU-REG-012 – Regulatory State Machine E2E Testing Suite
+
+**Description:** Write comprehensive automated test suites verifying all 10-stage transitions, fee math, SLA triggers, and query handling.
 
 **Priority:** HIGH
 
 **Status:** BACKLOG
 
 **Dependencies:**
-* AYU-REG-006
+* AYU-REG-005
 * AYU-REG-010
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-REG-012-01 | Implement RegulatoryDashboardController returning aggregated statistics | BACKEND |
-| AYU-REG-012-02 | Build ClientRegulatoryDashboard in apps/web with stat cards, active cases, and action items | FRONTEND |
-| AYU-REG-012-03 | Connect dashboard to API and test live metrics loading | INTEGRATION |
-| AYU-REG-012-04 | Write dashboard aggregation tests | TESTING |
-
+| AYU-REG-012-01 | Write Supertest suite walking a case through all 10 stages from New Enquiry to Completed | TESTING |
+| AYU-REG-012-02 | Write test verifying that illegal backward transitions or skipped stages are rejected | TESTING |
+| AYU-REG-012-03 | Write test validating fee estimator calculations against all combinations of services and formulation counts | TESTING |
+| AYU-REG-012-04 | Write test verifying SLA breach notifications when deadlines are exceeded | TESTING |
+| AYU-REG-012-05 | Achieve >90% code coverage across regulatory domain module | TESTING |
 
 **Acceptance Criteria:**
-* Displays real-time count of active cases, pending actions, and completed certificates
+* 100% of state machine transitions tested and verified
+* Code coverage exceeds 90% across regulatory services
 
 **Deliverables:**
-* Dashboard summary API
-* Client regulatory dashboard view
-* Test suite
-
----
+* Regulatory E2E tests in apps/api/test/regulatory.e2e-spec.ts

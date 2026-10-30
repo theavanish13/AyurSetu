@@ -2,68 +2,58 @@
 
 **Phase Number:** 07  
 **Status:** BACKLOG  
-**Focus Areas:** AUTH, ORGANIZATIONS, SECURITY  
+**Focus Areas:** BACKEND, FRONTEND, INTEGRATION, TESTING  
 
 ---
 
 ## 1. Phase Overview & Objectives
 
-This phase delivers key functional capabilities for AyurSetu, establishing parallel execution paths across backend services, frontend applications, API contracts, and quality verification.
+This phase implements user identity, secure authentication, multi-factor OTP verification, Google OAuth 2.0 integration, and multi-tenant organization management. It establishes the dual-tenancy architecture where users have global identities and enterprise memberships.
 
 ---
 
 ## 2. Parallel Development Strategy
 
-* **API Contract Alignment:** Backend DTOs and frontend client interfaces are aligned via `@ayursetu/types` and `@ayursetu/validations`.
-* **Parallel Workstreams:**
-  * **Backend Team:** Delivers controllers, services, Prisma queries, and unit tests.
-  * **Frontend Team:** Delivers screens, forms, tables, and mock integration states.
-* **Continuous Integration:** Automated Jest tests and Playwright/Supertest integration tests ensure zero regressions upon merge.
+* **Auth API & Guards First:** The auth module endpoints and JWT issuance are completed before building UI login screens.
+* **Frontend Isolation:** Frontend authentication forms and session stores are developed against mock tokens, then plugged into live endpoints.
 
 ---
 
 ## 3. Tasks & Subtasks Breakdown
 
-### AYU-AUTH-001 – User Registration & Account Creation
+### AYU-AUTH-001 – User Registration & Password Hashing Service
 
-**Description:** Implement secure user registration for buyers, organization owners, and staff with input validation, duplicate checks, and password hashing.
+**Description:** Implement user self-registration with strong password requirements, Argon2id cryptographic hashing, and duplicate detection.
 
 **Priority:** CRITICAL
 
 **Status:** BACKLOG
 
 **Dependencies:**
-* AYU-DB-009
-* AYU-ARCH-007
-* AYU-FE-005
+* AYU-DB-003
+* AYU-BE-001
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-AUTH-001-01 | Define RegisterUserDto with email, phone, and password validation | BACKEND |
-| AYU-AUTH-001-02 | Implement AuthService.register with duplicate email/phone check | BACKEND |
-| AYU-AUTH-001-03 | Implement AuthController.register endpoint (POST /api/v1/auth/register) | BACKEND |
-| AYU-AUTH-001-04 | Build RegistrationPage and Form with Zod validation in apps/web | FRONTEND |
-| AYU-AUTH-001-05 | Connect registration UI to backend API and handle success/error states | INTEGRATION |
-| AYU-AUTH-001-06 | Write unit tests for registration service and controller | TESTING |
-
+| AYU-AUTH-001-01 | Implement RegisterDto with email, phone, fullName, password, and terms acceptance validation | BACKEND |
+| AYU-AUTH-001-02 | Implement PasswordService with Argon2id hashing (memoryCost: 65536, timeCost: 3, parallelism: 4) | BACKEND |
+| AYU-AUTH-001-03 | Implement duplicate email and phone collision detection throwing 409 Conflict with field-specific errors | BACKEND |
+| AYU-AUTH-001-04 | Persist unverified User record with status: UNVERIFIED and dispatch verification OTP | BACKEND |
+| AYU-AUTH-001-05 | Write automated unit tests verifying password hashing entropy and duplicate rejection | TESTING |
 
 **Acceptance Criteria:**
-* Duplicate email registrations rejected with 409 Conflict
-* Password complexity validated (min 8 chars, uppercase, lowercase, number, symbol)
-* Password hashed securely using Argon2id/bcrypt
-* Frontend displays field-level validation errors cleanly
+* User registration creates unverified account with hashed password
+* Passwords hashed using Argon2id with zero plaintext exposure
 
 **Deliverables:**
-* Registration API endpoint
-* Registration web form
-* Unit and integration tests
+* Registration service in apps/api/src/modules/auth/
 
 ---
-### AYU-AUTH-002 – Local User Authentication & Login Pipeline
+### AYU-AUTH-002 – Local Authentication & Dual-Token JWT Issuance
 
-**Description:** Implement local credential authentication with email/password, credential verification, and secure session establishment.
+**Description:** Implement email/phone + password authentication issuing 15-minute access tokens and 7-day refresh tokens.
 
 **Priority:** CRITICAL
 
@@ -76,28 +66,54 @@ This phase delivers key functional capabilities for AyurSetu, establishing paral
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-AUTH-002-01 | Define LoginDto and credential validation | BACKEND |
-| AYU-AUTH-002-02 | Implement LocalStrategy and Passport authentication flow | BACKEND |
-| AYU-AUTH-002-03 | Implement AuthController.login endpoint (POST /api/v1/auth/login) | BACKEND |
-| AYU-AUTH-002-04 | Build LoginPage and LoginForm with redirect handling in apps/web & apps/admin | FRONTEND |
-| AYU-AUTH-002-05 | Connect login form to API, store tokens, and redirect to dashboard | INTEGRATION |
-| AYU-AUTH-002-06 | Write login unit and integration tests | TESTING |
-
+| AYU-AUTH-002-01 | Implement LoginDto with credential (email or phone) and password validation | BACKEND |
+| AYU-AUTH-002-02 | Implement AuthService.validateUser comparing Argon2id hashes with timing attack protection | BACKEND |
+| AYU-AUTH-002-03 | Implement JwtTokenService signing 15m access token containing sub, email, platformRole, and permissions | BACKEND |
+| AYU-AUTH-002-04 | Implement RefreshTokenService issuing 7d refresh token stored in HttpOnly, Secure, SameSite=Lax cookie | BACKEND |
+| AYU-AUTH-002-05 | Implement failed login attempt throttling (5 attempts per 15 minutes before 30-minute lockout) | BACKEND |
+| AYU-AUTH-002-06 | Write unit tests verifying token expiration claims and cookie security flags | TESTING |
 
 **Acceptance Criteria:**
-* Valid credentials return access token and set HTTP-only refresh cookie
-* Invalid credentials return 401 Unauthorized with generic error message
-* Account lockout triggered after 5 consecutive failed attempts
+* Valid credentials return access token and set HttpOnly refresh cookie
+* Brute-force throttling locks accounts after 5 failed attempts
 
 **Deliverables:**
-* Login API endpoint
-* Web & Admin login screens
-* Auth unit tests
+* Login service in apps/api/src/modules/auth/
 
 ---
-### AYU-AUTH-003 – User Logout & Session Revocation
+### AYU-AUTH-003 – SMS/Email OTP Verification Service
 
-**Description:** Implement secure logout endpoint clearing HTTP-only refresh token cookies and invalidating active session records.
+**Description:** Implement multi-channel 6-digit OTP generation, delivery, verification, and rate limiting for account confirmation.
+
+**Priority:** CRITICAL
+
+**Status:** BACKLOG
+
+**Dependencies:**
+* AYU-AUTH-001
+* AYU-BE-009
+
+**Subtasks:**
+
+| ID | Subtask | Area |
+|---|---|---|
+| AYU-AUTH-003-01 | Implement OtpService generating cryptographically secure 6-digit numeric OTP with 10-minute TTL | BACKEND |
+| AYU-AUTH-003-02 | Dispatch OTP via SMS (MSG91 DLT template) and email (Resend/SES HTML template) | BACKEND |
+| AYU-AUTH-003-03 | Implement verify-otp endpoint validating code and transitioning user status to ACTIVE | BACKEND |
+| AYU-AUTH-003-04 | Enforce maximum 3 verification attempts per OTP before automatic invalidation | BACKEND |
+| AYU-AUTH-003-05 | Implement resend-otp rate limiter enforcing 60-second cooldown between requests | BACKEND |
+
+**Acceptance Criteria:**
+* 6-digit OTP delivered within 5 seconds of request
+* Account transitions to ACTIVE upon successful code submission
+
+**Deliverables:**
+* OTP service in apps/api/src/modules/auth/
+
+---
+### AYU-AUTH-004 – Google OAuth 2.0 Social Login & Account Linking
+
+**Description:** Implement Google OAuth 2.0 PKCE flow with automated profile extraction, account creation, and identity linking.
 
 **Priority:** HIGH
 
@@ -110,26 +126,23 @@ This phase delivers key functional capabilities for AyurSetu, establishing paral
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-AUTH-003-01 | Implement AuthService.logout invalidating refreshToken in database | BACKEND |
-| AYU-AUTH-003-02 | Implement AuthController.logout endpoint (POST /api/v1/auth/logout) | BACKEND |
-| AYU-AUTH-003-03 | Build Logout button and clear client-side token storage in web & admin | FRONTEND |
-| AYU-AUTH-003-04 | Integrate logout flow with redirection to login page | INTEGRATION |
-| AYU-AUTH-003-05 | Write logout tests verifying cookie deletion and session invalidation | TESTING |
-
+| AYU-AUTH-004-01 | Configure Passport GoogleStrategy with client ID, secret, and /auth/google/callback redirect | BACKEND |
+| AYU-AUTH-004-02 | Implement user lookup by googleId with automatic linking to existing verified email accounts | BACKEND |
+| AYU-AUTH-004-03 | Auto-provision new users with CUSTOMER platform role and ACTIVE status upon first Google login | BACKEND |
+| AYU-AUTH-004-04 | Redirect authenticated users to frontend with exchange code and HttpOnly refresh cookie | BACKEND |
+| AYU-AUTH-004-05 | Write E2E test simulating OAuth authorization code exchange | TESTING |
 
 **Acceptance Criteria:**
-* Refresh cookie cleared with max-age=0
-* Subsequent refresh requests with old token fail
+* One-click Google login authenticates users and links accounts seamlessly
+* New users receive default CUSTOMER profile with verified email status
 
 **Deliverables:**
-* Logout endpoint
-* Client-side session clearing logic
-* Integration tests
+* Google OAuth strategy in apps/api/src/modules/auth/strategies/
 
 ---
-### AYU-AUTH-004 – JWT Access & Refresh Token Management
+### AYU-AUTH-005 – Silent Token Refresh & Family-Based Revocation
 
-**Description:** Implement dual token system: short-lived JWT access token (15m) and long-lived refresh token (7d) with automatic rotation.
+**Description:** Implement the silent token refresh endpoint with refresh token family tracking to detect and invalidate stolen token chains.
 
 **Priority:** CRITICAL
 
@@ -142,58 +155,23 @@ This phase delivers key functional capabilities for AyurSetu, establishing paral
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-AUTH-004-01 | Configure JwtModule with asymmetric keys / secret and token expiry options | BACKEND |
-| AYU-AUTH-004-02 | Implement AuthService.refreshTokens rotating refresh token family | BACKEND |
-| AYU-AUTH-004-03 | Implement AuthController.refresh endpoint (POST /api/v1/auth/refresh) | BACKEND |
-| AYU-AUTH-004-04 | Configure Axios interceptor in apps/web & apps/admin to handle 401 with refresh | FRONTEND |
-| AYU-AUTH-004-05 | Test token rotation and replay detection | TESTING |
-
-
-**Acceptance Criteria:**
-* Expired access token automatically refreshed in background without logging out user
-* Reused refresh tokens invalidate entire token family immediately
-
-**Deliverables:**
-* Token rotation backend service
-* Frontend auto-refresh interceptor
-* Security tests
-
----
-### AYU-AUTH-005 – Google OAuth 2.0 & Account Linking
-
-**Description:** Implement Google OAuth 2.0 social login, profile extraction, and automatic linking with existing email accounts.
-
-**Priority:** HIGH
-
-**Status:** BACKLOG
-
-**Dependencies:**
-* AYU-AUTH-002
-
-**Subtasks:**
-
-| ID | Subtask | Area |
-|---|---|---|
-| AYU-AUTH-005-01 | Implement GoogleStrategy using Passport and verify profile claims | BACKEND |
-| AYU-AUTH-005-02 | Implement AuthController.googleAuth and callback endpoints | BACKEND |
-| AYU-AUTH-005-03 | Build Google Login button in web & admin login pages | FRONTEND |
-| AYU-AUTH-005-04 | Handle OAuth popup / redirect callback and store session tokens | INTEGRATION |
-| AYU-AUTH-005-05 | Write tests for OAuth account linking and existing email collision | TESTING |
-
+| AYU-AUTH-005-01 | Implement POST /api/v1/auth/refresh reading refresh token from HttpOnly cookie | BACKEND |
+| AYU-AUTH-005-02 | Verify token signature and check token_families table in PostgreSQL | BACKEND |
+| AYU-AUTH-005-03 | Detect token replay attacks: if an already-used refresh token is presented, revoke all tokens in family | BACKEND |
+| AYU-AUTH-005-04 | Issue new access token and rotated refresh token cookie upon successful verification | BACKEND |
+| AYU-AUTH-005-05 | Write automated tests verifying replay attack detection and family invalidation | TESTING |
 
 **Acceptance Criteria:**
-* Users can sign in with Google
-* Existing local accounts link cleanly via verified email
+* Expired access tokens refresh seamlessly using valid refresh cookie
+* Replay of used refresh token instantly revokes all active sessions for that user
 
 **Deliverables:**
-* Google OAuth backend endpoints
-* Social login UI buttons
-* OAuth callback handlers
+* Token rotation service in apps/api/src/modules/auth/
 
 ---
-### AYU-AUTH-006 – Email Verification & Password Recovery
+### AYU-AUTH-006 – Password Reset & Account Recovery Flow
 
-**Description:** Implement secure email verification tokens and forgotten password reset workflows with expiring tokens.
+**Description:** Implement secure password reset with time-limited crypto tokens, email dispatch, and active session invalidation.
 
 **Priority:** HIGH
 
@@ -201,66 +179,60 @@ This phase delivers key functional capabilities for AyurSetu, establishing paral
 
 **Dependencies:**
 * AYU-AUTH-001
+* AYU-BE-009
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-AUTH-006-01 | Implement verification token generator and email sending interface | BACKEND |
-| AYU-AUTH-006-02 | Implement password reset request and confirm endpoints | BACKEND |
-| AYU-AUTH-006-03 | Build ForgotPassword and ResetPassword pages with validation | FRONTEND |
-| AYU-AUTH-006-04 | Connect password reset forms to API and show success confirmation | INTEGRATION |
-| AYU-AUTH-006-05 | Write tests for token expiration and one-time use | TESTING |
-
+| AYU-AUTH-006-01 | Implement forgot-password endpoint generating 32-byte cryptographically secure random token (15m expiry) | BACKEND |
+| AYU-AUTH-006-02 | Dispatch password reset email with secure action link containing hash verification | BACKEND |
+| AYU-AUTH-006-03 | Implement reset-password endpoint verifying token, updating password hash, and clearing token | BACKEND |
+| AYU-AUTH-006-04 | Invalidate all existing active refresh tokens and sessions upon successful password reset | BACKEND |
+| AYU-AUTH-006-05 | Write tests asserting that expired or tampered reset tokens are rejected | TESTING |
 
 **Acceptance Criteria:**
-* Reset tokens expire after 30 minutes
-* Tokens are strictly single-use
+* Password reset link expires after 15 minutes or single use
+* Resetting password terminates all active sessions across all devices
 
 **Deliverables:**
-* Password reset API
-* Frontend recovery screens
-* Token security tests
+* Password recovery in apps/api/src/modules/auth/
 
 ---
-### AYU-AUTH-007 – Organization Creation & Profile Setup
+### AYU-AUTH-007 – Multi-Tenant Organization Management Service
 
-**Description:** Implement organization onboarding for Manufacturers, Brand Owners, and Distributors with business profile attributes.
+**Description:** Implement organization creation, business profile management, PAN/GSTIN validation, and tenant isolation rules.
 
 **Priority:** CRITICAL
 
 **Status:** BACKLOG
 
 **Dependencies:**
-* AYU-AUTH-001
-* AYU-DB-009
+* AYU-DB-003
+* AYU-AUTH-002
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-AUTH-007-01 | Define CreateOrganizationDto (name, type, gstin, address, phone) | BACKEND |
-| AYU-AUTH-007-02 | Implement OrganizationsService.create and assign creator as SELLER_OWNER | BACKEND |
-| AYU-AUTH-007-03 | Implement OrganizationsController CRUD endpoints | BACKEND |
-| AYU-AUTH-007-04 | Build OrganizationOnboardingPage and multi-step profile wizard in apps/web | FRONTEND |
-| AYU-AUTH-007-05 | Integrate organization creation wizard with backend API | INTEGRATION |
-| AYU-AUTH-007-06 | Write unit and integration tests for organization creation | TESTING |
-
+| AYU-AUTH-007-01 | Implement CreateOrganizationDto validating business constitution, PAN, GSTIN, and registered address | BACKEND |
+| AYU-AUTH-007-02 | Implement OrganizationService.create allocating UUID, setting status: PENDING_REVIEW, and level: 1 | BACKEND |
+| AYU-AUTH-007-03 | Automatically assign creator as SELLER_OWNER in organization_members table | BACKEND |
+| AYU-AUTH-007-04 | Implement tenant profile update endpoint with validation preventing PAN/GSTIN modification post-verification | BACKEND |
+| AYU-AUTH-007-05 | Implement GET /organizations/my listing all organizations the user belongs to with role badges | BACKEND |
+| AYU-AUTH-007-06 | Write unit tests verifying multi-tenant creation and creator ownership assignment | TESTING |
 
 **Acceptance Criteria:**
-* Organization created with unique slug and verified GSTIN format
-* Creator automatically assigned SELLER_OWNER role in organization
-* Organization status initialized as DRAFT
+* Organization creation establishes tenant workspace with creator as owner
+* Verified PAN/GSTIN fields locked from unauthorized post-approval edits
 
 **Deliverables:**
-* Organization API module
-* Onboarding wizard UI
-* Integration test suite
+* Organization module in apps/api/src/modules/organizations/
 
 ---
-### AYU-AUTH-008 – Organization Memberships & Role Assignment
+### AYU-AUTH-008 – Organization Member Invitation & Onboarding
 
-**Description:** Implement organization membership management, member listing, role assignment (Staff, Manager), and removal.
+**Description:** Implement team member invitation by email, role assignment (SELLER_STAFF, DISTRIBUTOR), and acceptance flow.
 
 **Priority:** HIGH
 
@@ -273,84 +245,75 @@ This phase delivers key functional capabilities for AyurSetu, establishing paral
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-AUTH-008-01 | Define OrganizationMember endpoints (list, updateRole, removeMember) | BACKEND |
-| AYU-AUTH-008-02 | Implement membership authorization checks (only SELLER_OWNER can modify roles) | BACKEND |
-| AYU-AUTH-008-03 | Build OrganizationTeamSettings page with member table and role select in apps/web | FRONTEND |
-| AYU-AUTH-008-04 | Connect team settings UI to membership APIs | INTEGRATION |
-| AYU-AUTH-008-05 | Write tests verifying membership permissions and owner protection | TESTING |
-
-
-**Acceptance Criteria:**
-* Owner cannot be removed from organization
-* Role updates reflected immediately in permission context
-
-**Deliverables:**
-* Membership API endpoints
-* Team management UI
-* Membership test suite
-
----
-### AYU-AUTH-009 – Organization Member Invitations & Acceptance Flow
-
-**Description:** Implement email invitations for inviting staff members to join an organization with expiring signed tokens.
-
-**Priority:** HIGH
-
-**Status:** BACKLOG
-
-**Dependencies:**
-* AYU-AUTH-008
-
-**Subtasks:**
-
-| ID | Subtask | Area |
-|---|---|---|
-| AYU-AUTH-009-01 | Define InviteMemberDto and invitation token generation | BACKEND |
-| AYU-AUTH-009-02 | Implement OrganizationsService.inviteMember and acceptInvitation | BACKEND |
-| AYU-AUTH-009-03 | Build InviteMemberModal and AcceptInvitationPage in apps/web | FRONTEND |
-| AYU-AUTH-009-04 | Connect invitation workflow to API and handle user onboarding | INTEGRATION |
-| AYU-AUTH-009-05 | Write tests for invitation expiry and duplicate email prevention | TESTING |
-
+| AYU-AUTH-008-01 | Implement InviteMemberDto with email, role, and permission overrides | BACKEND |
+| AYU-AUTH-008-02 | Generate signed invitation token with 7-day expiration and dispatch invitation email | BACKEND |
+| AYU-AUTH-008-03 | Implement accept-invitation endpoint adding user to organization_members with ACTIVE status | BACKEND |
+| AYU-AUTH-008-04 | Implement remove-member and change-role endpoints restricted to SELLER_OWNER | BACKEND |
+| AYU-AUTH-008-05 | Write tests ensuring non-owners cannot invite or remove organization members | TESTING |
 
 **Acceptance Criteria:**
-* Invitation tokens expire after 7 days
-* Accepting invitation creates membership record with assigned role
+* Organization owners can invite staff with specific roles
+* Invited users onboard smoothly with automatic tenant association
 
 **Deliverables:**
-* Invitation API endpoints
-* Invitation modal and acceptance page
-* Test suites
+* Member invitation service in apps/api/src/modules/organizations/
 
 ---
-### AYU-AUTH-010 – Multi-Tenant Organization Context Switching
+### AYU-AUTH-009 – Frontend Authentication State & Route Guards
 
-**Description:** Implement organization context switcher allowing users belonging to multiple organizations to switch their active tenant session.
+**Description:** Implement client-side authentication screens, Zustand auth store, persistent tokens, and Next.js route protection.
 
 **Priority:** CRITICAL
 
 **Status:** BACKLOG
 
 **Dependencies:**
-* AYU-AUTH-008
 * AYU-FE-008
+* AYU-AUTH-002
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-AUTH-010-01 | Implement OrganizationsController.switchContext validating membership | BACKEND |
-| AYU-AUTH-010-02 | Build OrganizationSwitcher dropdown in top navigation bar of apps/web & apps/admin | FRONTEND |
-| AYU-AUTH-010-03 | Update ApiClient to inject active X-Organization-Id header on all tenant calls | FRONTEND |
-| AYU-AUTH-010-04 | Test context switching and verify state isolation across organizations | TESTING |
-
+| AYU-AUTH-009-01 | Implement RegisterForm and LoginForm components in apps/web with Zod validation | FRONTEND |
+| AYU-AUTH-009-02 | Implement OtpVerificationModal with auto-focus inputs and countdown resend timer | FRONTEND |
+| AYU-AUTH-009-03 | Implement Next.js middleware.ts intercepting protected routes (/account/*, /seller/*, /admin/*) | FRONTEND |
+| AYU-AUTH-009-04 | Implement persistent useAuthStore with user profile, active tenant ID, and logout action | FRONTEND |
+| AYU-AUTH-009-05 | Implement UserProfileDropdown in header with organization switcher and sign-out button | FRONTEND |
+| AYU-AUTH-009-06 | Write Playwright tests verifying registration, login, and protected route redirection | TESTING |
 
 **Acceptance Criteria:**
-* Context switcher lists all organizations where user is an active member
-* Active organization header is transmitted with API requests
+* Authentication screens render with authentic design tokens and responsive layouts
+* Route middleware reliably blocks unauthorized navigation to private workspaces
 
 **Deliverables:**
-* Tenant switcher API
-* Organization switcher UI component
-* Isolation tests
+* Auth frontend in apps/web/src/features/auth/
 
 ---
+### AYU-AUTH-010 – Auth & Tenancy Integration Testing Suite
+
+**Description:** Write end-to-end integration test suites verifying authentication security, token rotation, tenant isolation, and failure modes.
+
+**Priority:** HIGH
+
+**Status:** BACKLOG
+
+**Dependencies:**
+* AYU-AUTH-009
+
+**Subtasks:**
+
+| ID | Subtask | Area |
+|---|---|---|
+| AYU-AUTH-010-01 | Write Supertest suite for complete registration, OTP verification, and login cycle | TESTING |
+| AYU-AUTH-010-02 | Write test asserting cross-tenant data isolation: User in Org A cannot access Org B resources | TESTING |
+| AYU-AUTH-010-03 | Write test verifying refresh token replay detection and session termination | TESTING |
+| AYU-AUTH-010-04 | Write test verifying password reset token single-use invalidation | TESTING |
+| AYU-AUTH-010-05 | Achieve >90% code coverage across auth and organizations modules | TESTING |
+
+**Acceptance Criteria:**
+* Complete auth test suite passes with zero failures
+* Code coverage exceeds 90% across authentication logic
+
+**Deliverables:**
+* Auth tests in apps/api/test/auth.e2e-spec.ts

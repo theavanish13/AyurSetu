@@ -5,7 +5,7 @@
 **Stack:** Next.js 16+, NestJS, PostgreSQL 16+, Prisma ORM, Tailwind CSS 4, shadcn/ui, TypeScript  
 **Total Development Phases:** 17  
 **Total Engineering Tasks:** 181  
-**Total Granular Subtasks:** 765  
+**Total Granular Subtasks:** 947  
 
 ---
 
@@ -27,37 +27,37 @@
 |---|---|---|---|---|---|---|
 | Phase 01 | Project Requirements & Technical Documentation | `AYU-REQ` | 16 | 93 | BACKLOG | [View Phase](../phases/PHASE-01-REQUIREMENTS.md) |
 | Phase 02 | User Roles, Permissions & User Journeys | `AYU-ROLE` | 16 | 70 | BACKLOG | [View Phase](../phases/PHASE-02-ROLES-AND-USER-JOURNEYS.md) |
-| Phase 03 | System Architecture Design | `AYU-ARCH` | 12 | 40 | BACKLOG | [View Phase](../phases/PHASE-03-SYSTEM-ARCHITECTURE.md) |
-| Phase 04 | Database Architecture & Prisma Schema | `AYU-DB` | 11 | 40 | BACKLOG | [View Phase](../phases/PHASE-04-DATABASE-DESIGN.md) |
-| Phase 05 | Backend Architecture & API Design | `AYU-API` | 11 | 28 | BACKLOG | [View Phase](../phases/PHASE-05-BACKEND-AND-API-ARCHITECTURE.md) |
-| Phase 06 | Frontend Architecture & Design System | `AYU-FE` | 11 | 31 | BACKLOG | [View Phase](../phases/PHASE-06-FRONTEND-ARCHITECTURE.md) |
-| Phase 07 | Authentication & Organization Management | `AYU-AUTH` | 10 | 52 | BACKLOG | [View Phase](../phases/PHASE-07-AUTH-AND-ORGANIZATIONS.md) |
-| Phase 08 | RBAC & Organization Verification | `AYU-RBAC` | 8 | 33 | BACKLOG | [View Phase](../phases/PHASE-08-RBAC-AND-VERIFICATION.md) |
-| Phase 09 | Regulatory Consultancy Platform | `AYU-REG` | 12 | 57 | BACKLOG | [View Phase](../phases/PHASE-09-REGULATORY-CONSULTANCY.md) |
-| Phase 10 | Centralized Document Management | `AYU-DOC` | 8 | 34 | BACKLOG | [View Phase](../phases/PHASE-10-DOCUMENT-MANAGEMENT.md) |
-| Phase 11 | Product Catalogue & Verification | `AYU-PROD` | 9 | 42 | BACKLOG | [View Phase](../phases/PHASE-11-PRODUCT-CATALOGUE.md) |
-| Phase 12 | Public Marketplace | `AYU-MKT` | 9 | 45 | BACKLOG | [View Phase](../phases/PHASE-12-PUBLIC-MARKETPLACE.md) |
-| Phase 13 | B2B Wholesale & RFQ | `AYU-B2B` | 9 | 44 | BACKLOG | [View Phase](../phases/PHASE-13-B2B-AND-RFQ.md) |
-| Phase 14 | Orders, Payments & Commerce | `AYU-ORD` | 9 | 42 | BACKLOG | [View Phase](../phases/PHASE-14-ORDERS-AND-PAYMENTS.md) |
-| Phase 15 | Admin Operations & Platform Management | `AYU-ADM` | 12 | 54 | BACKLOG | [View Phase](../phases/PHASE-15-ADMIN-OPERATIONS.md) |
-| Phase 16 | Integration, Testing & Technical Hardening | `AYU-TST` | 9 | 31 | BACKLOG | [View Phase](../phases/PHASE-16-TESTING-AND-HARDENING.md) |
-| Phase 17 | Technical Completion & Deployment Preparation | `AYU-DEP` | 9 | 29 | BACKLOG | [View Phase](../phases/PHASE-17-DEPLOYMENT-PREPARATION.md) |
+| Phase 03 | System Architecture Design | `AYU-ARCH` | 12 | 60 | BACKLOG | [View Phase](../phases/PHASE-03-SYSTEM-ARCHITECTURE.md) |
+| Phase 04 | Database Architecture & Prisma Schema | `AYU-DB` | 11 | 63 | BACKLOG | [View Phase](../phases/PHASE-04-DATABASE-DESIGN.md) |
+| Phase 05 | Backend Architecture & API Design | `AYU-BE` | 11 | 56 | BACKLOG | [View Phase](../phases/PHASE-05-BACKEND-AND-API-ARCHITECTURE.md) |
+| Phase 06 | Frontend Architecture & Design System | `AYU-FE` | 11 | 56 | BACKLOG | [View Phase](../phases/PHASE-06-FRONTEND-ARCHITECTURE.md) |
+| Phase 07 | Authentication & Organization Management | `AYU-AUTH` | 10 | 53 | BACKLOG | [View Phase](../phases/PHASE-07-AUTH-AND-ORGANIZATIONS.md) |
+| Phase 08 | RBAC & Organization Verification | `AYU-VRF` | 8 | 42 | BACKLOG | [View Phase](../phases/PHASE-08-RBAC-AND-VERIFICATION.md) |
+| Phase 09 | Regulatory Consultancy Platform | `AYU-REG` | 12 | 64 | BACKLOG | [View Phase](../phases/PHASE-09-REGULATORY-CONSULTANCY.md) |
+| Phase 10 | Centralized Document Management | `AYU-DOC` | 8 | 40 | BACKLOG | [View Phase](../phases/PHASE-10-DOCUMENT-MANAGEMENT.md) |
+| Phase 11 | Product Catalogue & Verification | `AYU-CAT` | 9 | 49 | BACKLOG | [View Phase](../phases/PHASE-11-PRODUCT-CATALOGUE.md) |
+| Phase 12 | Public Marketplace | `AYU-MKT` | 9 | 49 | BACKLOG | [View Phase](../phases/PHASE-12-PUBLIC-MARKETPLACE.md) |
+| Phase 13 | B2B Wholesale & RFQ | `AYU-B2B` | 9 | 49 | BACKLOG | [View Phase](../phases/PHASE-13-B2B-AND-RFQ.md) |
+| Phase 14 | Orders, Payments & Commerce | `AYU-ORD` | 9 | 47 | BACKLOG | [View Phase](../phases/PHASE-14-ORDERS-AND-PAYMENTS.md) |
+| Phase 15 | Admin Operations & Platform Management | `AYU-ADM` | 12 | 65 | BACKLOG | [View Phase](../phases/PHASE-15-ADMIN-OPERATIONS.md) |
+| Phase 16 | Integration, Testing & Technical Hardening | `AYU-TST` | 9 | 46 | BACKLOG | [View Phase](../phases/PHASE-16-TESTING-AND-HARDENING.md) |
+| Phase 17 | Technical Completion & Deployment Preparation | `AYU-DEP` | 9 | 45 | BACKLOG | [View Phase](../phases/PHASE-17-DEPLOYMENT-PREPARATION.md) |
 
 ---
 
 ## 3. Subtask Breakdown by Technical Area
 
 ```
-Backend Activities:       151 subtasks (19.7%)
-Frontend Activities:      149 subtasks (19.5%)
-Testing & QA:             118 subtasks (15.4%)
-Integration & Contracts:  79 subtasks (10.3%)
-Architecture & Design:    79 subtasks (10.3%)
-Database & Migrations:    38 subtasks (5.0%)
-Documentation & Specs:    132 subtasks (17.3%)
-DevOps & Deployment:      19 subtasks (2.5%)
+Backend Activities:       239 subtasks (25.2%)
+Frontend Activities:      208 subtasks (22.0%)
+Testing & QA:             164 subtasks (17.3%)
+Integration & Contracts:  0 subtasks (0.0%)
+Architecture & Design:    102 subtasks (10.8%)
+Database & Migrations:    64 subtasks (6.8%)
+Documentation & Specs:    138 subtasks (14.6%)
+DevOps & Deployment:      27 subtasks (2.9%)
 -------------------------------------------------------------
-Total Engineering Units:  765 subtasks (100.0%)
+Total Engineering Units:  947 subtasks (100.0%)
 ```
 
 ---

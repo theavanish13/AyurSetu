@@ -2,315 +2,291 @@
 
 **Phase Number:** 11  
 **Status:** BACKLOG  
-**Focus Areas:** PRODUCTS, CATALOGUE, MODERATION  
+**Focus Areas:** BACKEND, FRONTEND, INTEGRATION, TESTING  
 
 ---
 
 ## 1. Phase Overview & Objectives
 
-This phase delivers key functional capabilities for AyurSetu, establishing parallel execution paths across backend services, frontend applications, API contracts, and quality verification.
+This phase implements the comprehensive Ayurvedic Product Catalogue and compliance verification system. It establishes the 8-category taxonomy, classical Samhita citations, Latin binomial ingredient disclosures, automated Schedule E1 poison detection, batch COA management, and seller listing wizards.
 
 ---
 
 ## 2. Parallel Development Strategy
 
-* **API Contract Alignment:** Backend DTOs and frontend client interfaces are aligned via `@ayursetu/types` and `@ayursetu/validations`.
-* **Parallel Workstreams:**
-  * **Backend Team:** Delivers controllers, services, Prisma queries, and unit tests.
-  * **Frontend Team:** Delivers screens, forms, tables, and mock integration states.
-* **Continuous Integration:** Automated Jest tests and Playwright/Supertest integration tests ensure zero regressions upon merge.
+* **Taxonomy & Compliance First:** The 8 categories, formulation schemas, and Schedule E1 poison checking logic are finalized before building catalog screens.
+* **Dual Listing & Moderation:** The seller listing wizard (apps/web) and admin product moderation queue (apps/admin) are built in parallel.
 
 ---
 
 ## 3. Tasks & Subtasks Breakdown
 
-### AYU-PROD-001 – Category & Subcategory Taxonomy Management
+### AYU-CAT-001 – 8-Category Ayurvedic Product Taxonomy & Classical Citations
 
-**Description:** Implement hierarchical category taxonomy for AYUSH products: Classical Ayurveda (Asava, Arishta, Churna, Bhasma, Taila), Proprietary Formulations, Herbal Supplements.
+**Description:** Implement the 8 core product categories from the prototype with descriptions, icons, and classical Samhita authority links.
 
 **Priority:** CRITICAL
 
 **Status:** BACKLOG
 
 **Dependencies:**
+* AYU-DB-005
+* AYU-BE-001
+
+**Subtasks:**
+
+| ID | Subtask | Area |
+|---|---|---|
+| AYU-CAT-001-01 | Seed the 8 core categories: Classical Formulations, Proprietary ASU, Single Herb Extracts, Herbal Teas, Personal Care, Medicated Oils & Ghee, Bulk Raw Botanicals, Wellness Supplements | DATABASE |
+| AYU-CAT-001-02 | Implement CategoryService providing hierarchical retrieval, product count aggregation, and active filtering | BACKEND |
+| AYU-CAT-001-03 | Implement ClassicalCitation schema linking products to Charaka Samhita, Sushruta Samhita, Sharangadhara, etc. | BACKEND |
+| AYU-CAT-001-04 | Build CategoryGrid component in apps/web displaying all 8 categories with authentic botanical iconography | FRONTEND |
+| AYU-CAT-001-05 | Build CategoryMegaMenu in public header allowing one-click browsing across categories | FRONTEND |
+| AYU-CAT-001-06 | Write unit tests verifying category hierarchy and product count aggregation | TESTING |
+
+**Acceptance Criteria:**
+* All 8 categories browsable with accurate Ayurvedic subcategories and classical citations
+* Category navigation accessible from header mega-menu and homepage grid
+
+**Deliverables:**
+* Category module in apps/api/src/modules/categories/ and apps/web/src/features/marketplace/
+
+---
+### AYU-CAT-002 – Product SKU, Variant & Formulation Schema
+
+**Description:** Implement product entity schemas supporting multiple packaging variants (e.g. 60 tabs, 120 tabs, 100ml, 500g), barcodes, and Latin binomial ingredients.
+
+**Priority:** CRITICAL
+
+**Status:** BACKLOG
+
+**Dependencies:**
+* AYU-CAT-001
+
+**Subtasks:**
+
+| ID | Subtask | Area |
+|---|---|---|
+| AYU-CAT-002-01 | Implement ProductDto supporting title, Ayurvedic name (Sanskrit), dosageForm, classicalReference, and directions | BACKEND |
+| AYU-CAT-002-02 | Implement IngredientDto capturing botanicalName, commonName, partUsed (root, bark, leaf), and extractRatio | BACKEND |
+| AYU-CAT-002-03 | Implement ProductVariantDto capturing skuCode, packSize, barcode (EAN-13), mrpPrice, and wholesaleMoq | BACKEND |
+| AYU-CAT-002-04 | Enforce unique SKU code constraint across variants within each organization | BACKEND |
+| AYU-CAT-002-05 | Write tests validating ingredient array validation and variant pricing constraints | TESTING |
+
+**Acceptance Criteria:**
+* Products support multiple packaging variants and detailed botanical ingredient lists
+* SKU codes validated for uniqueness
+
+**Deliverables:**
+* Product models in apps/api/src/modules/products/
+
+---
+### AYU-CAT-003 – Schedule E1 Poison Ingredient Automated Check Engine
+
+**Description:** Build the automated statutory compliance engine scanning product ingredients against the Drugs & Cosmetics Act Schedule E1 poison list.
+
+**Priority:** CRITICAL
+
+**Status:** BACKLOG
+
+**Dependencies:**
+* AYU-CAT-002
+
+**Subtasks:**
+
+| ID | Subtask | Area |
+|---|---|---|
+| AYU-CAT-003-01 | Seed complete statutory Schedule E1 poison list (e.g. Aconitum ferox/Vatsanabha, Strychnos nux-vomica/Kuchla, Cannabis sativa/Bhang, Datura metel) | DATABASE |
+| AYU-CAT-003-02 | Implement ScheduleE1CheckerService scanning ingredient botanical and common names during product creation | BACKEND |
+| AYU-CAT-003-03 | Flag products containing Schedule E1 ingredients with isScheduleE1: true and list matching poisonous botanicals | BACKEND |
+| AYU-CAT-003-04 | Mandate prominent statutory warning label: "Caution: To be taken under medical supervision only" on PDP | FRONTEND |
+| AYU-CAT-003-05 | Block unmoderated public search indexing of Schedule E1 products until admin compliance clearance | BACKEND |
+| AYU-CAT-003-06 | Write unit tests verifying poison detection against single herbs and complex compound formulations | TESTING |
+
+**Acceptance Criteria:**
+* Schedule E1 poisonous ingredients automatically detected with 100% accuracy
+* Statutory warning labels attached to flagged products
+
+**Deliverables:**
+* Compliance engine in apps/api/src/modules/products/schedule-e1.service.ts
+
+---
+### AYU-CAT-004 – Batch Certificate of Analysis (COA) Management
+
+**Description:** Implement batch COA document management linking laboratory test reports (heavy metals, microbes, pesticides) to product batches.
+
+**Priority:** HIGH
+
+**Status:** BACKLOG
+
+**Dependencies:**
+* AYU-CAT-002
+* AYU-DOC-002
+
+**Subtasks:**
+
+| ID | Subtask | Area |
+|---|---|---|
+| AYU-CAT-004-01 | Implement BatchCOA entity tracking batchNumber, mfgDate, expDate, labName, nablAccreditationNo, and testResults | BACKEND |
+| AYU-CAT-004-02 | Provide presigned S3 upload for NABL laboratory test report PDFs | BACKEND |
+| AYU-CAT-004-03 | Implement batch search endpoint allowing customers to verify test reports by batch number | BACKEND |
+| AYU-CAT-004-04 | Build BatchCOAViewer component in PDP displaying heavy metal limits (Lead, Arsenic, Cadmium, Mercury) | FRONTEND |
+| AYU-CAT-004-05 | Write tests validating batch date logic (expDate must be strictly after mfgDate) | TESTING |
+
+**Acceptance Criteria:**
+* Batch COAs link lab certificates to specific manufacturing runs
+* Customers can inspect heavy metal lab test reports directly from PDP
+
+**Deliverables:**
+* Batch COA module in apps/api/src/modules/products/coa.service.ts
+
+---
+### AYU-CAT-005 – Seller Product Creation & Listing Wizard UI
+
+**Description:** Build the multi-step product creation wizard in apps/web for manufacturers to register SKUs, ingredients, pricing, and images.
+
+**Priority:** CRITICAL
+
+**Status:** BACKLOG
+
+**Dependencies:**
+* AYU-FE-009
+* AYU-CAT-003
+
+**Subtasks:**
+
+| ID | Subtask | Area |
+|---|---|---|
+| AYU-CAT-005-01 | Implement Step 1: Basic Info (Category, Title, Ayurvedic Sanskrit name, Classical Reference vs Proprietary) | FRONTEND |
+| AYU-CAT-005-02 | Implement Step 2: Formulation & Ingredients (Dynamic ingredient adder with botanical name autocomplete) | FRONTEND |
+| AYU-CAT-005-03 | Implement Step 3: Variants & Pricing (MRP, B2C price, Wholesale MOQ, 5x MOQ bulk tier, SKU codes) | FRONTEND |
+| AYU-CAT-005-04 | Implement Step 4: Compliance & Label Artwork (Schedule E1 confirmation, directions, packaging artwork upload) | FRONTEND |
+| AYU-CAT-005-05 | Implement Step 5: Review & Submit (Pre-scan summary, terms acceptance, submission to admin moderation queue) | FRONTEND |
+| AYU-CAT-005-06 | Write Playwright test verifying product creation wizard flow and validation checks | TESTING |
+
+**Acceptance Criteria:**
+* Multi-step wizard allows manufacturers to submit complete product profiles with formulation disclosures
+* Submissions routed directly to admin moderation queue
+
+**Deliverables:**
+* Listing wizard in apps/web/src/features/products/ProductWizard.tsx
+
+---
+### AYU-CAT-006 – Admin Product Moderation Queue & Claims Review UI
+
+**Description:** Build the product moderation interface in apps/admin for compliance officers to review formulations, claims, and label artworks.
+
+**Priority:** CRITICAL
+
+**Status:** BACKLOG
+
+**Dependencies:**
+* AYU-FE-002
+* AYU-CAT-003
+
+**Subtasks:**
+
+| ID | Subtask | Area |
+|---|---|---|
+| AYU-CAT-006-01 | Implement product moderation queue table with filters (ALL, PENDING, APPROVED, REJECTED, E1_FLAGGED) | FRONTEND |
+| AYU-CAT-006-02 | Build product review split-screen: left pane formulation & ingredients; right pane label artwork & claims | FRONTEND |
+| AYU-CAT-006-03 | Highlight prohibited disease claims (Magic Remedies Act scan: diabetes cure, cancer cure, paralysis, etc.) | FRONTEND |
+| AYU-CAT-006-04 | Implement approval action: sets status: ACTIVE, grants Level 4 verification, indexes product in search | BACKEND |
+| AYU-CAT-006-05 | Implement rejection action: sets status: REJECTED, records specific statutory violation memo to seller | BACKEND |
+| AYU-CAT-006-06 | Write Playwright tests verifying approval, rejection, and claim highlighting | TESTING |
+
+**Acceptance Criteria:**
+* Compliance officers can review and moderate product formulations before public listing
+* Prohibited therapeutic claims automatically flagged for officer scrutiny
+
+**Deliverables:**
+* Moderation desk in apps/admin/src/features/moderation/
+
+---
+### AYU-CAT-007 – Inventory Tracking & Multi-Warehouse Stock Management
+
+**Description:** Implement real-time stock tracking, multi-warehouse allocations, low-stock threshold alerts, and inventory adjustments.
+
+**Priority:** HIGH
+
+**Status:** BACKLOG
+
+**Dependencies:**
+* AYU-CAT-002
+
+**Subtasks:**
+
+| ID | Subtask | Area |
+|---|---|---|
+| AYU-CAT-007-01 | Implement InventoryService managing stock deductions, additions, and transfers across warehouses | BACKEND |
+| AYU-CAT-007-02 | Enforce atomic stock updates using PostgreSQL UPDATE ... WHERE stock >= requestedQty | BACKEND |
+| AYU-CAT-007-03 | Implement low-stock alert triggers when inventory falls below reorder point (e.g. < 50 units) | BACKEND |
+| AYU-CAT-007-04 | Build seller InventoryDashboard in apps/web showing SKU stock levels, reserved quantities, and reorder alerts | FRONTEND |
+| AYU-CAT-007-05 | Write tests simulating concurrent stock adjustments asserting zero negative inventory occurrences | TESTING |
+
+**Acceptance Criteria:**
+* Real-time stock tracked accurately with atomic database deductions
+* Low-stock warnings alert sellers before inventory is depleted
+
+**Deliverables:**
+* Inventory module in apps/api/src/modules/inventory/
+
+---
+### AYU-CAT-008 – Product Search Indexing & Meilisearch Integration
+
+**Description:** Implement fast typo-tolerant search indexing using PostgreSQL Full-Text Search / Meilisearch across categories and Latin names.
+
+**Priority:** HIGH
+
+**Status:** BACKLOG
+
+**Dependencies:**
+* AYU-CAT-002
 * AYU-DB-009
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-PROD-001-01 | Implement CategoriesController and Service with parent-child tree queries | BACKEND |
-| AYU-PROD-001-02 | Build CategoryManagementDesk in apps/admin with category tree viewer and drag-drop reordering | FRONTEND |
-| AYU-PROD-001-03 | Connect category management to API and seed default AYUSH taxonomy | INTEGRATION |
-| AYU-PROD-001-04 | Write unit tests for category hierarchy traversal and slug generation | TESTING |
-
+| AYU-CAT-008-01 | Implement SearchService with searchable attributes: title, sanskritName, botanicalNames, category, brand | BACKEND |
+| AYU-CAT-008-02 | Configure filterable facets: categoryId, verifiedLevel, priceRange, isScheduleE1, dosageForm | BACKEND |
+| AYU-CAT-008-03 | Implement automated search index synchronization on product create, update, and status change events | BACKEND |
+| AYU-CAT-008-04 | Implement instant search suggestions API (/search/suggestions?q=ashwa) with sub-20ms latency | BACKEND |
+| AYU-CAT-008-05 | Write tests verifying search query precision and facet filtering accuracy | TESTING |
 
 **Acceptance Criteria:**
-* Nested categories supported up to 3 levels
-* Unique slug enforced per category level
+* Search delivers accurate results across Sanskrit terms, Latin binomials, and commercial brand names
+* Query response time is sub-20ms
 
 **Deliverables:**
-* Category taxonomy API
-* Category tree UI
-* Taxonomy seed data
-* Tests
+* Search service in apps/api/src/modules/search/
 
 ---
-### AYU-PROD-002 – Brand Registration & Manufacturer Authorization
+### AYU-CAT-009 – Product Moderation & Safety E2E Testing Suite
 
-**Description:** Implement brand registry allowing verified manufacturers and brand owners to register brands and upload trademark certificates.
+**Description:** Write comprehensive automated test suites verifying product creation, Schedule E1 detection, moderation, and inventory locks.
 
 **Priority:** HIGH
 
 **Status:** BACKLOG
 
 **Dependencies:**
-* AYU-PROD-001
-* AYU-RBAC-007
+* AYU-CAT-003
+* AYU-CAT-006
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-PROD-002-01 | Implement BrandsController CRUD endpoints with organization ownership check | BACKEND |
-| AYU-PROD-002-02 | Build BrandManagementPage in apps/web allowing brands creation and logo upload | FRONTEND |
-| AYU-PROD-002-03 | Build BrandModerationDesk in apps/admin for vetting brand trademarks | FRONTEND |
-| AYU-PROD-002-04 | Connect brand creation to API and test admin approval | INTEGRATION |
-| AYU-PROD-002-05 | Write tests verifying brand uniqueness and organization isolation | TESTING |
-
-
-**Acceptance Criteria:**
-* Only approved brands can be selected during product listing
-* Brand logo and trademark details captured
-
-**Deliverables:**
-* Brand API module
-* Brand management UI
-* Admin moderation desk
-* Tests
-
----
-### AYU-PROD-003 – Product Creation & AYUSH Formulation Attributes
-
-**Description:** Implement product creation wizard capturing formulation details: AYUSH category, classical text reference, indications, contraindications, dosage, and active botanical ingredients.
-
-**Priority:** CRITICAL
-
-**Status:** BACKLOG
-
-**Dependencies:**
-* AYU-PROD-002
-
-**Subtasks:**
-
-| ID | Subtask | Area |
-|---|---|---|
-| AYU-PROD-003-01 | Define CreateProductDto with AYUSH formulation fields, ingredients list, and dosage | BACKEND |
-| AYU-PROD-003-02 | Implement ProductsService.create and ProductsController endpoints | BACKEND |
-| AYU-PROD-003-03 | Build ProductCreationWizard in apps/web with rich formulation form and ingredient repeater | FRONTEND |
-| AYU-PROD-003-04 | Connect wizard to API and support draft saving | INTEGRATION |
-| AYU-PROD-003-05 | Write unit tests for product creation and formulation validation | TESTING |
-
+| AYU-CAT-009-01 | Write test verifying that newly created products are hidden from public search until approved | TESTING |
+| AYU-CAT-009-02 | Write test verifying that Schedule E1 ingredients trigger statutory warning labels automatically | TESTING |
+| AYU-CAT-009-03 | Write test verifying that admin rejection prevents product listing and sends rejection memo | TESTING |
+| AYU-CAT-009-04 | Write test verifying atomic stock deduction under concurrent purchase requests | TESTING |
+| AYU-CAT-009-05 | Achieve >90% code coverage across product catalogue and moderation modules | TESTING |
 
 **Acceptance Criteria:**
-* Captures botanical Latin names and classical Sanskrit formulations
-* Status defaults to DRAFT
+* 100% of product moderation and safety checks validated by tests
+* Zero security or compliance regressions
 
 **Deliverables:**
-* Product creation API
-* Product creation wizard UI
-* Validation test suite
-
----
-### AYU-PROD-004 – Product Variants (SKU, Packaging, Size, Batch)
-
-**Description:** Implement multi-variant architecture supporting packaging types (Bottle, Box, Blister), sizes (60 caps, 100ml, 500g), SKUs, and barcodes.
-
-**Priority:** CRITICAL
-
-**Status:** BACKLOG
-
-**Dependencies:**
-* AYU-PROD-003
-
-**Subtasks:**
-
-| ID | Subtask | Area |
-|---|---|---|
-| AYU-PROD-004-01 | Define ProductVariant entity and DTOs with SKU, packaging, weight, dimensions | BACKEND |
-| AYU-PROD-004-02 | Implement ProductsService variant CRUD with unique SKU validation per organization | BACKEND |
-| AYU-PROD-004-03 | Build VariantManagerTable and modal in product editor in apps/web | FRONTEND |
-| AYU-PROD-004-04 | Connect variant manager to API and test variant additions | INTEGRATION |
-| AYU-PROD-004-05 | Write tests verifying SKU uniqueness and price validation | TESTING |
-
-
-**Acceptance Criteria:**
-* Every product must have at least one active variant
-* SKU is globally unique within an organization
-
-**Deliverables:**
-* Variant management API
-* Variant manager UI table
-* SKU validation tests
-
----
-### AYU-PROD-005 – Product Media Gallery & Certificate Association
-
-**Description:** Implement media gallery for product pack shots, label artwork, Certificate of Analysis (COA), and AYUSH license linkage.
-
-**Priority:** HIGH
-
-**Status:** BACKLOG
-
-**Dependencies:**
-* AYU-PROD-004
-* AYU-DOC-001
-
-**Subtasks:**
-
-| ID | Subtask | Area |
-|---|---|---|
-| AYU-PROD-005-01 | Implement ProductImagesService with primary image designation and ordering | BACKEND |
-| AYU-PROD-005-02 | Implement linking endpoint connecting approved Document (COA/License) to Product | BACKEND |
-| AYU-PROD-005-03 | Build ProductMediaUploader with drag-and-drop ordering in apps/web | FRONTEND |
-| AYU-PROD-005-04 | Integrate media uploader and test certificate linkage | INTEGRATION |
-| AYU-PROD-005-05 | Write tests verifying required label artwork upload before submission | TESTING |
-
-
-**Acceptance Criteria:**
-* Product requires at least one primary image and front/back label artwork before moderation submission
-
-**Deliverables:**
-* Product media API
-* Image gallery uploader UI
-* Certificate linkage tests
-
----
-### AYU-PROD-006 – Product Classification & Compliance Pre-Check
-
-**Description:** Implement automated compliance pre-check scanning product claims and ingredients against banned or restricted substance lists.
-
-**Priority:** HIGH
-
-**Status:** BACKLOG
-
-**Dependencies:**
-* AYU-PROD-003
-
-**Subtasks:**
-
-| ID | Subtask | Area |
-|---|---|---|
-| AYU-PROD-006-01 | Implement compliance rules engine scanning for Schedule E1 heavy metals and restricted herbs | BACKEND |
-| AYU-PROD-006-02 | Build CompliancePreCheckCard in product wizard displaying warning flags and recommendations | FRONTEND |
-| AYU-PROD-006-03 | Connect pre-check engine to product save action | INTEGRATION |
-| AYU-PROD-006-04 | Write unit tests validating banned ingredient detection | TESTING |
-
-
-**Acceptance Criteria:**
-* Flags Schedule E1 ingredients requiring explicit poison label warnings
-* Provides instant feedback to seller
-
-**Deliverables:**
-* Compliance check API
-* Pre-check feedback UI
-* Ingredient detection tests
-
----
-### AYU-PROD-007 – Product Moderation & Compliance Approval Desk
-
-**Description:** Build back-office product moderation desk in apps/admin for regulatory moderators to verify label claims, approve or reject listings.
-
-**Priority:** CRITICAL
-
-**Status:** BACKLOG
-
-**Dependencies:**
-* AYU-PROD-005
-* AYU-RBAC-007
-
-**Subtasks:**
-
-| ID | Subtask | Area |
-|---|---|---|
-| AYU-PROD-007-01 | Implement ProductsController moderation endpoints (submitForReview, approve, reject) | BACKEND |
-| AYU-PROD-007-02 | Build ProductModerationDesk in apps/admin with pending queue and label zoom inspector | FRONTEND |
-| AYU-PROD-007-03 | Build ProductModerationModal for logging review notes and approval | FRONTEND |
-| AYU-PROD-007-04 | Connect moderation desk to API and verify status transitions | INTEGRATION |
-| AYU-PROD-007-05 | Write tests verifying unapproved products cannot be listed on marketplace | TESTING |
-
-
-**Acceptance Criteria:**
-* Product moves from PENDING_REVIEW to APPROVED or REJECTED
-* Moderation notes saved in product history
-
-**Deliverables:**
-* Moderation API endpoints
-* Admin moderation desk UI
-* Moderation review modal
-* Tests
-
----
-### AYU-PROD-008 – Product Publishing, Archival & Deprecation Lifecycle
-
-**Description:** Implement publishing toggle, seasonal de-listing, archival, and soft-deletion for product listings.
-
-**Priority:** HIGH
-
-**Status:** BACKLOG
-
-**Dependencies:**
-* AYU-PROD-007
-
-**Subtasks:**
-
-| ID | Subtask | Area |
-|---|---|---|
-| AYU-PROD-008-01 | Implement ProductsController.publish and archive endpoints | BACKEND |
-| AYU-PROD-008-02 | Build PublishToggle and ArchiveAction in seller portal in apps/web | FRONTEND |
-| AYU-PROD-008-03 | Connect actions to API and verify search index visibility updates | INTEGRATION |
-| AYU-PROD-008-04 | Write tests ensuring only APPROVED products can be PUBLISHED | TESTING |
-
-
-**Acceptance Criteria:**
-* Draft or rejected products cannot be toggled to published
-* Archived products hidden from marketplace
-
-**Deliverables:**
-* Publishing API
-* Publish toggle UI
-* Lifecycle test suite
-
----
-### AYU-PROD-009 – Base Inventory Foundation & Stock Allocation
-
-**Description:** Implement inventory tracking per variant: on-hand quantity, reserved stock, backorder policies, and low-stock threshold alerts.
-
-**Priority:** CRITICAL
-
-**Status:** BACKLOG
-
-**Dependencies:**
-* AYU-PROD-004
-
-**Subtasks:**
-
-| ID | Subtask | Area |
-|---|---|---|
-| AYU-PROD-009-01 | Implement InventoryService with atomic stock adjustment methods and lowStockThreshold | BACKEND |
-| AYU-PROD-009-02 | Implement InventoryController endpoints (updateStock, getStockLevels, getAlerts) | BACKEND |
-| AYU-PROD-009-03 | Build InventoryManagementTable in seller portal in apps/web | FRONTEND |
-| AYU-PROD-009-04 | Connect inventory table to API and test live quantity updates | INTEGRATION |
-| AYU-PROD-009-05 | Write tests verifying atomic stock deductions prevent negative inventory | TESTING |
-
-
-**Acceptance Criteria:**
-* Stock updates execute atomically
-* Out-of-stock variants prevent checkout
-
-**Deliverables:**
-* Inventory API service
-* Inventory table UI
-* Atomic concurrency tests
-
----
+* Product tests in apps/api/test/products.e2e-spec.ts

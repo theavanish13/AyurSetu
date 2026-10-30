@@ -2,94 +2,58 @@
 
 **Phase Number:** 14  
 **Status:** BACKLOG  
-**Focus Areas:** ORDERS, PAYMENTS, COMMERCE  
+**Focus Areas:** BACKEND, FRONTEND, INTEGRATION, TESTING  
 
 ---
 
 ## 1. Phase Overview & Objectives
 
-This phase addresses critical commerce, operational administration, quality verification, and technical readiness required for the AyurSetu platform.
+This phase implements the commercial engine of AyurSetu: the 5-stage order state machine, Razorpay payment gateway integration, dropped webhook reconciliation crons, B2B milestone escrow holding, T+3 seller settlement payouts, automated GST-compliant invoicing, and courier integrations (Shiprocket/Delhivery).
 
 ---
 
 ## 2. Parallel Development Strategy
 
-* **Full-Stack Execution:** Backend services, database state machines, and frontend admin/web interfaces are constructed in parallel.
-* **Continuous Testing:** Every task mandates automated unit, integration, and security test coverage.
-* **Release Readiness:** Operations and DevOps tasks ensure that the built platform can be packaged, configured, and deployed cleanly.
+* **Payment & Webhook Pipeline First:** Razorpay signature verification and automated reconciliation crons are completed and tested against mock webhooks before UI integration.
+* **Fulfillment & Invoicing Workstream:** Logistics integration and PDF tax invoice generation are built in parallel with buyer checkout screens.
 
 ---
 
 ## 3. Tasks & Subtasks Breakdown
 
-### AYU-ORD-001 – Order Checkout & Creation Engine
+### AYU-ORD-001 – Order State Machine & Fulfillment Lifecycle Service
 
-**Description:** Implement checkout pipeline validating shipping address, stock availability, applying promo discounts, and creating pending orders.
-
-**Priority:** CRITICAL
-
-**Status:** BACKLOG
-
-**Dependencies:**
-* AYU-MKT-005
-* AYU-PROD-009
-
-**Subtasks:**
-
-| ID | Subtask | Area |
-|---|---|---|
-| AYU-ORD-001-01 | Define CreateOrderDto (shippingAddressId, billingAddressId, items, notes) | BACKEND |
-| AYU-ORD-001-02 | Implement OrdersService.create in Prisma interactive transaction | BACKEND |
-| AYU-ORD-001-03 | Build MultiStepCheckoutPage (Address, Shipping, Payment, Review) in apps/web | FRONTEND |
-| AYU-ORD-001-04 | Integrate checkout page with order creation API | INTEGRATION |
-| AYU-ORD-001-05 | Write tests verifying atomic order and order item creation | TESTING |
-
-
-**Acceptance Criteria:**
-* Order creation locks unit prices and records snapshot of customer details
-* Status initialized as PENDING
-
-**Deliverables:**
-* Order creation API
-* Multi-step checkout UI in apps/web
-* Transaction test suite
-
----
-### AYU-ORD-002 – Order Lifecycle State Machine
-
-**Description:** Implement robust order state machine: PENDING -> CONFIRMED -> PROCESSING -> SHIPPED -> DELIVERED -> CANCELLED.
+**Description:** Implement the 5-stage order fulfillment state machine (ORDER_PLACED -> PACKED -> COURIER -> IN_TRANSIT -> DELIVERED) from the prototype.
 
 **Priority:** CRITICAL
 
 **Status:** BACKLOG
 
 **Dependencies:**
-* AYU-ORD-001
+* AYU-DB-007
+* AYU-BE-001
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-ORD-002-01 | Implement OrderStateMachine enforcing valid state transitions | BACKEND |
-| AYU-ORD-002-02 | Implement OrdersController endpoints (updateStatus, cancelOrder, getOrderDetails) | BACKEND |
-| AYU-ORD-002-03 | Build OrderTrackingView with visual progress stepper in apps/web | FRONTEND |
-| AYU-ORD-002-04 | Connect order tracking view to API and verify status updates | INTEGRATION |
-| AYU-ORD-002-05 | Write unit tests rejecting illegal transitions (e.g. DELIVERED to CANCELLED) | TESTING |
-
+| AYU-ORD-001-01 | Codify OrderStatus enum: PENDING_PAYMENT, ORDER_PLACED, PACKED, COURIER, IN_TRANSIT, DELIVERED, CANCELLED, REFUNDED | BACKEND |
+| AYU-ORD-001-02 | Implement OrderStateMachine enforcing valid forward transitions and logging state change events | BACKEND |
+| AYU-ORD-001-03 | Implement batch number allocation upon order advancing to PACKED stage | BACKEND |
+| AYU-ORD-001-04 | Automatically trigger stock deduction and cart clearing upon successful payment transition | BACKEND |
+| AYU-ORD-001-05 | Write unit tests verifying legal transitions and rejection of invalid jumps | TESTING |
 
 **Acceptance Criteria:**
-* All state transitions recorded with timestamp and actor
-* Illegal transitions throw 400 Bad Request
+* Order fulfillment advances strictly through the 5 standardized stages
+* Batch numbers allocated and inventory permanently deducted upon payment
 
 **Deliverables:**
-* Order state machine backend
-* Order tracking UI view
-* State transition test suite
+* Order service in apps/api/src/modules/orders/
 
 ---
-### AYU-ORD-003 – Pricing Calculation, Taxes & Discount Pipeline
+### AYU-ORD-002 – Razorpay Payment Gateway Integration & Signature Verification
 
-**Description:** Implement calculation pipeline for subtotal, item discounts, shipping charges, and GST breakdown (CGST/SGST/IGST).
+**Description:** Implement Razorpay payment order creation, client SDK checkout integration, and HMAC-SHA256 signature verification.
 
 **Priority:** CRITICAL
 
@@ -102,188 +66,54 @@ This phase addresses critical commerce, operational administration, quality veri
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-ORD-003-01 | Implement TaxCalculationService computing CGST/SGST (intra-state) vs IGST (inter-state) | BACKEND |
-| AYU-ORD-003-02 | Implement PromoCodeService validating discount codes and minimum spend rules | BACKEND |
-| AYU-ORD-003-03 | Build OrderSummaryCard displaying itemized subtotal, taxes, shipping, and total in @ayursetu/ui | FRONTEND |
-| AYU-ORD-003-04 | Connect tax and discount calculations to checkout summary | INTEGRATION |
-| AYU-ORD-003-05 | Write comprehensive calculation tests verifying GST math to 2 decimal places | TESTING |
-
+| AYU-ORD-002-01 | Implement RazorpayService wrapping Razorpay Node SDK with API key and secret | BACKEND |
+| AYU-ORD-002-02 | Implement POST /orders/create-intent creating Razorpay order with amount in paise, currency INR, and receipt ID | BACKEND |
+| AYU-ORD-002-03 | Integrate Razorpay Checkout modal in apps/web supporting UPI, Cards, NetBanking, and Wallets | FRONTEND |
+| AYU-ORD-002-04 | Implement POST /orders/verify-payment verifying crypto HMAC-SHA256 signature matching secret | BACKEND |
+| AYU-ORD-002-05 | Persist Payment record and transition order to ORDER_PLACED upon valid signature | BACKEND |
+| AYU-ORD-002-06 | Write unit tests asserting that tampered signatures are rejected with 400 Bad Request | TESTING |
 
 **Acceptance Criteria:**
-* GST calculated accurately based on seller and buyer state codes
-* Rounding errors strictly prevented
+* Razorpay checkout modal opens smoothly and completes payment
+* Cryptographic signature verification blocks fraudulent payment attempts
 
 **Deliverables:**
-* TaxCalculationService
-* PromoCodeService
-* OrderSummaryCard component
-* Math test suite
+* Payment module in apps/api/src/modules/payments/
 
 ---
-### AYU-ORD-004 – Payment Transaction Ledger & Gateway Adapter
+### AYU-ORD-003 – Payment Webhook Failure & BullMQ Cron Reconciliation
 
-**Description:** Implement payment ledger recording transactions, statuses, gateway transaction IDs, and adapter interface for payment processors.
+**Description:** Implement asynchronous webhook handlers and automated 10-minute reconciliation crons resolving dropped or delayed payment callbacks.
 
 **Priority:** CRITICAL
 
 **Status:** BACKLOG
 
 **Dependencies:**
-* AYU-ORD-001
+* AYU-ORD-002
+* AYU-BE-008
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-ORD-004-01 | Define PaymentGatewayAdapter interface (createPaymentOrder, verifyPayment, refund) | BACKEND |
-| AYU-ORD-004-02 | Implement MockPaymentAdapter for local development and unit tests | BACKEND |
-| AYU-ORD-004-03 | Implement PaymentsService recording payment attempts in Payment transaction ledger | BACKEND |
-| AYU-ORD-004-04 | Build PaymentSelectionModal with UPI, NetBanking, and Card options in apps/web | FRONTEND |
-| AYU-ORD-004-05 | Write tests verifying payment ledger records created on every payment attempt | TESTING |
-
-
-**Acceptance Criteria:**
-* Adapter interface decouples business logic from external payment provider
-* Ledger is strictly append-only
-
-**Deliverables:**
-* Payment adapter interface
-* Mock payment gateway
-* Payment ledger service
-* Payment modal UI
-
----
-### AYU-ORD-005 – Webhook Ingestion & Payment Verification
-
-**Description:** Implement idempotent webhook endpoint for verifying asynchronous payment notifications and updating order status.
-
-**Priority:** CRITICAL
-
-**Status:** BACKLOG
-
-**Dependencies:**
-* AYU-ORD-004
-
-**Subtasks:**
-
-| ID | Subtask | Area |
-|---|---|---|
-| AYU-ORD-005-01 | Implement WebhooksController endpoint (POST /api/v1/payments/webhook) with signature check | BACKEND |
-| AYU-ORD-005-02 | Implement idempotency lock using Redis/Database to prevent duplicate webhook processing | BACKEND |
-| AYU-ORD-005-03 | Update Order status to CONFIRMED and trigger stock confirmation on payment success | BACKEND |
-| AYU-ORD-005-04 | Write tests for webhook signature validation and duplicate event replay protection | TESTING |
-
+| AYU-ORD-003-01 | Implement POST /webhooks/razorpay verifying webhook signature header (x-razorpay-signature) | BACKEND |
+| AYU-ORD-003-02 | Handle payment.captured event: mark order as PAID and dispatch fulfillment notification | BACKEND |
+| AYU-ORD-003-03 | Handle payment.failed event: mark order as PAYMENT_FAILED and release Redis stock lock | BACKEND |
+| AYU-ORD-003-04 | Implement BullMQ reconciliation cron querying Razorpay API every 10 minutes for pending orders older than 15 minutes | BACKEND |
+| AYU-ORD-003-05 | Auto-reconcile orders where customer paid but browser crashed before /verify-payment was reached | BACKEND |
 
 **Acceptance Criteria:**
-* Duplicate webhook events processed safely without double-charging or duplicate orders
-* Signatures validated
+* Webhooks processed idempotently with signature verification
+* Automated cron recovers dropped webhooks and confirms orphaned payments
 
 **Deliverables:**
-* Payment webhook controller
-* Idempotency mechanism
-* Webhook security tests
+* Webhook & reconciliation in apps/api/src/modules/payments/reconciliation.service.ts
 
 ---
-### AYU-ORD-006 – Refund & Credit Note Management
+### AYU-ORD-004 – Escrow Holding & Milestone Release Engine
 
-**Description:** Implement refund processing for cancelled orders, returning funds to original payment source and generating credit notes.
-
-**Priority:** HIGH
-
-**Status:** BACKLOG
-
-**Dependencies:**
-* AYU-ORD-004
-* AYU-ORD-005
-
-**Subtasks:**
-
-| ID | Subtask | Area |
-|---|---|---|
-| AYU-ORD-006-01 | Implement PaymentsService.processRefund with full and partial refund support | BACKEND |
-| AYU-ORD-006-02 | Build IssueRefundModal in apps/admin with reason selector and amount input | FRONTEND |
-| AYU-ORD-006-03 | Integrate refund action with ledger and test credit note generation | INTEGRATION |
-| AYU-ORD-006-04 | Write tests ensuring refund amount cannot exceed original payment amount | TESTING |
-
-
-**Acceptance Criteria:**
-* Refunds recorded in ledger with gateway refund ID
-* Partial refunds tracked accurately
-
-**Deliverables:**
-* Refund API service
-* Admin refund modal
-* Refund validation test suite
-
----
-### AYU-ORD-007 – Stock Allocation, Reservation & De-allocation
-
-**Description:** Implement stock reservation upon order creation and automatic release if payment expires within 15 minutes.
-
-**Priority:** CRITICAL
-
-**Status:** BACKLOG
-
-**Dependencies:**
-* AYU-ORD-001
-* AYU-PROD-009
-
-**Subtasks:**
-
-| ID | Subtask | Area |
-|---|---|---|
-| AYU-ORD-007-01 | Implement InventoryService.reserveStock and releaseStock methods | BACKEND |
-| AYU-ORD-007-02 | Implement scheduled background worker releasing expired stock reservations | BACKEND |
-| AYU-ORD-007-03 | Commit reserved stock to fulfilled stock upon successful payment | BACKEND |
-| AYU-ORD-007-04 | Write concurrency stress tests verifying inventory cannot be oversold under load | TESTING |
-
-
-**Acceptance Criteria:**
-* Stock reserved for 15 minutes during checkout
-* Unpaid reservations released back to available pool
-
-**Deliverables:**
-* Stock reservation logic
-* Reservation expiration worker
-* Concurrency tests
-
----
-### AYU-ORD-008 – GST Invoice Generation & PDF Engine
-
-**Description:** Implement compliant GST Tax Invoice generation capturing seller GSTIN, buyer GSTIN, HSN codes, and tax breakdowns.
-
-**Priority:** HIGH
-
-**Status:** BACKLOG
-
-**Dependencies:**
-* AYU-ORD-003
-
-**Subtasks:**
-
-| ID | Subtask | Area |
-|---|---|---|
-| AYU-ORD-008-01 | Define Invoice model and sequential invoice numbering (INV-YYYY-XXXXX) | BACKEND |
-| AYU-ORD-008-02 | Implement InvoicesService generating HTML/PDF invoice templates | BACKEND |
-| AYU-ORD-008-03 | Build DownloadInvoiceButton in customer portal and admin order views | FRONTEND |
-| AYU-ORD-008-04 | Connect invoice download to API and verify PDF rendering | INTEGRATION |
-| AYU-ORD-008-05 | Write tests verifying statutory GST invoice mandatory fields | TESTING |
-
-
-**Acceptance Criteria:**
-* Invoices contain all statutory Indian GST fields including HSN code per item
-* PDF downloads reliably
-
-**Deliverables:**
-* Invoice generation engine
-* PDF template
-* Download UI component
-* Invoice tests
-
----
-### AYU-ORD-009 – Shipment Fulfillment Records & Dispatch Tracking
-
-**Description:** Implement fulfillment dispatch records, AWB/tracking number assignment, and delivery partner status updates.
+**Description:** Implement escrow account management holding buyer funds and releasing milestone disbursements for B2B orders and regulatory cases.
 
 **Priority:** HIGH
 
@@ -291,25 +121,170 @@ This phase addresses critical commerce, operational administration, quality veri
 
 **Dependencies:**
 * AYU-ORD-002
+* AYU-B2B-008
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-ORD-009-01 | Define Shipment entity (carrier, trackingNumber, dispatchedAt, estimatedDelivery) | BACKEND |
-| AYU-ORD-009-02 | Implement OrdersController.createShipment endpoint updating status to SHIPPED | BACKEND |
-| AYU-ORD-009-03 | Build CreateShipmentModal in seller portal with carrier dropdown and AWB input in apps/web | FRONTEND |
-| AYU-ORD-009-04 | Connect shipment creation to API and verify customer tracking link updates | INTEGRATION |
-| AYU-ORD-009-05 | Write tests for shipment creation and order status synchronization | TESTING |
-
+| AYU-ORD-004-01 | Implement EscrowService tracking held funds, disbursement schedules, and release triggers | BACKEND |
+| AYU-ORD-004-02 | Hold 30% advance for custom B2B production and release to manufacturer upon QC lab report approval | BACKEND |
+| AYU-ORD-004-03 | Hold remaining 70% balance and release upon confirmed delivery and warehouse receipt | BACKEND |
+| AYU-ORD-004-04 | Support administrative escrow freeze in the event of an active dispute | BACKEND |
+| AYU-ORD-004-05 | Write tests simulating complete milestone escrow deposit and disbursement cycle | TESTING |
 
 **Acceptance Criteria:**
-* Assigning tracking number advances order to SHIPPED
-* Customer receives dispatch notification
+* Escrow engine protects buyer funds until production and delivery milestones are verified
+* Administrative freezes stop unauthorized fund disbursements during disputes
 
 **Deliverables:**
-* Shipment API endpoints
-* Create shipment modal UI
-* Shipment integration tests
+* Escrow service in apps/api/src/modules/payments/escrow.service.ts
 
 ---
+### AYU-ORD-005 – Seller Payout Calculation & T+3 Settlement Engine
+
+**Description:** Implement automated seller payouts on standard T+3 business day cycles post-delivery, deducting platform commission and GST.
+
+**Priority:** HIGH
+
+**Status:** BACKLOG
+
+**Dependencies:**
+* AYU-ORD-001
+* AYU-BE-008
+
+**Subtasks:**
+
+| ID | Subtask | Area |
+|---|---|---|
+| AYU-ORD-005-01 | Codify payout math: Net Seller Payout = Order Total - Platform Commission (8% B2C / 3.5% B2B) - Commission GST (18%) - Gateway Fee (2%) | BACKEND |
+| AYU-ORD-005-02 | Implement daily BullMQ settlement worker scanning orders delivered >= 3 business days ago | BACKEND |
+| AYU-ORD-005-03 | Generate automated payout batch instructions (NEFT/IMPS) via bank integration API | BACKEND |
+| AYU-ORD-005-04 | Generate seller Input Tax Credit (ITC) tax invoice for platform commission services | BACKEND |
+| AYU-ORD-005-05 | Build seller PayoutsDashboard in apps/web showing pending settlements, historical payouts, and invoices | FRONTEND |
+| AYU-ORD-005-06 | Write unit tests verifying payout calculation arithmetic across tax slabs | TESTING |
+
+**Acceptance Criteria:**
+* Payout calculations deduct exact commission and GST amounts
+* Automated settlement batches generated on T+3 schedule
+
+**Deliverables:**
+* Settlement engine in apps/api/src/modules/payments/settlement.service.ts
+
+---
+### AYU-ORD-006 – Automated GST Invoicing & Tax Breakdown Engine
+
+**Description:** Implement automated tax invoice generation producing compliant GST invoices with HSN codes, SGST/CGST/IGST breakdown, and QR codes.
+
+**Priority:** HIGH
+
+**Status:** BACKLOG
+
+**Dependencies:**
+* AYU-ORD-001
+
+**Subtasks:**
+
+| ID | Subtask | Area |
+|---|---|---|
+| AYU-ORD-006-01 | Implement GSTCalculationService determining intra-state (CGST + SGST) vs inter-state (IGST) tax rules | BACKEND |
+| AYU-ORD-006-02 | Generate consecutive statutory invoice numbers (e.g. AS-INV-2026-00892) per financial year | BACKEND |
+| AYU-ORD-006-03 | Implement PDF invoice generation worker using PDFKit/Puppeteer with seller and buyer GSTIN details | BACKEND |
+| AYU-ORD-006-04 | Store generated invoice PDFs in private S3 bucket and link presigned download URL on order page | BACKEND |
+| AYU-ORD-006-05 | Write tests validating GST tax splits across different state destinations | TESTING |
+
+**Acceptance Criteria:**
+* Compliant GST tax invoices generated automatically for all completed orders
+* Intra-state vs inter-state tax splits computed accurately
+
+**Deliverables:**
+* Invoice service in apps/api/src/modules/orders/invoice.service.ts
+
+---
+### AYU-ORD-007 – Returns, Refunds & Cancellation Service
+
+**Description:** Implement customer order cancellation before dispatch, return requests within statutory window, and automated Razorpay refunds.
+
+**Priority:** HIGH
+
+**Status:** BACKLOG
+
+**Dependencies:**
+* AYU-ORD-001
+* AYU-ORD-002
+
+**Subtasks:**
+
+| ID | Subtask | Area |
+|---|---|---|
+| AYU-ORD-007-01 | Allow 1-click customer cancellation if order status is ORDER_PLACED (prior to PACKED) | BACKEND |
+| AYU-ORD-007-02 | Automatically initiate 100% Razorpay refund upon cancellation and restock inventory | BACKEND |
+| AYU-ORD-007-03 | Implement return request workflow allowing buyers to report damaged goods or seal tampering with photo upload | FRONTEND |
+| AYU-ORD-007-04 | Build seller return approval desk with options: "Accept Return & Refund", "Offer Replacement", "Reject Claim" | FRONTEND |
+| AYU-ORD-007-05 | Write tests asserting refund API execution and inventory restock behavior | TESTING |
+
+**Acceptance Criteria:**
+* Pre-dispatch cancellations refund customers automatically and restock inventory
+* Return requests supported with photo proof uploads and merchant review
+
+**Deliverables:**
+* Returns module in apps/api/src/modules/orders/returns.service.ts
+
+---
+### AYU-ORD-008 – Shipping & Logistics Courier Integration (Shiprocket / Delhivery)
+
+**Description:** Integrate third-party logistics APIs for automated AWB generation, pickup scheduling, label printing, and tracking webhooks.
+
+**Priority:** HIGH
+
+**Status:** BACKLOG
+
+**Dependencies:**
+* AYU-ORD-001
+
+**Subtasks:**
+
+| ID | Subtask | Area |
+|---|---|---|
+| AYU-ORD-008-01 | Implement LogisticsService interface with Shiprocket and Delhivery adapters | BACKEND |
+| AYU-ORD-008-02 | Automatically generate AWB shipping label when seller marks order as PACKED | BACKEND |
+| AYU-ORD-008-03 | Implement printable shipping label (4x6 thermal format) with barcode and consignee address | FRONTEND |
+| AYU-ORD-008-04 | Implement logistics webhook endpoint (/webhooks/courier) capturing pickup, transit, and delivery events | BACKEND |
+| AYU-ORD-008-05 | Write integration tests validating courier order creation and tracking event mapping | TESTING |
+
+**Acceptance Criteria:**
+* Shipping labels and AWBs generated automatically upon packing
+* Logistics webhooks advance order fulfillment stages in real-time
+
+**Deliverables:**
+* Logistics module in apps/api/src/modules/logistics/
+
+---
+### AYU-ORD-009 – Order & Commerce E2E Integration Testing Suite
+
+**Description:** Write end-to-end integration test suites verifying checkout, payment authorization, webhook reconciliation, and fulfillment.
+
+**Priority:** HIGH
+
+**Status:** BACKLOG
+
+**Dependencies:**
+* AYU-ORD-001
+* AYU-ORD-008
+
+**Subtasks:**
+
+| ID | Subtask | Area |
+|---|---|---|
+| AYU-ORD-009-01 | Write test simulating full order lifecycle from cart checkout through payment, packing, and delivery | TESTING |
+| AYU-ORD-009-02 | Write test verifying HMAC signature verification and payment capture | TESTING |
+| AYU-ORD-009-03 | Write test simulating network drop and verifying BullMQ reconciliation cron marks order paid | TESTING |
+| AYU-ORD-009-04 | Write test verifying seller payout calculation and T+3 batch disbursement | TESTING |
+| AYU-ORD-009-05 | Achieve >85% code coverage across orders, payments, and commerce modules | TESTING |
+
+**Acceptance Criteria:**
+* Complete order commerce lifecycle tested and verified
+* Zero financial reconciliation errors or inventory leaks
+
+**Deliverables:**
+* Order tests in apps/api/test/orders.e2e-spec.ts

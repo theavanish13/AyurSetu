@@ -8,18 +8,18 @@ This backlog organizes all **181 tasks** across business domains for sprint plan
 
 | Task ID | Title | Priority | Dependencies | Document |
 |---|---|---|---|---|
-| **AYU-REG-001** | Regulatory Service Catalogue & Pricing | `CRITICAL` | AYU-DB-009, AYU-RBAC-001 | [PHASE-09-REGULATORY-CONSULTANCY.md](../phases/PHASE-09-REGULATORY-CONSULTANCY.md) |
-| **AYU-REG-002** | Dynamic Service Form & Requirement Configuration | `HIGH` | AYU-REG-001 | [PHASE-09-REGULATORY-CONSULTANCY.md](../phases/PHASE-09-REGULATORY-CONSULTANCY.md) |
-| **AYU-REG-003** | Service Application Submission Workflow | `CRITICAL` | AYU-REG-002, AYU-AUTH-007 | [PHASE-09-REGULATORY-CONSULTANCY.md](../phases/PHASE-09-REGULATORY-CONSULTANCY.md) |
-| **AYU-REG-004** | AYUSH Product Classification Engine | `HIGH` | AYU-REG-003 | [PHASE-09-REGULATORY-CONSULTANCY.md](../phases/PHASE-09-REGULATORY-CONSULTANCY.md) |
-| **AYU-REG-005** | GMP & Compliance Checklist System | `HIGH` | AYU-REG-001 | [PHASE-09-REGULATORY-CONSULTANCY.md](../phases/PHASE-09-REGULATORY-CONSULTANCY.md) |
-| **AYU-REG-006** | Regulatory Case Management Lifecycle | `CRITICAL` | AYU-REG-003 | [PHASE-09-REGULATORY-CONSULTANCY.md](../phases/PHASE-09-REGULATORY-CONSULTANCY.md) |
-| **AYU-REG-007** | Consultant Assignment & Workload Distribution | `HIGH` | AYU-REG-006, AYU-RBAC-007 | [PHASE-09-REGULATORY-CONSULTANCY.md](../phases/PHASE-09-REGULATORY-CONSULTANCY.md) |
-| **AYU-REG-008** | Regulatory Quotations & Fee Estimation Engine | `HIGH` | AYU-REG-006 | [PHASE-09-REGULATORY-CONSULTANCY.md](../phases/PHASE-09-REGULATORY-CONSULTANCY.md) |
-| **AYU-REG-009** | Client Quotation Acceptance & Milestone Payment | `HIGH` | AYU-REG-008 | [PHASE-09-REGULATORY-CONSULTANCY.md](../phases/PHASE-09-REGULATORY-CONSULTANCY.md) |
-| **AYU-REG-010** | Case Activity Stream, Timeline & Milestone Tracking | `HIGH` | AYU-REG-006 | [PHASE-09-REGULATORY-CONSULTANCY.md](../phases/PHASE-09-REGULATORY-CONSULTANCY.md) |
-| **AYU-REG-011** | Consultant Case Review Workspace & Defect Tagging | `CRITICAL` | AYU-REG-007, AYU-REG-010 | [PHASE-09-REGULATORY-CONSULTANCY.md](../phases/PHASE-09-REGULATORY-CONSULTANCY.md) |
-| **AYU-REG-012** | Client Regulatory Self-Service Dashboard | `HIGH` | AYU-REG-006, AYU-REG-010 | [PHASE-09-REGULATORY-CONSULTANCY.md](../phases/PHASE-09-REGULATORY-CONSULTANCY.md) |
+| **AYU-REG-001** | 6 Core Regulatory Services Catalog | `CRITICAL` | AYU-DB-004, AYU-BE-001 | [PHASE-09-REGULATORY-CONSULTANCY.md](../phases/PHASE-09-REGULATORY-CONSULTANCY.md) |
+| **AYU-REG-002** | Dynamic Fee Estimator & Cost Calculation Engine | `HIGH` | AYU-REG-001 | [PHASE-09-REGULATORY-CONSULTANCY.md](../phases/PHASE-09-REGULATORY-CONSULTANCY.md) |
+| **AYU-REG-003** | 4-Question Interactive Classification Checker | `HIGH` | AYU-REG-001 | [PHASE-09-REGULATORY-CONSULTANCY.md](../phases/PHASE-09-REGULATORY-CONSULTANCY.md) |
+| **AYU-REG-004** | Regulatory Application Intake & Questionnaire Flow | `CRITICAL` | AYU-REG-001, AYU-DOC-002 | [PHASE-09-REGULATORY-CONSULTANCY.md](../phases/PHASE-09-REGULATORY-CONSULTANCY.md) |
+| **AYU-REG-005** | 10-Stage Regulatory Case State Machine | `CRITICAL` | AYU-REG-004, AYU-DB-004 | [PHASE-09-REGULATORY-CONSULTANCY.md](../phases/PHASE-09-REGULATORY-CONSULTANCY.md) |
+| **AYU-REG-006** | Consultant Workload Balancing & Assignment Service | `HIGH` | AYU-REG-005 | [PHASE-09-REGULATORY-CONSULTANCY.md](../phases/PHASE-09-REGULATORY-CONSULTANCY.md) |
+| **AYU-REG-007** | Quotation Generation & Milestone Payment Processing | `HIGH` | AYU-REG-005, AYU-ORD-002 | [PHASE-09-REGULATORY-CONSULTANCY.md](../phases/PHASE-09-REGULATORY-CONSULTANCY.md) |
+| **AYU-REG-008** | Statutory Dossier Preparation & Review Pipeline | `HIGH` | AYU-REG-005, AYU-DOC-002 | [PHASE-09-REGULATORY-CONSULTANCY.md](../phases/PHASE-09-REGULATORY-CONSULTANCY.md) |
+| **AYU-REG-009** | Statutory Query Requisition & Resolution Workflow | `HIGH` | AYU-REG-008 | [PHASE-09-REGULATORY-CONSULTANCY.md](../phases/PHASE-09-REGULATORY-CONSULTANCY.md) |
+| **AYU-REG-010** | Client Regulatory Dashboard & Milestone Tracker UI | `CRITICAL` | AYU-REG-005, AYU-FE-001 | [PHASE-09-REGULATORY-CONSULTANCY.md](../phases/PHASE-09-REGULATORY-CONSULTANCY.md) |
+| **AYU-REG-011** | Consultant Case Management Desk UI | `CRITICAL` | AYU-REG-005, AYU-FE-002 | [PHASE-09-REGULATORY-CONSULTANCY.md](../phases/PHASE-09-REGULATORY-CONSULTANCY.md) |
+| **AYU-REG-012** | Regulatory State Machine E2E Testing Suite | `HIGH` | AYU-REG-005, AYU-REG-010 | [PHASE-09-REGULATORY-CONSULTANCY.md](../phases/PHASE-09-REGULATORY-CONSULTANCY.md) |
 
 ---
 
@@ -27,42 +27,33 @@ This backlog organizes all **181 tasks** across business domains for sprint plan
 
 | Task ID | Title | Priority | Dependencies | Document |
 |---|---|---|---|---|
-| **AYU-PROD-001** | Category & Subcategory Taxonomy Management | `CRITICAL` | AYU-DB-009 | [PHASE-11-PRODUCT-CATALOGUE.md](../phases/PHASE-11-PRODUCT-CATALOGUE.md) |
-| **AYU-PROD-002** | Brand Registration & Manufacturer Authorization | `HIGH` | AYU-PROD-001, AYU-RBAC-007 | [PHASE-11-PRODUCT-CATALOGUE.md](../phases/PHASE-11-PRODUCT-CATALOGUE.md) |
-| **AYU-PROD-003** | Product Creation & AYUSH Formulation Attributes | `CRITICAL` | AYU-PROD-002 | [PHASE-11-PRODUCT-CATALOGUE.md](../phases/PHASE-11-PRODUCT-CATALOGUE.md) |
-| **AYU-PROD-004** | Product Variants (SKU, Packaging, Size, Batch) | `CRITICAL` | AYU-PROD-003 | [PHASE-11-PRODUCT-CATALOGUE.md](../phases/PHASE-11-PRODUCT-CATALOGUE.md) |
-| **AYU-PROD-005** | Product Media Gallery & Certificate Association | `HIGH` | AYU-PROD-004, AYU-DOC-001 | [PHASE-11-PRODUCT-CATALOGUE.md](../phases/PHASE-11-PRODUCT-CATALOGUE.md) |
-| **AYU-PROD-006** | Product Classification & Compliance Pre-Check | `HIGH` | AYU-PROD-003 | [PHASE-11-PRODUCT-CATALOGUE.md](../phases/PHASE-11-PRODUCT-CATALOGUE.md) |
-| **AYU-PROD-007** | Product Moderation & Compliance Approval Desk | `CRITICAL` | AYU-PROD-005, AYU-RBAC-007 | [PHASE-11-PRODUCT-CATALOGUE.md](../phases/PHASE-11-PRODUCT-CATALOGUE.md) |
-| **AYU-PROD-008** | Product Publishing, Archival & Deprecation Lifecycle | `HIGH` | AYU-PROD-007 | [PHASE-11-PRODUCT-CATALOGUE.md](../phases/PHASE-11-PRODUCT-CATALOGUE.md) |
-| **AYU-PROD-009** | Base Inventory Foundation & Stock Allocation | `CRITICAL` | AYU-PROD-004 | [PHASE-11-PRODUCT-CATALOGUE.md](../phases/PHASE-11-PRODUCT-CATALOGUE.md) |
-| **AYU-MKT-001** | Marketplace Homepage & Hero Discovery | `HIGH` | AYU-PROD-008, AYU-FE-001 | [PHASE-12-PUBLIC-MARKETPLACE.md](../phases/PHASE-12-PUBLIC-MARKETPLACE.md) |
-| **AYU-MKT-002** | Category Navigation & Hierarchical Browsing | `HIGH` | AYU-MKT-001, AYU-PROD-001 | [PHASE-12-PUBLIC-MARKETPLACE.md](../phases/PHASE-12-PUBLIC-MARKETPLACE.md) |
-| **AYU-MKT-003** | Faceted Search, Multi-Filter & Attribute Sorting | `CRITICAL` | AYU-MKT-002 | [PHASE-12-PUBLIC-MARKETPLACE.md](../phases/PHASE-12-PUBLIC-MARKETPLACE.md) |
-| **AYU-MKT-004** | Product Detail Page (PDP) & Ayurvedic Dosage Guide | `CRITICAL` | AYU-MKT-003, AYU-PROD-005 | [PHASE-12-PUBLIC-MARKETPLACE.md](../phases/PHASE-12-PUBLIC-MARKETPLACE.md) |
-| **AYU-MKT-005** | Shopping Cart State Machine & Guest-to-User Sync | `CRITICAL` | AYU-MKT-004, AYU-AUTH-002 | [PHASE-12-PUBLIC-MARKETPLACE.md](../phases/PHASE-12-PUBLIC-MARKETPLACE.md) |
-| **AYU-MKT-006** | Customer Wishlist & Saved Products Management | `MEDIUM` | AYU-MKT-004, AYU-AUTH-002 | [PHASE-12-PUBLIC-MARKETPLACE.md](../phases/PHASE-12-PUBLIC-MARKETPLACE.md) |
-| **AYU-MKT-007** | Verified Buyer Reviews & Rating Moderation | `MEDIUM` | AYU-MKT-004 | [PHASE-12-PUBLIC-MARKETPLACE.md](../phases/PHASE-12-PUBLIC-MARKETPLACE.md) |
-| **AYU-MKT-008** | Customer Account Portal & Order Overview | `HIGH` | AYU-AUTH-002, AYU-FE-001 | [PHASE-12-PUBLIC-MARKETPLACE.md](../phases/PHASE-12-PUBLIC-MARKETPLACE.md) |
-| **AYU-MKT-009** | Marketplace SEO, Schema.org & OpenGraph Optimization | `MEDIUM` | AYU-MKT-004 | [PHASE-12-PUBLIC-MARKETPLACE.md](../phases/PHASE-12-PUBLIC-MARKETPLACE.md) |
-| **AYU-B2B-001** | B2B Wholesale Catalogue & Tiered Pricing | `CRITICAL` | AYU-PROD-004, AYU-RBAC-007 | [PHASE-13-B2B-AND-RFQ.md](../phases/PHASE-13-B2B-AND-RFQ.md) |
-| **AYU-B2B-002** | Minimum Order Quantity (MOQ) & Bulk Packaging Rules | `HIGH` | AYU-B2B-001 | [PHASE-13-B2B-AND-RFQ.md](../phases/PHASE-13-B2B-AND-RFQ.md) |
-| **AYU-B2B-003** | Request for Quotation (RFQ) Creation Workflow | `CRITICAL` | AYU-B2B-002 | [PHASE-13-B2B-AND-RFQ.md](../phases/PHASE-13-B2B-AND-RFQ.md) |
-| **AYU-B2B-004** | Supplier RFQ Matching & Broadcast Engine | `HIGH` | AYU-B2B-003 | [PHASE-13-B2B-AND-RFQ.md](../phases/PHASE-13-B2B-AND-RFQ.md) |
-| **AYU-B2B-005** | Supplier Quotation Submission & Cost Breakdown | `CRITICAL` | AYU-B2B-004 | [PHASE-13-B2B-AND-RFQ.md](../phases/PHASE-13-B2B-AND-RFQ.md) |
-| **AYU-B2B-006** | Quotation Revision & Counter-offer Negotiation | `HIGH` | AYU-B2B-005 | [PHASE-13-B2B-AND-RFQ.md](../phases/PHASE-13-B2B-AND-RFQ.md) |
-| **AYU-B2B-007** | Multi-Supplier Quotation Comparison Matrix | `HIGH` | AYU-B2B-005 | [PHASE-13-B2B-AND-RFQ.md](../phases/PHASE-13-B2B-AND-RFQ.md) |
-| **AYU-B2B-008** | B2B Purchase Order (PO) Generation & Acceptance | `CRITICAL` | AYU-B2B-007 | [PHASE-13-B2B-AND-RFQ.md](../phases/PHASE-13-B2B-AND-RFQ.md) |
-| **AYU-B2B-009** | B2B Milestone-based Order Tracking | `HIGH` | AYU-B2B-008 | [PHASE-13-B2B-AND-RFQ.md](../phases/PHASE-13-B2B-AND-RFQ.md) |
-| **AYU-ORD-001** | Order Checkout & Creation Engine | `CRITICAL` | AYU-MKT-005, AYU-PROD-009 | [PHASE-14-ORDERS-AND-PAYMENTS.md](../phases/PHASE-14-ORDERS-AND-PAYMENTS.md) |
-| **AYU-ORD-002** | Order Lifecycle State Machine | `CRITICAL` | AYU-ORD-001 | [PHASE-14-ORDERS-AND-PAYMENTS.md](../phases/PHASE-14-ORDERS-AND-PAYMENTS.md) |
-| **AYU-ORD-003** | Pricing Calculation, Taxes & Discount Pipeline | `CRITICAL` | AYU-ORD-001 | [PHASE-14-ORDERS-AND-PAYMENTS.md](../phases/PHASE-14-ORDERS-AND-PAYMENTS.md) |
-| **AYU-ORD-004** | Payment Transaction Ledger & Gateway Adapter | `CRITICAL` | AYU-ORD-001 | [PHASE-14-ORDERS-AND-PAYMENTS.md](../phases/PHASE-14-ORDERS-AND-PAYMENTS.md) |
-| **AYU-ORD-005** | Webhook Ingestion & Payment Verification | `CRITICAL` | AYU-ORD-004 | [PHASE-14-ORDERS-AND-PAYMENTS.md](../phases/PHASE-14-ORDERS-AND-PAYMENTS.md) |
-| **AYU-ORD-006** | Refund & Credit Note Management | `HIGH` | AYU-ORD-004, AYU-ORD-005 | [PHASE-14-ORDERS-AND-PAYMENTS.md](../phases/PHASE-14-ORDERS-AND-PAYMENTS.md) |
-| **AYU-ORD-007** | Stock Allocation, Reservation & De-allocation | `CRITICAL` | AYU-ORD-001, AYU-PROD-009 | [PHASE-14-ORDERS-AND-PAYMENTS.md](../phases/PHASE-14-ORDERS-AND-PAYMENTS.md) |
-| **AYU-ORD-008** | GST Invoice Generation & PDF Engine | `HIGH` | AYU-ORD-003 | [PHASE-14-ORDERS-AND-PAYMENTS.md](../phases/PHASE-14-ORDERS-AND-PAYMENTS.md) |
-| **AYU-ORD-009** | Shipment Fulfillment Records & Dispatch Tracking | `HIGH` | AYU-ORD-002 | [PHASE-14-ORDERS-AND-PAYMENTS.md](../phases/PHASE-14-ORDERS-AND-PAYMENTS.md) |
+| **AYU-MKT-001** | Product Discovery, Faceted Filtering & Search UI | `CRITICAL` | AYU-CAT-008, AYU-FE-001 | [PHASE-12-PUBLIC-MARKETPLACE.md](../phases/PHASE-12-PUBLIC-MARKETPLACE.md) |
+| **AYU-MKT-002** | Product Detail Page (PDP) with Classical Citations & Latin Binomials | `CRITICAL` | AYU-CAT-002, AYU-CAT-003, AYU-CAT-004 | [PHASE-12-PUBLIC-MARKETPLACE.md](../phases/PHASE-12-PUBLIC-MARKETPLACE.md) |
+| **AYU-MKT-003** | Interactive 3-Way Product Comparison Matrix | `HIGH` | AYU-MKT-002, AYU-FE-008 | [PHASE-12-PUBLIC-MARKETPLACE.md](../phases/PHASE-12-PUBLIC-MARKETPLACE.md) |
+| **AYU-MKT-004** | Shopping Cart Service & 15-Minute Redis Inventory Reservation Lock | `CRITICAL` | AYU-DB-007, AYU-ARCH-009 | [PHASE-12-PUBLIC-MARKETPLACE.md](../phases/PHASE-12-PUBLIC-MARKETPLACE.md) |
+| **AYU-MKT-005** | Wishlist & Saved Items Management | `MEDIUM` | AYU-MKT-002 | [PHASE-12-PUBLIC-MARKETPLACE.md](../phases/PHASE-12-PUBLIC-MARKETPLACE.md) |
+| **AYU-MKT-006** | Checkout Flow & Pincode Serviceability Check | `CRITICAL` | AYU-MKT-004, AYU-ORD-001 | [PHASE-12-PUBLIC-MARKETPLACE.md](../phases/PHASE-12-PUBLIC-MARKETPLACE.md) |
+| **AYU-MKT-007** | 5-Stage Order Tracking UI & Notifications | `CRITICAL` | AYU-ORD-001, AYU-FE-001 | [PHASE-12-PUBLIC-MARKETPLACE.md](../phases/PHASE-12-PUBLIC-MARKETPLACE.md) |
+| **AYU-MKT-008** | Verified Customer Reviews & Magic Remedies Statutory Filter | `HIGH` | AYU-MKT-002, AYU-ORD-001 | [PHASE-12-PUBLIC-MARKETPLACE.md](../phases/PHASE-12-PUBLIC-MARKETPLACE.md) |
+| **AYU-MKT-009** | Marketplace E2E User Journey Testing Suite | `HIGH` | AYU-MKT-001, AYU-MKT-007 | [PHASE-12-PUBLIC-MARKETPLACE.md](../phases/PHASE-12-PUBLIC-MARKETPLACE.md) |
+| **AYU-B2B-001** | Wholesale Catalog Gating & Verification Check | `CRITICAL` | AYU-VRF-004, AYU-BE-001 | [PHASE-13-B2B-AND-RFQ.md](../phases/PHASE-13-B2B-AND-RFQ.md) |
+| **AYU-B2B-002** | Tiered Wholesale Pricing & 5x MOQ 8% Volume Discount Engine | `CRITICAL` | AYU-B2B-001, AYU-CAT-002 | [PHASE-13-B2B-AND-RFQ.md](../phases/PHASE-13-B2B-AND-RFQ.md) |
+| **AYU-B2B-003** | Multi-Item RFQ Builder (st.quote) Tray & Tender Submission | `CRITICAL` | AYU-B2B-002, AYU-FE-008 | [PHASE-13-B2B-AND-RFQ.md](../phases/PHASE-13-B2B-AND-RFQ.md) |
+| **AYU-B2B-004** | RFQ Broadcast & Targeted Supplier Routing Service | `HIGH` | AYU-B2B-003, AYU-BE-009 | [PHASE-13-B2B-AND-RFQ.md](../phases/PHASE-13-B2B-AND-RFQ.md) |
+| **AYU-B2B-005** | Manufacturer Bidding & Quotation Submission Desk UI | `CRITICAL` | AYU-B2B-004, AYU-FE-002 | [PHASE-13-B2B-AND-RFQ.md](../phases/PHASE-13-B2B-AND-RFQ.md) |
+| **AYU-B2B-006** | Side-by-Side Supplier Quotation Comparison Matrix | `HIGH` | AYU-B2B-005 | [PHASE-13-B2B-AND-RFQ.md](../phases/PHASE-13-B2B-AND-RFQ.md) |
+| **AYU-B2B-007** | Purchase Order (PO) Generation & Digital Acceptance | `HIGH` | AYU-B2B-006 | [PHASE-13-B2B-AND-RFQ.md](../phases/PHASE-13-B2B-AND-RFQ.md) |
+| **AYU-B2B-008** | B2B Production & Dispatch Milestones Tracking | `HIGH` | AYU-B2B-007 | [PHASE-13-B2B-AND-RFQ.md](../phases/PHASE-13-B2B-AND-RFQ.md) |
+| **AYU-B2B-009** | B2B Wholesale & RFQ E2E Integration Testing Suite | `HIGH` | AYU-B2B-001, AYU-B2B-007 | [PHASE-13-B2B-AND-RFQ.md](../phases/PHASE-13-B2B-AND-RFQ.md) |
+| **AYU-ORD-001** | Order State Machine & Fulfillment Lifecycle Service | `CRITICAL` | AYU-DB-007, AYU-BE-001 | [PHASE-14-ORDERS-AND-PAYMENTS.md](../phases/PHASE-14-ORDERS-AND-PAYMENTS.md) |
+| **AYU-ORD-002** | Razorpay Payment Gateway Integration & Signature Verification | `CRITICAL` | AYU-ORD-001 | [PHASE-14-ORDERS-AND-PAYMENTS.md](../phases/PHASE-14-ORDERS-AND-PAYMENTS.md) |
+| **AYU-ORD-003** | Payment Webhook Failure & BullMQ Cron Reconciliation | `CRITICAL` | AYU-ORD-002, AYU-BE-008 | [PHASE-14-ORDERS-AND-PAYMENTS.md](../phases/PHASE-14-ORDERS-AND-PAYMENTS.md) |
+| **AYU-ORD-004** | Escrow Holding & Milestone Release Engine | `HIGH` | AYU-ORD-002, AYU-B2B-008 | [PHASE-14-ORDERS-AND-PAYMENTS.md](../phases/PHASE-14-ORDERS-AND-PAYMENTS.md) |
+| **AYU-ORD-005** | Seller Payout Calculation & T+3 Settlement Engine | `HIGH` | AYU-ORD-001, AYU-BE-008 | [PHASE-14-ORDERS-AND-PAYMENTS.md](../phases/PHASE-14-ORDERS-AND-PAYMENTS.md) |
+| **AYU-ORD-006** | Automated GST Invoicing & Tax Breakdown Engine | `HIGH` | AYU-ORD-001 | [PHASE-14-ORDERS-AND-PAYMENTS.md](../phases/PHASE-14-ORDERS-AND-PAYMENTS.md) |
+| **AYU-ORD-007** | Returns, Refunds & Cancellation Service | `HIGH` | AYU-ORD-001, AYU-ORD-002 | [PHASE-14-ORDERS-AND-PAYMENTS.md](../phases/PHASE-14-ORDERS-AND-PAYMENTS.md) |
+| **AYU-ORD-008** | Shipping & Logistics Courier Integration (Shiprocket / Delhivery) | `HIGH` | AYU-ORD-001 | [PHASE-14-ORDERS-AND-PAYMENTS.md](../phases/PHASE-14-ORDERS-AND-PAYMENTS.md) |
+| **AYU-ORD-009** | Order & Commerce E2E Integration Testing Suite | `HIGH` | AYU-ORD-001, AYU-ORD-008 | [PHASE-14-ORDERS-AND-PAYMENTS.md](../phases/PHASE-14-ORDERS-AND-PAYMENTS.md) |
 
 ---
 
@@ -70,26 +61,18 @@ This backlog organizes all **181 tasks** across business domains for sprint plan
 
 | Task ID | Title | Priority | Dependencies | Document |
 |---|---|---|---|---|
-| **AYU-RBAC-001** | Granular Permission Registry & Dynamic Evaluation | `CRITICAL` | AYU-ROLE-004, AYU-AUTH-008 | [PHASE-08-RBAC-AND-VERIFICATION.md](../phases/PHASE-08-RBAC-AND-VERIFICATION.md) |
-| **AYU-RBAC-002** | Authentication & Organization Guards | `CRITICAL` | AYU-RBAC-001, AYU-API-010 | [PHASE-08-RBAC-AND-VERIFICATION.md](../phases/PHASE-08-RBAC-AND-VERIFICATION.md) |
-| **AYU-RBAC-003** | Resource Ownership Verification Engine | `CRITICAL` | AYU-RBAC-002, AYU-ROLE-006 | [PHASE-08-RBAC-AND-VERIFICATION.md](../phases/PHASE-08-RBAC-AND-VERIFICATION.md) |
-| **AYU-RBAC-004** | Manufacturer Onboarding & Verification Submission | `CRITICAL` | AYU-AUTH-007, AYU-RBAC-002 | [PHASE-08-RBAC-AND-VERIFICATION.md](../phases/PHASE-08-RBAC-AND-VERIFICATION.md) |
-| **AYU-RBAC-005** | Brand Owner Onboarding & Verification Submission | `HIGH` | AYU-AUTH-007 | [PHASE-08-RBAC-AND-VERIFICATION.md](../phases/PHASE-08-RBAC-AND-VERIFICATION.md) |
-| **AYU-RBAC-006** | Distributor Onboarding & Verification Submission | `HIGH` | AYU-AUTH-007 | [PHASE-08-RBAC-AND-VERIFICATION.md](../phases/PHASE-08-RBAC-AND-VERIFICATION.md) |
-| **AYU-RBAC-007** | Admin Verification Review, Approval & Badging Desk | `CRITICAL` | AYU-RBAC-004, AYU-RBAC-005, AYU-RBAC-006, AYU-FE-006 | [PHASE-08-RBAC-AND-VERIFICATION.md](../phases/PHASE-08-RBAC-AND-VERIFICATION.md) |
-| **AYU-RBAC-008** | Document Resubmission & Verification Audit History | `HIGH` | AYU-RBAC-007 | [PHASE-08-RBAC-AND-VERIFICATION.md](../phases/PHASE-08-RBAC-AND-VERIFICATION.md) |
-| **AYU-ADM-001** | Executive Analytics & Operational Metrics Dashboard | `CRITICAL` | AYU-FE-002, AYU-ORD-001, AYU-REG-006 | [PHASE-15-ADMIN-OPERATIONS.md](../phases/PHASE-15-ADMIN-OPERATIONS.md) |
-| **AYU-ADM-002** | Comprehensive User Management Console | `HIGH` | AYU-ADM-001, AYU-AUTH-008 | [PHASE-15-ADMIN-OPERATIONS.md](../phases/PHASE-15-ADMIN-OPERATIONS.md) |
-| **AYU-ADM-003** | Organization & Tenant Governance Console | `HIGH` | AYU-ADM-002 | [PHASE-15-ADMIN-OPERATIONS.md](../phases/PHASE-15-ADMIN-OPERATIONS.md) |
-| **AYU-ADM-004** | Manufacturer & Distributor Verification Review Desk | `CRITICAL` | AYU-RBAC-007 | [PHASE-15-ADMIN-OPERATIONS.md](../phases/PHASE-15-ADMIN-OPERATIONS.md) |
-| **AYU-ADM-005** | Product Moderation & Compliance Approval Desk | `CRITICAL` | AYU-PROD-007 | [PHASE-15-ADMIN-OPERATIONS.md](../phases/PHASE-15-ADMIN-OPERATIONS.md) |
-| **AYU-ADM-006** | Regulatory Service & Case Administration Desk | `HIGH` | AYU-REG-006 | [PHASE-15-ADMIN-OPERATIONS.md](../phases/PHASE-15-ADMIN-OPERATIONS.md) |
-| **AYU-ADM-007** | Consultant Roster & Workload Reallocation Desk | `MEDIUM` | AYU-ADM-006 | [PHASE-15-ADMIN-OPERATIONS.md](../phases/PHASE-15-ADMIN-OPERATIONS.md) |
-| **AYU-ADM-008** | Platform Order & Transaction Oversight Desk | `HIGH` | AYU-ORD-002, AYU-ORD-004 | [PHASE-15-ADMIN-OPERATIONS.md](../phases/PHASE-15-ADMIN-OPERATIONS.md) |
-| **AYU-ADM-009** | Platform CMS & Content Publishing Console | `MEDIUM` | AYU-ADM-001 | [PHASE-15-ADMIN-OPERATIONS.md](../phases/PHASE-15-ADMIN-OPERATIONS.md) |
-| **AYU-ADM-010** | Customer Support Helpdesk & Ticket Management | `MEDIUM` | AYU-ADM-001 | [PHASE-15-ADMIN-OPERATIONS.md](../phases/PHASE-15-ADMIN-OPERATIONS.md) |
-| **AYU-ADM-011** | Centralized Audit Log & Activity Trail Viewer | `CRITICAL` | AYU-DB-007, AYU-ADM-001 | [PHASE-15-ADMIN-OPERATIONS.md](../phases/PHASE-15-ADMIN-OPERATIONS.md) |
-| **AYU-ADM-012** | System Configuration & Feature Flag Management | `HIGH` | AYU-ADM-001 | [PHASE-15-ADMIN-OPERATIONS.md](../phases/PHASE-15-ADMIN-OPERATIONS.md) |
+| **AYU-ADM-001** | Admin Executive KPI Dashboard & Operations Metrics | `CRITICAL` | AYU-FE-002, AYU-BE-001 | [PHASE-15-ADMIN-OPERATIONS.md](../phases/PHASE-15-ADMIN-OPERATIONS.md) |
+| **AYU-ADM-002** | User & Organization Management Console UI | `CRITICAL` | AYU-AUTH-007, AYU-FE-002 | [PHASE-15-ADMIN-OPERATIONS.md](../phases/PHASE-15-ADMIN-OPERATIONS.md) |
+| **AYU-ADM-003** | Platform Fee Configuration & Commission Rate Management | `HIGH` | AYU-ORD-005, AYU-FE-002 | [PHASE-15-ADMIN-OPERATIONS.md](../phases/PHASE-15-ADMIN-OPERATIONS.md) |
+| **AYU-ADM-004** | Regulatory Case Oversight & Consultant Workload Management UI | `CRITICAL` | AYU-REG-005, AYU-REG-006 | [PHASE-15-ADMIN-OPERATIONS.md](../phases/PHASE-15-ADMIN-OPERATIONS.md) |
+| **AYU-ADM-005** | Product Moderation & Compliance Desk UI | `CRITICAL` | AYU-CAT-003, AYU-CAT-006 | [PHASE-15-ADMIN-OPERATIONS.md](../phases/PHASE-15-ADMIN-OPERATIONS.md) |
+| **AYU-ADM-006** | Seller Verification Queue & Entity Review Desk UI | `CRITICAL` | AYU-VRF-004, AYU-VRF-006 | [PHASE-15-ADMIN-OPERATIONS.md](../phases/PHASE-15-ADMIN-OPERATIONS.md) |
+| **AYU-ADM-007** | Order Dispute Arbitration & Mediation Workflow | `HIGH` | AYU-ORD-007 | [PHASE-15-ADMIN-OPERATIONS.md](../phases/PHASE-15-ADMIN-OPERATIONS.md) |
+| **AYU-ADM-008** | Financial Ledger & Payout Approval Desk | `HIGH` | AYU-ORD-005 | [PHASE-15-ADMIN-OPERATIONS.md](../phases/PHASE-15-ADMIN-OPERATIONS.md) |
+| **AYU-ADM-009** | CMS, Knowledge Base & Classical Pharmacopeia Management | `MEDIUM` | AYU-FE-002 | [PHASE-15-ADMIN-OPERATIONS.md](../phases/PHASE-15-ADMIN-OPERATIONS.md) |
+| **AYU-ADM-010** | Immutable Audit Log Explorer UI | `HIGH` | AYU-BE-010, AYU-FE-002 | [PHASE-15-ADMIN-OPERATIONS.md](../phases/PHASE-15-ADMIN-OPERATIONS.md) |
+| **AYU-ADM-011** | System Health, Queues & Error Monitoring UI | `MEDIUM` | AYU-BE-008, AYU-ARCH-012 | [PHASE-15-ADMIN-OPERATIONS.md](../phases/PHASE-15-ADMIN-OPERATIONS.md) |
+| **AYU-ADM-012** | Admin Operations E2E Test Suite | `HIGH` | AYU-ADM-001, AYU-ADM-010 | [PHASE-15-ADMIN-OPERATIONS.md](../phases/PHASE-15-ADMIN-OPERATIONS.md) |
 
 ---
 
@@ -137,76 +120,65 @@ This backlog organizes all **181 tasks** across business domains for sprint plan
 | **AYU-ARCH-006** | NestJS Modular Backend Architecture | `CRITICAL` | AYU-ARCH-002 | [PHASE-03-SYSTEM-ARCHITECTURE.md](../phases/PHASE-03-SYSTEM-ARCHITECTURE.md) |
 | **AYU-ARCH-007** | Authentication & Identity Architecture | `CRITICAL` | AYU-ARCH-001, AYU-ROLE-007 | [PHASE-03-SYSTEM-ARCHITECTURE.md](../phases/PHASE-03-SYSTEM-ARCHITECTURE.md) |
 | **AYU-ARCH-008** | Authorization & Policy Enforcement Architecture | `CRITICAL` | AYU-ARCH-007, AYU-ROLE-004 | [PHASE-03-SYSTEM-ARCHITECTURE.md](../phases/PHASE-03-SYSTEM-ARCHITECTURE.md) |
-| **AYU-ARCH-009** | Multi-Tenant Data Isolation Strategy | `CRITICAL` | AYU-ARCH-008, AYU-ROLE-006 | [PHASE-03-SYSTEM-ARCHITECTURE.md](../phases/PHASE-03-SYSTEM-ARCHITECTURE.md) |
-| **AYU-ARCH-010** | Shared Monorepo Packages Architecture | `HIGH` | AYU-ARCH-001 | [PHASE-03-SYSTEM-ARCHITECTURE.md](../phases/PHASE-03-SYSTEM-ARCHITECTURE.md) |
-| **AYU-ARCH-011** | Centralized Error Handling & Logging Architecture | `HIGH` | AYU-ARCH-006 | [PHASE-03-SYSTEM-ARCHITECTURE.md](../phases/PHASE-03-SYSTEM-ARCHITECTURE.md) |
-| **AYU-ARCH-012** | Database Transaction Management Strategy | `HIGH` | AYU-ARCH-002, AYU-ARCH-009 | [PHASE-03-SYSTEM-ARCHITECTURE.md](../phases/PHASE-03-SYSTEM-ARCHITECTURE.md) |
+| **AYU-ARCH-009** | Data Storage & Caching Architecture | `CRITICAL` | AYU-ARCH-006 | [PHASE-03-SYSTEM-ARCHITECTURE.md](../phases/PHASE-03-SYSTEM-ARCHITECTURE.md) |
+| **AYU-ARCH-010** | Event-Driven Architecture & Message Queues | `HIGH` | AYU-ARCH-009 | [PHASE-03-SYSTEM-ARCHITECTURE.md](../phases/PHASE-03-SYSTEM-ARCHITECTURE.md) |
+| **AYU-ARCH-011** | File Storage & Media Processing Architecture | `HIGH` | AYU-ARCH-006 | [PHASE-03-SYSTEM-ARCHITECTURE.md](../phases/PHASE-03-SYSTEM-ARCHITECTURE.md) |
+| **AYU-ARCH-012** | Observability, Telemetry & Audit Architecture | `HIGH` | AYU-ARCH-006 | [PHASE-03-SYSTEM-ARCHITECTURE.md](../phases/PHASE-03-SYSTEM-ARCHITECTURE.md) |
 | **AYU-DB-001** | Domain Entity Identification & Data Dictionary | `CRITICAL` | AYU-REQ-004, AYU-ARCH-001 | [PHASE-04-DATABASE-DESIGN.md](../phases/PHASE-04-DATABASE-DESIGN.md) |
 | **AYU-DB-002** | Conceptual & Logical Entity-Relationship Diagram (ERD) | `CRITICAL` | AYU-DB-001 | [PHASE-04-DATABASE-DESIGN.md](../phases/PHASE-04-DATABASE-DESIGN.md) |
-| **AYU-DB-003** | Primary Keys, Foreign Keys & Referential Integrity | `HIGH` | AYU-DB-002 | [PHASE-04-DATABASE-DESIGN.md](../phases/PHASE-04-DATABASE-DESIGN.md) |
-| **AYU-DB-004** | Performance Indexing & Query Optimization Strategy | `HIGH` | AYU-DB-002 | [PHASE-04-DATABASE-DESIGN.md](../phases/PHASE-04-DATABASE-DESIGN.md) |
-| **AYU-DB-005** | Enum Registry & Value Constraint Types | `HIGH` | AYU-DB-001 | [PHASE-04-DATABASE-DESIGN.md](../phases/PHASE-04-DATABASE-DESIGN.md) |
-| **AYU-DB-006** | Database Normalization & Data Integrity Rules | `MEDIUM` | AYU-DB-002 | [PHASE-04-DATABASE-DESIGN.md](../phases/PHASE-04-DATABASE-DESIGN.md) |
-| **AYU-DB-007** | Soft-Deletion & Temporal Audit Trail Strategy | `HIGH` | AYU-DB-001 | [PHASE-04-DATABASE-DESIGN.md](../phases/PHASE-04-DATABASE-DESIGN.md) |
-| **AYU-DB-008** | Transaction Isolation & Concurrency Control | `HIGH` | AYU-ARCH-012 | [PHASE-04-DATABASE-DESIGN.md](../phases/PHASE-04-DATABASE-DESIGN.md) |
-| **AYU-DB-009** | Comprehensive Prisma Schema Implementation | `CRITICAL` | AYU-DB-001, AYU-DB-002, AYU-DB-003, AYU-DB-004, AYU-DB-005 | [PHASE-04-DATABASE-DESIGN.md](../phases/PHASE-04-DATABASE-DESIGN.md) |
-| **AYU-DB-010** | Migration Pipeline & Verification Strategy | `HIGH` | AYU-DB-009 | [PHASE-04-DATABASE-DESIGN.md](../phases/PHASE-04-DATABASE-DESIGN.md) |
-| **AYU-DB-011** | Database Seeding & Mock Factory Architecture | `HIGH` | AYU-DB-010 | [PHASE-04-DATABASE-DESIGN.md](../phases/PHASE-04-DATABASE-DESIGN.md) |
-| **AYU-API-001** | Backend Module Boundaries & Dependency Graph | `CRITICAL` | AYU-ARCH-002, AYU-ARCH-006 | [PHASE-05-BACKEND-AND-API-ARCHITECTURE.md](../phases/PHASE-05-BACKEND-AND-API-ARCHITECTURE.md) |
-| **AYU-API-002** | Controller & Service Engineering Standards | `HIGH` | AYU-API-001 | [PHASE-05-BACKEND-AND-API-ARCHITECTURE.md](../phases/PHASE-05-BACKEND-AND-API-ARCHITECTURE.md) |
-| **AYU-API-003** | DTO Validation Pipeline & Class-Validator Standards | `HIGH` | AYU-API-002 | [PHASE-05-BACKEND-AND-API-ARCHITECTURE.md](../phases/PHASE-05-BACKEND-AND-API-ARCHITECTURE.md) |
-| **AYU-API-004** | Repository & Prisma Data Access Conventions | `HIGH` | AYU-DB-009 | [PHASE-05-BACKEND-AND-API-ARCHITECTURE.md](../phases/PHASE-05-BACKEND-AND-API-ARCHITECTURE.md) |
-| **AYU-API-005** | RESTful URI Conventions & Versioning Strategy | `HIGH` | AYU-API-001 | [PHASE-05-BACKEND-AND-API-ARCHITECTURE.md](../phases/PHASE-05-BACKEND-AND-API-ARCHITECTURE.md) |
-| **AYU-API-006** | Standard Request, Response & Pagination Envelopes | `CRITICAL` | AYU-API-002 | [PHASE-05-BACKEND-AND-API-ARCHITECTURE.md](../phases/PHASE-05-BACKEND-AND-API-ARCHITECTURE.md) |
-| **AYU-API-007** | Query Filtering, Searching & Multi-Sort Conventions | `MEDIUM` | AYU-API-006 | [PHASE-05-BACKEND-AND-API-ARCHITECTURE.md](../phases/PHASE-05-BACKEND-AND-API-ARCHITECTURE.md) |
-| **AYU-API-008** | Global Exception Filter & HTTP Status Mappings | `CRITICAL` | AYU-API-002 | [PHASE-05-BACKEND-AND-API-ARCHITECTURE.md](../phases/PHASE-05-BACKEND-AND-API-ARCHITECTURE.md) |
-| **AYU-API-009** | API Authentication & JWT Extraction Pipeline | `CRITICAL` | AYU-ARCH-007 | [PHASE-05-BACKEND-AND-API-ARCHITECTURE.md](../phases/PHASE-05-BACKEND-AND-API-ARCHITECTURE.md) |
-| **AYU-API-010** | API Authorization Guards & Policy Decorators | `CRITICAL` | AYU-API-009, AYU-ROLE-005 | [PHASE-05-BACKEND-AND-API-ARCHITECTURE.md](../phases/PHASE-05-BACKEND-AND-API-ARCHITECTURE.md) |
-| **AYU-API-011** | OpenAPI 3.0 / Swagger Documentation Standards | `HIGH` | AYU-API-002, AYU-API-006 | [PHASE-05-BACKEND-AND-API-ARCHITECTURE.md](../phases/PHASE-05-BACKEND-AND-API-ARCHITECTURE.md) |
-| **AYU-FE-001** | Public Web Route Hierarchy & App Router Layouts | `CRITICAL` | AYU-ARCH-004 | [PHASE-06-FRONTEND-ARCHITECTURE.md](../phases/PHASE-06-FRONTEND-ARCHITECTURE.md) |
-| **AYU-FE-002** | Admin Dashboard Route Hierarchy & App Router Layouts | `CRITICAL` | AYU-ARCH-005 | [PHASE-06-FRONTEND-ARCHITECTURE.md](../phases/PHASE-06-FRONTEND-ARCHITECTURE.md) |
-| **AYU-FE-003** | Feature-Based Component Organization Standards | `HIGH` | AYU-FE-001, AYU-FE-002 | [PHASE-06-FRONTEND-ARCHITECTURE.md](../phases/PHASE-06-FRONTEND-ARCHITECTURE.md) |
-| **AYU-FE-004** | Tailwind CSS 4 Design Tokens & Color Palettes | `HIGH` | AYU-ARCH-004 | [PHASE-06-FRONTEND-ARCHITECTURE.md](../phases/PHASE-06-FRONTEND-ARCHITECTURE.md) |
-| **AYU-FE-005** | Form Infrastructure & Zod Validation Engine | `HIGH` | AYU-FE-004 | [PHASE-06-FRONTEND-ARCHITECTURE.md](../phases/PHASE-06-FRONTEND-ARCHITECTURE.md) |
-| **AYU-FE-006** | Reusable Data Table & Filter System | `HIGH` | AYU-FE-004 | [PHASE-06-FRONTEND-ARCHITECTURE.md](../phases/PHASE-06-FRONTEND-ARCHITECTURE.md) |
-| **AYU-FE-007** | Modal, Dialog & Slide-Over Drawer Infrastructure | `MEDIUM` | AYU-FE-004 | [PHASE-06-FRONTEND-ARCHITECTURE.md](../phases/PHASE-06-FRONTEND-ARCHITECTURE.md) |
-| **AYU-FE-008** | API Client, React Query & Server State Management | `CRITICAL` | AYU-API-006, AYU-ARCH-007 | [PHASE-06-FRONTEND-ARCHITECTURE.md](../phases/PHASE-06-FRONTEND-ARCHITECTURE.md) |
-| **AYU-FE-009** | UI Feedback, Loading Skeletons & Error Boundaries | `HIGH` | AYU-FE-004 | [PHASE-06-FRONTEND-ARCHITECTURE.md](../phases/PHASE-06-FRONTEND-ARCHITECTURE.md) |
-| **AYU-FE-010** | Shared UI Component Library in @ayursetu/ui | `HIGH` | AYU-FE-004 | [PHASE-06-FRONTEND-ARCHITECTURE.md](../phases/PHASE-06-FRONTEND-ARCHITECTURE.md) |
-| **AYU-FE-011** | Responsive Design, Mobile Optimization & Accessibility | `MEDIUM` | AYU-FE-010 | [PHASE-06-FRONTEND-ARCHITECTURE.md](../phases/PHASE-06-FRONTEND-ARCHITECTURE.md) |
-| **AYU-AUTH-001** | User Registration & Account Creation | `CRITICAL` | AYU-DB-009, AYU-ARCH-007, AYU-FE-005 | [PHASE-07-AUTH-AND-ORGANIZATIONS.md](../phases/PHASE-07-AUTH-AND-ORGANIZATIONS.md) |
-| **AYU-AUTH-002** | Local User Authentication & Login Pipeline | `CRITICAL` | AYU-AUTH-001 | [PHASE-07-AUTH-AND-ORGANIZATIONS.md](../phases/PHASE-07-AUTH-AND-ORGANIZATIONS.md) |
-| **AYU-AUTH-003** | User Logout & Session Revocation | `HIGH` | AYU-AUTH-002 | [PHASE-07-AUTH-AND-ORGANIZATIONS.md](../phases/PHASE-07-AUTH-AND-ORGANIZATIONS.md) |
-| **AYU-AUTH-004** | JWT Access & Refresh Token Management | `CRITICAL` | AYU-AUTH-002 | [PHASE-07-AUTH-AND-ORGANIZATIONS.md](../phases/PHASE-07-AUTH-AND-ORGANIZATIONS.md) |
-| **AYU-AUTH-005** | Google OAuth 2.0 & Account Linking | `HIGH` | AYU-AUTH-002 | [PHASE-07-AUTH-AND-ORGANIZATIONS.md](../phases/PHASE-07-AUTH-AND-ORGANIZATIONS.md) |
-| **AYU-AUTH-006** | Email Verification & Password Recovery | `HIGH` | AYU-AUTH-001 | [PHASE-07-AUTH-AND-ORGANIZATIONS.md](../phases/PHASE-07-AUTH-AND-ORGANIZATIONS.md) |
-| **AYU-AUTH-007** | Organization Creation & Profile Setup | `CRITICAL` | AYU-AUTH-001, AYU-DB-009 | [PHASE-07-AUTH-AND-ORGANIZATIONS.md](../phases/PHASE-07-AUTH-AND-ORGANIZATIONS.md) |
-| **AYU-AUTH-008** | Organization Memberships & Role Assignment | `HIGH` | AYU-AUTH-007 | [PHASE-07-AUTH-AND-ORGANIZATIONS.md](../phases/PHASE-07-AUTH-AND-ORGANIZATIONS.md) |
-| **AYU-AUTH-009** | Organization Member Invitations & Acceptance Flow | `HIGH` | AYU-AUTH-008 | [PHASE-07-AUTH-AND-ORGANIZATIONS.md](../phases/PHASE-07-AUTH-AND-ORGANIZATIONS.md) |
-| **AYU-AUTH-010** | Multi-Tenant Organization Context Switching | `CRITICAL` | AYU-AUTH-008, AYU-FE-008 | [PHASE-07-AUTH-AND-ORGANIZATIONS.md](../phases/PHASE-07-AUTH-AND-ORGANIZATIONS.md) |
-| **AYU-DOC-001** | Secure Document Upload Pipeline & Type Validation | `CRITICAL` | AYU-DB-009, AYU-AUTH-002 | [PHASE-10-DOCUMENT-MANAGEMENT.md](../phases/PHASE-10-DOCUMENT-MANAGEMENT.md) |
-| **AYU-DOC-002** | Document Metadata, Tagging & Categorization | `HIGH` | AYU-DOC-001 | [PHASE-10-DOCUMENT-MANAGEMENT.md](../phases/PHASE-10-DOCUMENT-MANAGEMENT.md) |
-| **AYU-DOC-003** | Multi-Tenant Document Ownership & Isolation | `CRITICAL` | AYU-DOC-002, AYU-RBAC-003 | [PHASE-10-DOCUMENT-MANAGEMENT.md](../phases/PHASE-10-DOCUMENT-MANAGEMENT.md) |
-| **AYU-DOC-004** | Document Access Control & Pre-signed URL Security | `HIGH` | AYU-DOC-003 | [PHASE-10-DOCUMENT-MANAGEMENT.md](../phases/PHASE-10-DOCUMENT-MANAGEMENT.md) |
-| **AYU-DOC-005** | Document Verification & Compliance Review Actions | `HIGH` | AYU-DOC-002, AYU-RBAC-007 | [PHASE-10-DOCUMENT-MANAGEMENT.md](../phases/PHASE-10-DOCUMENT-MANAGEMENT.md) |
-| **AYU-DOC-006** | Document Versioning & Change Audit Log | `HIGH` | AYU-DOC-005 | [PHASE-10-DOCUMENT-MANAGEMENT.md](../phases/PHASE-10-DOCUMENT-MANAGEMENT.md) |
-| **AYU-DOC-007** | In-App Document Preview & Annotation Viewer | `MEDIUM` | AYU-DOC-004 | [PHASE-10-DOCUMENT-MANAGEMENT.md](../phases/PHASE-10-DOCUMENT-MANAGEMENT.md) |
-| **AYU-DOC-008** | Expiry Tracking, Automated Renewal Alerts & Reminders | `HIGH` | AYU-DOC-002 | [PHASE-10-DOCUMENT-MANAGEMENT.md](../phases/PHASE-10-DOCUMENT-MANAGEMENT.md) |
-| **AYU-TST-001** | Backend Unit & Service Mocking Test Suite | `CRITICAL` | AYU-ORD-001, AYU-REG-006, AYU-AUTH-001 | [PHASE-16-TESTING-AND-HARDENING.md](../phases/PHASE-16-TESTING-AND-HARDENING.md) |
-| **AYU-TST-002** | Controller & API Integration Test Suite | `CRITICAL` | AYU-TST-001, AYU-API-008 | [PHASE-16-TESTING-AND-HARDENING.md](../phases/PHASE-16-TESTING-AND-HARDENING.md) |
-| **AYU-TST-003** | Database Migration & Integrity Regression Tests | `HIGH` | AYU-DB-010 | [PHASE-16-TESTING-AND-HARDENING.md](../phases/PHASE-16-TESTING-AND-HARDENING.md) |
-| **AYU-TST-004** | Frontend Unit & Component Test Suite | `HIGH` | AYU-FE-010, AYU-AUTH-001 | [PHASE-16-TESTING-AND-HARDENING.md](../phases/PHASE-16-TESTING-AND-HARDENING.md) |
-| **AYU-TST-005** | End-to-End API Integration & Contract Validation | `CRITICAL` | AYU-TST-002, AYU-FE-008 | [PHASE-16-TESTING-AND-HARDENING.md](../phases/PHASE-16-TESTING-AND-HARDENING.md) |
-| **AYU-TST-006** | Role-Based Access Control & Security Pentest Suite | `CRITICAL` | AYU-RBAC-002, AYU-RBAC-003 | [PHASE-16-TESTING-AND-HARDENING.md](../phases/PHASE-16-TESTING-AND-HARDENING.md) |
-| **AYU-TST-007** | Webhook Idempotency & Concurrency Stress Testing | `HIGH` | AYU-ORD-005, AYU-ORD-007 | [PHASE-16-TESTING-AND-HARDENING.md](../phases/PHASE-16-TESTING-AND-HARDENING.md) |
-| **AYU-TST-008** | Frontend Accessibility (WCAG 2.1 AA) & SEO Audit | `MEDIUM` | AYU-MKT-009, AYU-FE-011 | [PHASE-16-TESTING-AND-HARDENING.md](../phases/PHASE-16-TESTING-AND-HARDENING.md) |
-| **AYU-TST-009** | Cross-Browser & Mobile Viewport Compatibility Audit | `MEDIUM` | AYU-TST-008 | [PHASE-16-TESTING-AND-HARDENING.md](../phases/PHASE-16-TESTING-AND-HARDENING.md) |
-| **AYU-DEP-001** | Monorepo Production Build & Bundle Optimization | `CRITICAL` | AYU-TST-001, AYU-TST-005 | [PHASE-17-DEPLOYMENT-PREPARATION.md](../phases/PHASE-17-DEPLOYMENT-PREPARATION.md) |
-| **AYU-DEP-002** | Environment Configuration & Secret Management Review | `CRITICAL` | AYU-DEP-001 | [PHASE-17-DEPLOYMENT-PREPARATION.md](../phases/PHASE-17-DEPLOYMENT-PREPARATION.md) |
-| **AYU-DEP-003** | PostgreSQL Migration Runbook & Rollback Strategy | `CRITICAL` | AYU-DB-010 | [PHASE-17-DEPLOYMENT-PREPARATION.md](../phases/PHASE-17-DEPLOYMENT-PREPARATION.md) |
-| **AYU-DEP-004** | Reverse Proxy & Nginx Routing Configuration | `HIGH` | AYU-DEP-001 | [PHASE-17-DEPLOYMENT-PREPARATION.md](../phases/PHASE-17-DEPLOYMENT-PREPARATION.md) |
-| **AYU-DEP-005** | HTTPS / TLS Certificate & Security Header Setup | `HIGH` | AYU-DEP-004 | [PHASE-17-DEPLOYMENT-PREPARATION.md](../phases/PHASE-17-DEPLOYMENT-PREPARATION.md) |
-| **AYU-DEP-006** | Structured Logging & Error Capture Configuration | `HIGH` | AYU-DEP-001 | [PHASE-17-DEPLOYMENT-PREPARATION.md](../phases/PHASE-17-DEPLOYMENT-PREPARATION.md) |
-| **AYU-DEP-007** | Database Backup, Snapshot & Recovery Runbook | `CRITICAL` | AYU-DEP-003 | [PHASE-17-DEPLOYMENT-PREPARATION.md](../phases/PHASE-17-DEPLOYMENT-PREPARATION.md) |
-| **AYU-DEP-008** | Health Checks & Production Monitoring Setup | `CRITICAL` | AYU-DEP-001 | [PHASE-17-DEPLOYMENT-PREPARATION.md](../phases/PHASE-17-DEPLOYMENT-PREPARATION.md) |
-| **AYU-DEP-009** | Production Smoke Test Plan & Release Sign-Off Checklist | `CRITICAL` | AYU-DEP-001, AYU-DEP-008 | [PHASE-17-DEPLOYMENT-PREPARATION.md](../phases/PHASE-17-DEPLOYMENT-PREPARATION.md) |
+| **AYU-DB-003** | Identity, Authentication & Tenancy Prisma Models | `CRITICAL` | AYU-DB-002 | [PHASE-04-DATABASE-DESIGN.md](../phases/PHASE-04-DATABASE-DESIGN.md) |
+| **AYU-DB-004** | Regulatory Consultancy & Document Vault Prisma Models | `CRITICAL` | AYU-DB-003 | [PHASE-04-DATABASE-DESIGN.md](../phases/PHASE-04-DATABASE-DESIGN.md) |
+| **AYU-DB-005** | Product Catalogue, Formulation & Inventory Prisma Models | `CRITICAL` | AYU-DB-003 | [PHASE-04-DATABASE-DESIGN.md](../phases/PHASE-04-DATABASE-DESIGN.md) |
+| **AYU-DB-006** | B2B Wholesale Pricing, RFQ & Procurement Prisma Models | `CRITICAL` | AYU-DB-005 | [PHASE-04-DATABASE-DESIGN.md](../phases/PHASE-04-DATABASE-DESIGN.md) |
+| **AYU-DB-007** | Orders, Commerce, Escrow & Payment Prisma Models | `CRITICAL` | AYU-DB-005, AYU-DB-006 | [PHASE-04-DATABASE-DESIGN.md](../phases/PHASE-04-DATABASE-DESIGN.md) |
+| **AYU-DB-008** | Database Constraints, Check Enums & Referential Integrity | `HIGH` | AYU-DB-007 | [PHASE-04-DATABASE-DESIGN.md](../phases/PHASE-04-DATABASE-DESIGN.md) |
+| **AYU-DB-009** | High-Performance Indexes & Full-Text Search | `HIGH` | AYU-DB-008 | [PHASE-04-DATABASE-DESIGN.md](../phases/PHASE-04-DATABASE-DESIGN.md) |
+| **AYU-DB-010** | Comprehensive Database Seeding Engine | `HIGH` | AYU-DB-009 | [PHASE-04-DATABASE-DESIGN.md](../phases/PHASE-04-DATABASE-DESIGN.md) |
+| **AYU-DB-011** | Prisma Migrations & CI/CD Pipeline Integration | `HIGH` | AYU-DB-010 | [PHASE-04-DATABASE-DESIGN.md](../phases/PHASE-04-DATABASE-DESIGN.md) |
+| **AYU-FE-001** | Next.js 16 Web Application Setup & Layout Structure | `CRITICAL` | AYU-ARCH-004 | [PHASE-06-FRONTEND-ARCHITECTURE.md](../phases/PHASE-06-FRONTEND-ARCHITECTURE.md) |
+| **AYU-FE-002** | Next.js 16 Admin Dashboard Setup & Navigation | `CRITICAL` | AYU-ARCH-005 | [PHASE-06-FRONTEND-ARCHITECTURE.md](../phases/PHASE-06-FRONTEND-ARCHITECTURE.md) |
+| **AYU-FE-003** | Tailwind CSS 4 Design Tokens & Authentic Ayurvedic Theme | `CRITICAL` | AYU-FE-001, AYU-FE-002 | [PHASE-06-FRONTEND-ARCHITECTURE.md](../phases/PHASE-06-FRONTEND-ARCHITECTURE.md) |
+| **AYU-FE-004** | shadcn/ui Component Library Setup & Custom Primitives | `HIGH` | AYU-FE-003 | [PHASE-06-FRONTEND-ARCHITECTURE.md](../phases/PHASE-06-FRONTEND-ARCHITECTURE.md) |
+| **AYU-FE-005** | Shared UI Package (@ayursetu/ui) Architecture | `HIGH` | AYU-FE-004 | [PHASE-06-FRONTEND-ARCHITECTURE.md](../phases/PHASE-06-FRONTEND-ARCHITECTURE.md) |
+| **AYU-FE-006** | Centralized API Client & Axios Interceptor Pipeline | `CRITICAL` | AYU-BE-004, AYU-FE-001 | [PHASE-06-FRONTEND-ARCHITECTURE.md](../phases/PHASE-06-FRONTEND-ARCHITECTURE.md) |
+| **AYU-FE-007** | TanStack Query Data Fetching & Caching Strategy | `HIGH` | AYU-FE-006 | [PHASE-06-FRONTEND-ARCHITECTURE.md](../phases/PHASE-06-FRONTEND-ARCHITECTURE.md) |
+| **AYU-FE-008** | Client State Management Architecture (Zustand Stores) | `HIGH` | AYU-FE-001 | [PHASE-06-FRONTEND-ARCHITECTURE.md](../phases/PHASE-06-FRONTEND-ARCHITECTURE.md) |
+| **AYU-FE-009** | Form Handling & Zod Validation Pattern | `HIGH` | AYU-FE-004 | [PHASE-06-FRONTEND-ARCHITECTURE.md](../phases/PHASE-06-FRONTEND-ARCHITECTURE.md) |
+| **AYU-FE-010** | Responsive Design, Breakpoints & Accessibility (a11y) | `HIGH` | AYU-FE-003, AYU-FE-004 | [PHASE-06-FRONTEND-ARCHITECTURE.md](../phases/PHASE-06-FRONTEND-ARCHITECTURE.md) |
+| **AYU-FE-011** | Error Boundaries, Loading States & Skeleton Screens | `MEDIUM` | AYU-FE-001, AYU-FE-002 | [PHASE-06-FRONTEND-ARCHITECTURE.md](../phases/PHASE-06-FRONTEND-ARCHITECTURE.md) |
+| **AYU-AUTH-001** | User Registration & Password Hashing Service | `CRITICAL` | AYU-DB-003, AYU-BE-001 | [PHASE-07-AUTH-AND-ORGANIZATIONS.md](../phases/PHASE-07-AUTH-AND-ORGANIZATIONS.md) |
+| **AYU-AUTH-002** | Local Authentication & Dual-Token JWT Issuance | `CRITICAL` | AYU-AUTH-001 | [PHASE-07-AUTH-AND-ORGANIZATIONS.md](../phases/PHASE-07-AUTH-AND-ORGANIZATIONS.md) |
+| **AYU-AUTH-003** | SMS/Email OTP Verification Service | `CRITICAL` | AYU-AUTH-001, AYU-BE-009 | [PHASE-07-AUTH-AND-ORGANIZATIONS.md](../phases/PHASE-07-AUTH-AND-ORGANIZATIONS.md) |
+| **AYU-AUTH-004** | Google OAuth 2.0 Social Login & Account Linking | `HIGH` | AYU-AUTH-002 | [PHASE-07-AUTH-AND-ORGANIZATIONS.md](../phases/PHASE-07-AUTH-AND-ORGANIZATIONS.md) |
+| **AYU-AUTH-005** | Silent Token Refresh & Family-Based Revocation | `CRITICAL` | AYU-AUTH-002 | [PHASE-07-AUTH-AND-ORGANIZATIONS.md](../phases/PHASE-07-AUTH-AND-ORGANIZATIONS.md) |
+| **AYU-AUTH-006** | Password Reset & Account Recovery Flow | `HIGH` | AYU-AUTH-001, AYU-BE-009 | [PHASE-07-AUTH-AND-ORGANIZATIONS.md](../phases/PHASE-07-AUTH-AND-ORGANIZATIONS.md) |
+| **AYU-AUTH-007** | Multi-Tenant Organization Management Service | `CRITICAL` | AYU-DB-003, AYU-AUTH-002 | [PHASE-07-AUTH-AND-ORGANIZATIONS.md](../phases/PHASE-07-AUTH-AND-ORGANIZATIONS.md) |
+| **AYU-AUTH-008** | Organization Member Invitation & Onboarding | `HIGH` | AYU-AUTH-007 | [PHASE-07-AUTH-AND-ORGANIZATIONS.md](../phases/PHASE-07-AUTH-AND-ORGANIZATIONS.md) |
+| **AYU-AUTH-009** | Frontend Authentication State & Route Guards | `CRITICAL` | AYU-FE-008, AYU-AUTH-002 | [PHASE-07-AUTH-AND-ORGANIZATIONS.md](../phases/PHASE-07-AUTH-AND-ORGANIZATIONS.md) |
+| **AYU-AUTH-010** | Auth & Tenancy Integration Testing Suite | `HIGH` | AYU-AUTH-009 | [PHASE-07-AUTH-AND-ORGANIZATIONS.md](../phases/PHASE-07-AUTH-AND-ORGANIZATIONS.md) |
+| **AYU-DOC-001** | Document Vault Model & Metadata Schema | `CRITICAL` | AYU-DB-004, AYU-BE-001 | [PHASE-10-DOCUMENT-MANAGEMENT.md](../phases/PHASE-10-DOCUMENT-MANAGEMENT.md) |
+| **AYU-DOC-002** | S3/R2 Presigned Upload & Download Engine | `CRITICAL` | AYU-BE-007, AYU-DOC-001 | [PHASE-10-DOCUMENT-MANAGEMENT.md](../phases/PHASE-10-DOCUMENT-MANAGEMENT.md) |
+| **AYU-DOC-003** | Document Versioning & Audit History | `HIGH` | AYU-DOC-001 | [PHASE-10-DOCUMENT-MANAGEMENT.md](../phases/PHASE-10-DOCUMENT-MANAGEMENT.md) |
+| **AYU-DOC-004** | In-Browser Secure PDF Previewer | `HIGH` | AYU-FE-004, AYU-DOC-002 | [PHASE-10-DOCUMENT-MANAGEMENT.md](../phases/PHASE-10-DOCUMENT-MANAGEMENT.md) |
+| **AYU-DOC-005** | Deficiency Annotation & Rejection Workflow | `HIGH` | AYU-DOC-003, AYU-BE-009 | [PHASE-10-DOCUMENT-MANAGEMENT.md](../phases/PHASE-10-DOCUMENT-MANAGEMENT.md) |
+| **AYU-DOC-006** | Client Document Vault UI | `HIGH` | AYU-FE-001, AYU-DOC-002 | [PHASE-10-DOCUMENT-MANAGEMENT.md](../phases/PHASE-10-DOCUMENT-MANAGEMENT.md) |
+| **AYU-DOC-007** | Admin Document Audit Desk UI | `HIGH` | AYU-FE-002, AYU-DOC-004 | [PHASE-10-DOCUMENT-MANAGEMENT.md](../phases/PHASE-10-DOCUMENT-MANAGEMENT.md) |
+| **AYU-DOC-008** | Document Vault Security & Encryption Hardening | `HIGH` | AYU-DOC-002 | [PHASE-10-DOCUMENT-MANAGEMENT.md](../phases/PHASE-10-DOCUMENT-MANAGEMENT.md) |
+| **AYU-TST-001** | NestJS Unit & RBAC Guard Test Suite | `CRITICAL` | AYU-VRF-001, AYU-BE-001 | [PHASE-16-TESTING-AND-HARDENING.md](../phases/PHASE-16-TESTING-AND-HARDENING.md) |
+| **AYU-TST-002** | Multi-Tenant API Supertest Integration Suite | `CRITICAL` | AYU-TST-001, AYU-DB-003 | [PHASE-16-TESTING-AND-HARDENING.md](../phases/PHASE-16-TESTING-AND-HARDENING.md) |
+| **AYU-TST-003** | Playwright Multi-Persona Browser Journey Suite | `CRITICAL` | AYU-FE-001, AYU-FE-002 | [PHASE-16-TESTING-AND-HARDENING.md](../phases/PHASE-16-TESTING-AND-HARDENING.md) |
+| **AYU-TST-004** | High-Concurrency Load Testing (k6 / Artillery) | `HIGH` | AYU-MKT-004, AYU-ORD-001 | [PHASE-16-TESTING-AND-HARDENING.md](../phases/PHASE-16-TESTING-AND-HARDENING.md) |
+| **AYU-TST-005** | Security Hardening, OWASP Top 10 & DPDPA Penetration Test | `CRITICAL` | AYU-ARCH-007, AYU-BE-005 | [PHASE-16-TESTING-AND-HARDENING.md](../phases/PHASE-16-TESTING-AND-HARDENING.md) |
+| **AYU-TST-006** | Cross-Browser & Device Responsiveness Testing | `MEDIUM` | AYU-FE-010 | [PHASE-16-TESTING-AND-HARDENING.md](../phases/PHASE-16-TESTING-AND-HARDENING.md) |
+| **AYU-TST-007** | Database Failover & Connection Pool Stress Testing | `HIGH` | AYU-DB-008, AYU-BE-003 | [PHASE-16-TESTING-AND-HARDENING.md](../phases/PHASE-16-TESTING-AND-HARDENING.md) |
+| **AYU-TST-008** | Chaos Engineering & Dropped Webhook Recovery Verification | `HIGH` | AYU-ORD-003, AYU-BE-008 | [PHASE-16-TESTING-AND-HARDENING.md](../phases/PHASE-16-TESTING-AND-HARDENING.md) |
+| **AYU-TST-009** | Production Readiness Sign-Off Matrix | `CRITICAL` | AYU-TST-001, AYU-TST-005 | [PHASE-16-TESTING-AND-HARDENING.md](../phases/PHASE-16-TESTING-AND-HARDENING.md) |
+| **AYU-DEP-001** | Production Multi-Stage Dockerfile Builds (Web, Admin, API) | `CRITICAL` | AYU-TST-009 | [PHASE-17-DEPLOYMENT-PREPARATION.md](../phases/PHASE-17-DEPLOYMENT-PREPARATION.md) |
+| **AYU-DEP-002** | Docker Compose Production Orchestration & Nginx Reverse Proxy | `CRITICAL` | AYU-DEP-001 | [PHASE-17-DEPLOYMENT-PREPARATION.md](../phases/PHASE-17-DEPLOYMENT-PREPARATION.md) |
+| **AYU-DEP-003** | Automated Database Migration & Production Seeding | `CRITICAL` | AYU-DEP-002, AYU-DB-011 | [PHASE-17-DEPLOYMENT-PREPARATION.md](../phases/PHASE-17-DEPLOYMENT-PREPARATION.md) |
+| **AYU-DEP-004** | SSL/TLS Certificate Provisioning & Security Headers | `HIGH` | AYU-DEP-002 | [PHASE-17-DEPLOYMENT-PREPARATION.md](../phases/PHASE-17-DEPLOYMENT-PREPARATION.md) |
+| **AYU-DEP-005** | Prometheus Metrics, Health Checks & Sentry Error Tracking | `HIGH` | AYU-DEP-002, AYU-ARCH-012 | [PHASE-17-DEPLOYMENT-PREPARATION.md](../phases/PHASE-17-DEPLOYMENT-PREPARATION.md) |
+| **AYU-DEP-006** | Automated PostgreSQL Backup & Disaster Recovery Runbook | `HIGH` | AYU-DEP-002 | [PHASE-17-DEPLOYMENT-PREPARATION.md](../phases/PHASE-17-DEPLOYMENT-PREPARATION.md) |
+| **AYU-DEP-007** | CI/CD GitHub Actions Build, Test & Lint Pipeline | `HIGH` | AYU-DEP-001 | [PHASE-17-DEPLOYMENT-PREPARATION.md](../phases/PHASE-17-DEPLOYMENT-PREPARATION.md) |
+| **AYU-DEP-008** | Operational Runbooks & Incident Response Playbook | `HIGH` | AYU-DEP-002, AYU-DEP-006 | [PHASE-17-DEPLOYMENT-PREPARATION.md](../phases/PHASE-17-DEPLOYMENT-PREPARATION.md) |
+| **AYU-DEP-009** | Final Acceptance Handover & Architecture Sign-Off | `CRITICAL` | AYU-DEP-001, AYU-DEP-008 | [PHASE-17-DEPLOYMENT-PREPARATION.md](../phases/PHASE-17-DEPLOYMENT-PREPARATION.md) |

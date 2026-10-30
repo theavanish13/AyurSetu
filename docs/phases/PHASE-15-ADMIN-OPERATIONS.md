@@ -2,29 +2,28 @@
 
 **Phase Number:** 15  
 **Status:** BACKLOG  
-**Focus Areas:** ADMIN, OPERATIONS, GOVERNANCE  
+**Focus Areas:** BACKEND, FRONTEND, INTEGRATION, TESTING  
 
 ---
 
 ## 1. Phase Overview & Objectives
 
-This phase addresses critical commerce, operational administration, quality verification, and technical readiness required for the AyurSetu platform.
+This phase implements the internal administrative back-office console (`apps/admin`). It provides platform executives, compliance officers, and operations managers with system oversight: KPI dashboards, user & tenant management, commission fee configuration, regulatory case balancing, product moderation, dispute arbitration, financial settlement approvals, CMS pharmacopeia management, and immutable forensic audit logs.
 
 ---
 
 ## 2. Parallel Development Strategy
 
-* **Full-Stack Execution:** Backend services, database state machines, and frontend admin/web interfaces are constructed in parallel.
-* **Continuous Testing:** Every task mandates automated unit, integration, and security test coverage.
-* **Release Readiness:** Operations and DevOps tasks ensure that the built platform can be packaged, configured, and deployed cleanly.
+* **Admin APIs First:** Administrative queries, bulk operations, and audit log exploration endpoints are codified before building UI tables.
+* **Component Workstreams:** Moderation queues, case oversight desks, and analytics widgets are developed in parallel.
 
 ---
 
 ## 3. Tasks & Subtasks Breakdown
 
-### AYU-ADM-001 – Executive Analytics & Operational Metrics Dashboard
+### AYU-ADM-001 – Admin Executive KPI Dashboard & Operations Metrics
 
-**Description:** Build executive administrative dashboard in apps/admin aggregating platform GMV, active users, pending verifications, and regulatory cases.
+**Description:** Build the primary executive dashboard in apps/admin displaying real-time platform KPIs, volume charts, SLA countdowns, and alerts.
 
 **Priority:** CRITICAL
 
@@ -32,354 +31,331 @@ This phase addresses critical commerce, operational administration, quality veri
 
 **Dependencies:**
 * AYU-FE-002
-* AYU-ORD-001
+* AYU-BE-001
+
+**Subtasks:**
+
+| ID | Subtask | Area |
+|---|---|---|
+| AYU-ADM-001-01 | Implement GET /admin/analytics/overview aggregating GMV, active cases, pending verifications, and SLA breaches | BACKEND |
+| AYU-ADM-001-02 | Build StatCards widget row (Gross Merchandise Value, Active Regulatory Cases, Verified Sellers, Monthly Growth) | FRONTEND |
+| AYU-ADM-001-03 | Implement revenue and order volume trend charts using Recharts | FRONTEND |
+| AYU-ADM-001-04 | Build UrgentAlertsPanel highlighting cases with <24h SLA remaining and stalled verification submissions | FRONTEND |
+| AYU-ADM-001-05 | Implement auto-refresh toggle polling analytics data every 60 seconds | FRONTEND |
+| AYU-ADM-001-06 | Write Playwright tests verifying dashboard loading and metric card rendering | TESTING |
+
+**Acceptance Criteria:**
+* Executive dashboard renders real-time platform metrics and volume trends
+* Urgent SLA alerts clearly surfaced to prevent operational delays
+
+**Deliverables:**
+* Admin dashboard in apps/admin/src/features/dashboard/
+
+---
+### AYU-ADM-002 – User & Organization Management Console UI
+
+**Description:** Build the user and tenant management directory allowing administrators to inspect profiles, memberships, statuses, and permissions.
+
+**Priority:** CRITICAL
+
+**Status:** BACKLOG
+
+**Dependencies:**
+* AYU-AUTH-007
+* AYU-FE-002
+
+**Subtasks:**
+
+| ID | Subtask | Area |
+|---|---|---|
+| AYU-ADM-002-01 | Implement UsersDataTable with search, role filter, status badge (ACTIVE/SUSPENDED), and pagination | FRONTEND |
+| AYU-ADM-002-02 | Implement OrganizationsDataTable displaying legal name, constitution, PAN, GSTIN, and verification level | FRONTEND |
+| AYU-ADM-002-03 | Build UserDetailDrawer allowing admin to suspend/reactivate account and inspect active tenant memberships | FRONTEND |
+| AYU-ADM-002-04 | Build OrganizationDetailDrawer displaying linked members, uploaded documents, and active product listings | FRONTEND |
+| AYU-ADM-002-05 | Implement administrative status override action requiring mandatory justification memo | BACKEND |
+| AYU-ADM-002-06 | Write Playwright tests verifying user search, filtering, and suspension action | TESTING |
+
+**Acceptance Criteria:**
+* Administrators can search, filter, and inspect all users and organizations
+* Status modifications enforce mandatory justification notes and record audit logs
+
+**Deliverables:**
+* User/Org console in apps/admin/src/features/users/ and apps/admin/src/features/organizations/
+
+---
+### AYU-ADM-003 – Platform Fee Configuration & Commission Rate Management
+
+**Description:** Implement settings management allowing platform heads to configure B2C retail commissions, B2B wholesale rates, and service fees.
+
+**Priority:** HIGH
+
+**Status:** BACKLOG
+
+**Dependencies:**
+* AYU-ORD-005
+* AYU-FE-002
+
+**Subtasks:**
+
+| ID | Subtask | Area |
+|---|---|---|
+| AYU-ADM-003-01 | Implement PlatformConfigService storing commission percentages, payment gateway fees, and GST tax slabs | BACKEND |
+| AYU-ADM-003-02 | Build FeeSettingsPage in apps/admin allowing modification of B2C commission (default 8%) and B2B rate (default 3.5%) | FRONTEND |
+| AYU-ADM-003-03 | Support category-specific commission overrides (e.g. 5% for Bulk Raw Botanicals; 10% for Ayurvedic Cosmetics) | BACKEND |
+| AYU-ADM-003-04 | Implement fee change audit log capturing previous vs updated rates and effective timestamp | BACKEND |
+| AYU-ADM-003-05 | Write tests validating that fee updates apply to subsequent transactions without affecting existing orders | TESTING |
+
+**Acceptance Criteria:**
+* Platform commissions and category overrides configurable from admin UI
+* Rate changes applied seamlessly to future transactions
+
+**Deliverables:**
+* Settings module in apps/admin/src/features/settings/
+
+---
+### AYU-ADM-004 – Regulatory Case Oversight & Consultant Workload Management UI
+
+**Description:** Build the centralized operations desk for monitoring active consultancy cases, redistributing caseloads, and handling escalations.
+
+**Priority:** CRITICAL
+
+**Status:** BACKLOG
+
+**Dependencies:**
+* AYU-REG-005
 * AYU-REG-006
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-ADM-001-01 | Implement AdminDashboardService aggregating platform KPIs with time-series queries | BACKEND |
-| AYU-ADM-001-02 | Build MetricStatCards (GMV, Active Sellers, Pending Audits, Active Cases) in apps/admin | FRONTEND |
-| AYU-ADM-001-03 | Build SalesAndCaseTrendsChart with date-range filters | FRONTEND |
-| AYU-ADM-001-04 | Connect dashboard widgets to API and verify responsive grid layout | INTEGRATION |
-| AYU-ADM-001-05 | Write tests for dashboard metric calculation queries | TESTING |
-
-
-**Acceptance Criteria:**
-* Dashboard displays real-time operational metrics
-* Date range selector updates charts seamlessly
-
-**Deliverables:**
-* Admin analytics API
-* Metric cards and trend charts in apps/admin
-* Tests
-
----
-### AYU-ADM-002 – Comprehensive User Management Console
-
-**Description:** Build user administration desk in apps/admin for listing, filtering, inspecting user profiles, assigning platform roles, and suspending accounts.
-
-**Priority:** HIGH
-
-**Status:** BACKLOG
-
-**Dependencies:**
-* AYU-ADM-001
-* AYU-AUTH-008
-
-**Subtasks:**
-
-| ID | Subtask | Area |
-|---|---|---|
-| AYU-ADM-002-01 | Implement AdminUsersController endpoints (listUsers, getUserDetails, updateRole, suspendUser) | BACKEND |
-| AYU-ADM-002-02 | Build UsersDataTable with role filters, status toggles, and search bar in apps/admin | FRONTEND |
-| AYU-ADM-002-03 | Build UserProfileDetailDrawer with login history and assigned permissions | FRONTEND |
-| AYU-ADM-002-04 | Connect user management console to API and test account suspension | INTEGRATION |
-| AYU-ADM-002-05 | Write tests verifying super admin cannot be suspended or demoted | TESTING |
-
+| AYU-ADM-004-01 | Implement CaseMasterQueue table with status filters across all 10 stages, SLA filters, and search | FRONTEND |
+| AYU-ADM-004-02 | Build ConsultantWorkloadCard grid showing active case counts per consultant against the 25-case threshold | FRONTEND |
+| AYU-ADM-004-03 | Implement BulkReassignModal allowing transfer of cases from departing or overloaded consultants | FRONTEND |
+| AYU-ADM-004-04 | Provide manual stage advance override button with mandatory admin sign-off | FRONTEND |
+| AYU-ADM-004-05 | Display statutory query countdown timers with red alerts for queries expiring within 48 hours | FRONTEND |
+| AYU-ADM-004-06 | Write Playwright tests verifying case reassignment and SLA filter operations | TESTING |
 
 **Acceptance Criteria:**
-* Admins can search users by email, phone, or name
-* Suspended users are blocked on next request
+* Operations heads have complete visibility into consultant workloads and SLA deadlines
+* Cases can be reassigned with zero loss of client history or files
 
 **Deliverables:**
-* User administration API
-* Users table & profile drawer in apps/admin
-* Safety test suite
+* Case oversight in apps/admin/src/features/regulatory/CaseOversight.tsx
 
 ---
-### AYU-ADM-003 – Organization & Tenant Governance Console
+### AYU-ADM-005 – Product Moderation & Compliance Desk UI
 
-**Description:** Build organization management desk in apps/admin for inspecting tenant profiles, members, linked licenses, and audit trails.
-
-**Priority:** HIGH
-
-**Status:** BACKLOG
-
-**Dependencies:**
-* AYU-ADM-002
-
-**Subtasks:**
-
-| ID | Subtask | Area |
-|---|---|---|
-| AYU-ADM-003-01 | Implement AdminOrganizationsController endpoints (listOrgs, getOrgDetails, updateOrgStatus) | BACKEND |
-| AYU-ADM-003-02 | Build OrganizationsDataTable with tenant type and status filters in apps/admin | FRONTEND |
-| AYU-ADM-003-03 | Build OrganizationGovernanceView displaying linked products, cases, and staff | FRONTEND |
-| AYU-ADM-003-04 | Connect governance views to API and test tenant suspension | INTEGRATION |
-| AYU-ADM-003-05 | Write unit tests for organization status modification and member lockouts | TESTING |
-
-
-**Acceptance Criteria:**
-* Displays complete organization profile with verification status
-* Suspension revokes member access
-
-**Deliverables:**
-* Tenant governance API
-* Organizations console in apps/admin
-* Tests
-
----
-### AYU-ADM-004 – Manufacturer & Distributor Verification Review Desk
-
-**Description:** Integrate verification review desk in apps/admin for verification officers to vet licenses, GMP certificates, and issue badges.
+**Description:** Build the comprehensive compliance inspection desk for auditing SKU formulations, Latin binomials, and Schedule E1 flags.
 
 **Priority:** CRITICAL
 
 **Status:** BACKLOG
 
 **Dependencies:**
-* AYU-RBAC-007
+* AYU-CAT-003
+* AYU-CAT-006
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-ADM-004-01 | Build VerificationQueueDesk with pending count badges and SLA priority sort in apps/admin | FRONTEND |
-| AYU-ADM-004-02 | Build VerificationInspectionModal with document side-by-side view and approval buttons | FRONTEND |
-| AYU-ADM-004-03 | Connect desk to verification APIs and test audit log generation | INTEGRATION |
-| AYU-ADM-004-04 | Write integration tests verifying review action transitions organization status | TESTING |
-
+| AYU-ADM-005-01 | Implement ProductModerationQueue displaying unapproved submissions ordered by submission date | FRONTEND |
+| AYU-ADM-005-02 | Display ScheduleE1Flag banner prominently highlighting restricted botanical or mineral ingredients | FRONTEND |
+| AYU-ADM-005-03 | Implement split-screen formulation review comparing submitted ingredients to Pharmacopeia standards | FRONTEND |
+| AYU-ADM-005-04 | Build label artwork zoom viewer checking mandatory Rule 161 font sizes and warning text | FRONTEND |
+| AYU-ADM-005-05 | Implement Approve & Reject action dialogs with pre-formatted statutory rejection memo templates | FRONTEND |
+| AYU-ADM-005-06 | Write Playwright tests verifying moderation desk inspection and decision actions | TESTING |
 
 **Acceptance Criteria:**
-* Verification officers can inspect and approve/reject submissions with one click
-* Logged in audit trail
+* Compliance officers can inspect ingredients, Schedule E1 flags, and label artwork side-by-side
+* Decisions enforce Level 4 verification clearance
 
 **Deliverables:**
-* Verification queue desk UI
-* Document inspection modal
-* Audit tests
+* Moderation desk in apps/admin/src/features/moderation/
 
 ---
-### AYU-ADM-005 – Product Moderation & Compliance Approval Desk
+### AYU-ADM-006 – Seller Verification Queue & Entity Review Desk UI
 
-**Description:** Integrate catalog moderation desk in apps/admin for vetting product ingredients, claims, and packaging artwork before publishing.
+**Description:** Build the administrative review queue for evaluating manufacturer and distributor onboarding dossiers (Level 1-3).
 
 **Priority:** CRITICAL
 
 **Status:** BACKLOG
 
 **Dependencies:**
-* AYU-PROD-007
+* AYU-VRF-004
+* AYU-VRF-006
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-ADM-005-01 | Build ProductModerationQueue with category filters and Schedule E1 flags in apps/admin | FRONTEND |
-| AYU-ADM-005-02 | Build ProductInspectionDrawer displaying formulation attributes and label artworks | FRONTEND |
-| AYU-ADM-005-03 | Connect moderation desk to API and verify status updates | INTEGRATION |
-| AYU-ADM-005-04 | Write tests verifying approved products appear in marketplace search index | TESTING |
-
+| AYU-ADM-006-01 | Implement SellerVerificationQueue displaying pending organizations sorted by SLA | FRONTEND |
+| AYU-ADM-006-02 | Display NSDL PAN and GSTIN automated validation status badges (Match Confirmed / Discrepancy) | FRONTEND |
+| AYU-ADM-006-03 | Display side-by-side Form 25D manufacturing licence PDF viewer with premise address verification | FRONTEND |
+| AYU-ADM-006-04 | Implement GrantVerifiedBadge modal updating organization status to VERIFIED and level to 3 | FRONTEND |
+| AYU-ADM-006-05 | Implement DeficiencyNotice modal allowing selection of deficient items (e.g. "Illegible license copy") | FRONTEND |
+| AYU-ADM-006-06 | Write Playwright tests verifying seller verification approval and deficiency workflows | TESTING |
 
 **Acceptance Criteria:**
-* Flagged Schedule E1 products highlighted in queue
-* Moderators can reject with specific reason tags
+* Verification desk provides side-by-side entity inspection tools
+* Approvals award the Verified Seller Badge; rejections dispatch deficiency memos
 
 **Deliverables:**
-* Moderation queue UI
-* Product inspection drawer
-* Moderation integration tests
+* Verification queue in apps/admin/src/features/verifications/
 
 ---
-### AYU-ADM-006 – Regulatory Service & Case Administration Desk
+### AYU-ADM-007 – Order Dispute Arbitration & Mediation Workflow
 
-**Description:** Build regulatory administration desk in apps/admin for managing cases, monitoring consultant workloads, and issuing quotations.
+**Description:** Implement the dispute resolution workspace for mediating returns, transit damages, and non-delivery escalations.
 
 **Priority:** HIGH
 
 **Status:** BACKLOG
 
 **Dependencies:**
-* AYU-REG-006
+* AYU-ORD-007
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-ADM-006-01 | Build CaseOversightDataTable with case status filters, client name, and assigned consultant in apps/admin | FRONTEND |
-| AYU-ADM-006-02 | Build AdminCaseActionModal allowing status overrides and administrative remarks | FRONTEND |
-| AYU-ADM-006-03 | Connect case administration desk to API and verify case list loading | INTEGRATION |
-| AYU-ADM-006-04 | Write tests for administrative case reassignment | TESTING |
-
-
-**Acceptance Criteria:**
-* Admins can view and reassign any regulatory case across the platform
-* All overrides logged
-
-**Deliverables:**
-* Case administration desk UI
-* Admin case action modal
-* Tests
-
----
-### AYU-ADM-007 – Consultant Roster & Workload Reallocation Desk
-
-**Description:** Build consultant directory in apps/admin detailing active case counts, specialties (Licensing, GMP, Export), and satisfaction ratings.
-
-**Priority:** MEDIUM
-
-**Status:** BACKLOG
-
-**Dependencies:**
-* AYU-ADM-006
-
-**Subtasks:**
-
-| ID | Subtask | Area |
-|---|---|---|
-| AYU-ADM-007-01 | Build ConsultantRosterTable with active caseload indicators in apps/admin | FRONTEND |
-| AYU-ADM-007-02 | Build WorkloadReallocationModal for transferring stalled cases to another consultant | FRONTEND |
-| AYU-ADM-007-03 | Connect roster to API and test case transfers | INTEGRATION |
-| AYU-ADM-007-04 | Write tests verifying transferred consultant loses access while new consultant gains access | TESTING |
-
+| AYU-ADM-007-01 | Implement DisputeQueue displaying active disputes between buyers and sellers with SLA timers | FRONTEND |
+| AYU-ADM-007-02 | Display buyer damage photos alongside seller packing video proofs | FRONTEND |
+| AYU-ADM-007-03 | Implement arbitration action: "Force Refund Buyer", "Release Funds to Seller", "Split Liability" | BACKEND |
+| AYU-ADM-007-04 | Execute Razorpay refund or escrow release immediately upon arbitration decision | BACKEND |
+| AYU-ADM-007-05 | Write tests validating dispute arbitration outcomes and financial ledger balance | TESTING |
 
 **Acceptance Criteria:**
-* Caseload indicator prevents assigning cases to overloaded consultants
-* Transfers update access controls
+* Dispute desk allows fair mediation with evidence inspection
+* Decisions execute refunds or fund releases automatically
 
 **Deliverables:**
-* Consultant roster UI
-* Workload reallocation modal
-* Access control transfer tests
+* Dispute arbitration in apps/admin/src/features/disputes/
 
 ---
-### AYU-ADM-008 – Platform Order & Transaction Oversight Desk
+### AYU-ADM-008 – Financial Ledger & Payout Approval Desk
 
-**Description:** Build order oversight desk in apps/admin for inspecting orders, payment transactions, delivery status, and managing refunds.
+**Description:** Build the financial settlement workspace allowing finance officers to review T+3 payout batches and approve disbursements.
 
 **Priority:** HIGH
 
 **Status:** BACKLOG
 
 **Dependencies:**
-* AYU-ORD-002
-* AYU-ORD-004
+* AYU-ORD-005
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-ADM-008-01 | Build OrderOversightDataTable with status filters, buyer, seller, and date filters in apps/admin | FRONTEND |
-| AYU-ADM-008-02 | Build OrderInspectionDrawer with payment transaction details and tracking info | FRONTEND |
-| AYU-ADM-008-03 | Connect order desk to API and verify refund initiation action | INTEGRATION |
-| AYU-ADM-008-04 | Write tests verifying admin order status modification and refund logging | TESTING |
-
+| AYU-ADM-008-01 | Implement PayoutBatchTable showing pending seller disbursements, commission deductions, and GST | FRONTEND |
+| AYU-ADM-008-02 | Display seller bank account verification status (Penny-drop test confirmed) | FRONTEND |
+| AYU-ADM-008-03 | Implement ApproveBatchDisbursement button triggering bulk bank payout API execution | FRONTEND |
+| AYU-ADM-008-04 | Generate consolidated daily settlement report (CSV/PDF) for accounting records | BACKEND |
+| AYU-ADM-008-05 | Write tests verifying payout approval validation and batch generation | TESTING |
 
 **Acceptance Criteria:**
-* Admins can inspect full financial ledger for any order
-* Refunds can be initiated with reason tracking
+* Finance officers can review and authorize daily settlement payouts
+* Bank payout batches generated with exact commission and tax deductions
 
 **Deliverables:**
-* Order oversight desk UI
-* Order inspection drawer
-* Refund audit tests
+* Finance desk in apps/admin/src/features/finance/
 
 ---
-### AYU-ADM-009 – Platform CMS & Content Publishing Console
+### AYU-ADM-009 – CMS, Knowledge Base & Classical Pharmacopeia Management
 
-**Description:** Implement content management desk in apps/admin for publishing regulatory guide articles, blog posts, and FAQs.
+**Description:** Implement content management for classical Ayurvedic pharmacopeia references, statutory notices, FAQs, and articles.
 
 **Priority:** MEDIUM
 
 **Status:** BACKLOG
 
 **Dependencies:**
-* AYU-ADM-001
+* AYU-FE-002
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-ADM-009-01 | Implement CmsArticlesController and Service CRUD endpoints | BACKEND |
-| AYU-ADM-009-02 | Build CmsEditorPage with Markdown/rich-text editor, category selector, and SEO fields in apps/admin | FRONTEND |
-| AYU-ADM-009-03 | Build RegulatoryGuidesPage rendering published articles in apps/web | FRONTEND |
-| AYU-ADM-009-04 | Integrate CMS editor with API and verify public rendering | INTEGRATION |
-| AYU-ADM-009-05 | Write tests verifying draft articles are hidden from public view | TESTING |
-
+| AYU-ADM-009-01 | Implement CMSArticle editor with markdown/rich-text support, SEO meta tags, and category tagging | FRONTEND |
+| AYU-ADM-009-02 | Implement ClassicalReferenceManager allowing admin to curate Samhita citations, chapters, and slokas | FRONTEND |
+| AYU-ADM-009-03 | Implement StatutoryCircularsPublisher publishing Ministry of AYUSH notifications and legal updates | FRONTEND |
+| AYU-ADM-009-04 | Build public KnowledgeBase in apps/web displaying searchable regulatory guides and pharmacopeia terms | FRONTEND |
+| AYU-ADM-009-05 | Write tests verifying CMS content publishing and public rendering | TESTING |
 
 **Acceptance Criteria:**
-* Admins can publish and unpublish knowledge base articles
-* Public guides render formatted markdown cleanly
+* Pharmacopeia citations and statutory notices manageable from admin console
+* Public knowledge base renders published articles with SEO tags
 
 **Deliverables:**
-* CMS API module
-* CMS editor in apps/admin
-* Public knowledge base in apps/web
-* Tests
+* CMS module in apps/admin/src/features/cms/ and apps/web/src/features/knowledge/
 
 ---
-### AYU-ADM-010 – Customer Support Helpdesk & Ticket Management
+### AYU-ADM-010 – Immutable Audit Log Explorer UI
 
-**Description:** Implement internal customer support ticket system for handling client inquiries, dispute resolution, and regulatory questions.
+**Description:** Build the forensic audit trail explorer allowing security officers to filter, search, and inspect chronological system mutations.
+
+**Priority:** HIGH
+
+**Status:** BACKLOG
+
+**Dependencies:**
+* AYU-BE-010
+* AYU-FE-002
+
+**Subtasks:**
+
+| ID | Subtask | Area |
+|---|---|---|
+| AYU-ADM-010-01 | Implement AuditLogTable with filters by actorId, action, targetResource, date range, and IP address | FRONTEND |
+| AYU-ADM-010-02 | Build JsonDiffModal displaying side-by-side colorized diff (previousState vs newState) for mutated records | FRONTEND |
+| AYU-ADM-010-03 | Implement tamper-evident cryptographic hash verification ensuring audit records are unaltered | BACKEND |
+| AYU-ADM-010-04 | Provide CSV/JSON export of filtered audit logs for statutory compliance audits | FRONTEND |
+| AYU-ADM-010-05 | Write tests asserting that audit log explorer filters return accurate matching records | TESTING |
+
+**Acceptance Criteria:**
+* Security officers can explore complete forensic history with JSON diff visualization
+* Audit trail verified as tamper-evident and exportable
+
+**Deliverables:**
+* Audit explorer in apps/admin/src/features/audit/
+
+---
+### AYU-ADM-011 – System Health, Queues & Error Monitoring UI
+
+**Description:** Implement real-time monitoring of BullMQ queue depths, database connection pool metrics, and error rates.
 
 **Priority:** MEDIUM
 
 **Status:** BACKLOG
 
 **Dependencies:**
-* AYU-ADM-001
+* AYU-BE-008
+* AYU-ARCH-012
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-ADM-010-01 | Implement SupportTicketsController and Service (createTicket, reply, updateStatus) | BACKEND |
-| AYU-ADM-010-02 | Build SupportTicketDesk in apps/admin with priority sorting and assignment dropdown | FRONTEND |
-| AYU-ADM-010-03 | Build CustomerSupportModal in apps/web allowing users to file tickets | FRONTEND |
-| AYU-ADM-010-04 | Connect support workflows to API and verify status changes | INTEGRATION |
-| AYU-ADM-010-05 | Write tests for ticket creation, message threading, and resolution | TESTING |
-
-
-**Acceptance Criteria:**
-* Tickets support internal notes vs customer replies
-* Resolution records closing reason
-
-**Deliverables:**
-* Support tickets API
-* Admin support desk UI
-* Customer ticket modal
-* Tests
-
----
-### AYU-ADM-011 – Centralized Audit Log & Activity Trail Viewer
-
-**Description:** Build centralized audit log viewer in apps/admin for security officers to inspect all sensitive system actions and data diffs.
-
-**Priority:** CRITICAL
-
-**Status:** BACKLOG
-
-**Dependencies:**
-* AYU-DB-007
-* AYU-ADM-001
-
-**Subtasks:**
-
-| ID | Subtask | Area |
-|---|---|---|
-| AYU-ADM-011-01 | Implement AuditLogsController endpoint (GET /api/v1/admin/audit-logs) with multi-filter support | BACKEND |
-| AYU-ADM-011-02 | Build AuditLogViewerTable with action badges, actor IP, and timestamp in apps/admin | FRONTEND |
-| AYU-ADM-011-03 | Build DiffModal rendering JSONB changes diff (before vs after values) | FRONTEND |
-| AYU-ADM-011-04 | Connect audit viewer to API and verify export to CSV | INTEGRATION |
-| AYU-ADM-011-05 | Write tests verifying audit log records are strictly read-only and immutable | TESTING |
-
+| AYU-ADM-011-01 | Implement BullBoard dashboard integration accessible to administrators at /admin/queues | FRONTEND |
+| AYU-ADM-011-02 | Display active, waiting, completed, and failed job counts across all background workers | FRONTEND |
+| AYU-ADM-011-03 | Provide one-click "Retry Failed Job" and "Purge Dead Letter Queue" controls | FRONTEND |
+| AYU-ADM-011-04 | Display PostgreSQL active connection pool gauge and slow query log summary | FRONTEND |
+| AYU-ADM-011-05 | Test queue monitoring under simulated background job failures | TESTING |
 
 **Acceptance Criteria:**
-* Audit logs capture actor, IP, timestamp, action, and JSON diff
-* No edit/delete operations permitted
+* Real-time visibility into BullMQ queue health and worker performance
+* Failed jobs inspectable and retryable from dashboard
 
 **Deliverables:**
-* Audit log API
-* Audit log viewer in apps/admin
-* DiffModal component
-* Immutability tests
+* Health dashboard in apps/admin/src/features/health/
 
 ---
-### AYU-ADM-012 – System Configuration & Feature Flag Management
+### AYU-ADM-012 – Admin Operations E2E Test Suite
 
-**Description:** Implement administrative configuration manager for toggling features (B2B RFQ, social login) and updating platform commission fees.
+**Description:** Write comprehensive automated test suites verifying all administrative workflows, moderation actions, and governance controls.
 
 **Priority:** HIGH
 
@@ -387,24 +363,21 @@ This phase addresses critical commerce, operational administration, quality veri
 
 **Dependencies:**
 * AYU-ADM-001
+* AYU-ADM-010
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-ADM-012-01 | Implement SystemConfigController and Service with caching | BACKEND |
-| AYU-ADM-012-02 | Build PlatformSettingsPage in apps/admin with toggles and fee inputs | FRONTEND |
-| AYU-ADM-012-03 | Connect settings page to API and test live configuration reloads | INTEGRATION |
-| AYU-ADM-012-04 | Write tests verifying config changes are audit logged and cached properly | TESTING |
-
+| AYU-ADM-012-01 | Write Playwright test verifying seller verification approval and verified badge grant | TESTING |
+| AYU-ADM-012-02 | Write Playwright test verifying product moderation approval and Schedule E1 flag detection | TESTING |
+| AYU-ADM-012-03 | Write Playwright test verifying case reassignment and consultant caseload update | TESTING |
+| AYU-ADM-012-04 | Write test asserting that non-admin callers cannot access administrative endpoints (403 Forbidden) | TESTING |
+| AYU-ADM-012-05 | Achieve >85% E2E test coverage across admin operations console | TESTING |
 
 **Acceptance Criteria:**
-* Feature flags update immediately without redeploying code
-* Changes require SUPER_ADMIN role
+* All administrative operations pass automated E2E tests
+* Security boundaries strictly enforced across all back-office routes
 
 **Deliverables:**
-* Config API service
-* Settings page in apps/admin
-* Feature flag tests
-
----
+* Admin tests in apps/admin/e2e/admin.spec.ts

@@ -2,99 +2,154 @@
 
 **Phase Number:** 12  
 **Status:** BACKLOG  
-**Focus Areas:** MARKETPLACE, ECOMMERCE, PUBLIC  
+**Focus Areas:** BACKEND, FRONTEND, INTEGRATION, TESTING  
 
 ---
 
 ## 1. Phase Overview & Objectives
 
-This phase delivers key functional capabilities for AyurSetu, establishing parallel execution paths across backend services, frontend applications, API contracts, and quality verification.
+This phase implements the customer-facing B2C Marketplace experience. It delivers the 8-category faceted discovery interface, compliant Product Detail Pages (PDP), the interactive 3-way product comparison matrix, cart management with 15-minute Redis inventory locking, pincode serviceability checkout, 5-stage order tracking, and verified reviews with Magic Remedies statutory moderation.
 
 ---
 
 ## 2. Parallel Development Strategy
 
-* **API Contract Alignment:** Backend DTOs and frontend client interfaces are aligned via `@ayursetu/types` and `@ayursetu/validations`.
-* **Parallel Workstreams:**
-  * **Backend Team:** Delivers controllers, services, Prisma queries, and unit tests.
-  * **Frontend Team:** Delivers screens, forms, tables, and mock integration states.
-* **Continuous Integration:** Automated Jest tests and Playwright/Supertest integration tests ensure zero regressions upon merge.
+* **Cart & Inventory Lock First:** The Redis-backed 15-minute stock reservation service is finalized before checkout UI development.
+* **Component Workstreams:** PDP, 3-way comparison modal, and cart drawer are developed simultaneously against common product schemas.
 
 ---
 
 ## 3. Tasks & Subtasks Breakdown
 
-### AYU-MKT-001 – Marketplace Homepage & Hero Discovery
+### AYU-MKT-001 – Product Discovery, Faceted Filtering & Search UI
 
-**Description:** Implement high-conversion public marketplace homepage with hero banner, category quick links, verified manufacturer spotlights, and featured formulations.
+**Description:** Build the responsive catalogue discovery page with instant search, multi-facet filtering, and sorting in apps/web.
 
-**Priority:** HIGH
+**Priority:** CRITICAL
 
 **Status:** BACKLOG
 
 **Dependencies:**
-* AYU-PROD-008
+* AYU-CAT-008
 * AYU-FE-001
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-MKT-001-01 | Implement MarketplaceController.getFeaturedData endpoint returning banners, trending categories, top products | BACKEND |
-| AYU-MKT-001-02 | Build HeroBanner, CategoryPills, and ManufacturerSpotlight components in apps/web | FRONTEND |
-| AYU-MKT-001-03 | Build FeaturedProductsCarousel component in apps/web | FRONTEND |
-| AYU-MKT-001-04 | Integrate homepage components with API and verify fast initial load | INTEGRATION |
-| AYU-MKT-001-05 | Write component snapshot and render tests | TESTING |
-
+| AYU-MKT-001-01 | Implement ProductListingPage with responsive grid (1-col mobile, 2-col tablet, 4-col desktop) | FRONTEND |
+| AYU-MKT-001-02 | Implement FacetSidebar with category tree, brand multiselect, dosage form pills, and price range slider | FRONTEND |
+| AYU-MKT-001-03 | Implement verified seller filter toggle ("Verified AYUSH Manufacturers Only") | FRONTEND |
+| AYU-MKT-001-04 | Implement sorting dropdown (Price: Low to High, High to Low, Most Popular, Newest Classical Formulations) | FRONTEND |
+| AYU-MKT-001-05 | Implement dynamic URL query synchronization (?category=taila&sort=price_asc) with Next.js router | FRONTEND |
+| AYU-MKT-001-06 | Write Playwright tests verifying faceted filter selections and product grid updates | TESTING |
 
 **Acceptance Criteria:**
-* Homepage loads in < 1 second on mobile and desktop
-* Responsive layout renders cleanly
+* Catalogue renders with responsive grid and filters update results in sub-100ms
+* URL query parameters maintain filter state across page reloads
 
 **Deliverables:**
-* Featured marketplace API
-* Homepage React Server Components
-* Render tests
+* Discovery UI in apps/web/src/features/marketplace/pages/CataloguePage.tsx
 
 ---
-### AYU-MKT-002 – Category Navigation & Hierarchical Browsing
+### AYU-MKT-002 – Product Detail Page (PDP) with Classical Citations & Latin Binomials
 
-**Description:** Build category navigation with mega-menu dropdown, breadcrumb trails, and dedicated category landing pages.
+**Description:** Build the compliant PDP presenting rich Ayurvedic statutory disclosures, ingredient Latin names, dosage directions, and COA downloads.
+
+**Priority:** CRITICAL
+
+**Status:** BACKLOG
+
+**Dependencies:**
+* AYU-CAT-002
+* AYU-CAT-003
+* AYU-CAT-004
+
+**Subtasks:**
+
+| ID | Subtask | Area |
+|---|---|---|
+| AYU-MKT-002-01 | Implement ProductDetailPage layout with image gallery, thumbnail selector, and zoom lens | FRONTEND |
+| AYU-MKT-002-02 | Display ClassicalReferenceBanner linking to authoritative texts (Charaka, Sushruta, Sharangadhara) | FRONTEND |
+| AYU-MKT-002-03 | Display FullIngredientsTable with Sanskrit names, Latin binomials, plant parts used, and extract ratios | FRONTEND |
+| AYU-MKT-002-04 | Display ScheduleE1CautionCard prominent warning if formulation contains restricted ingredients | FRONTEND |
+| AYU-MKT-002-05 | Implement VariantSelector updating active price, SKU, packaging size, and stock availability | FRONTEND |
+| AYU-MKT-002-06 | Provide verified batch Certificate of Analysis (COA) download modal with heavy metal test metrics | FRONTEND |
+
+**Acceptance Criteria:**
+* PDP provides full statutory transparency and classical references
+* Variant switching updates price and stock instantly
+
+**Deliverables:**
+* PDP in apps/web/src/features/marketplace/pages/ProductDetailPage.tsx
+
+---
+### AYU-MKT-003 – Interactive 3-Way Product Comparison Matrix
+
+**Description:** Implement the interactive product comparison engine allowing side-by-side evaluation of up to 3 Ayurvedic products.
 
 **Priority:** HIGH
 
 **Status:** BACKLOG
 
 **Dependencies:**
-* AYU-MKT-001
-* AYU-PROD-001
+* AYU-MKT-002
+* AYU-FE-008
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-MKT-002-01 | Build MegaMenu navigation component displaying AYUSH categories in apps/web header | FRONTEND |
-| AYU-MKT-002-02 | Build CategoryBreadcrumb and CategoryLandingPage template | FRONTEND |
-| AYU-MKT-002-03 | Connect navigation to category API and test subcategory routing | INTEGRATION |
-| AYU-MKT-002-04 | Write tests verifying slug routing and breadcrumb trail accuracy | TESTING |
-
+| AYU-MKT-003-01 | Implement CompareTray flyout bar docked at bottom of screen displaying up to 3 selected products | FRONTEND |
+| AYU-MKT-003-02 | Implement CompareModal side-by-side matrix comparing price, unit cost, key actives, and extract ratios | FRONTEND |
+| AYU-MKT-003-03 | Compare classical reference authority (e.g. Bhaishajya Ratnavali vs Proprietary Patent) | FRONTEND |
+| AYU-MKT-003-04 | Compare quality certifications (Schedule T GMP, ISO, NABL Heavy Metal Tested) | FRONTEND |
+| AYU-MKT-003-05 | Compare minimum order quantities and shelf life expiration dates | FRONTEND |
+| AYU-MKT-003-06 | Write Playwright tests verifying adding/removing products and modal rendering | TESTING |
 
 **Acceptance Criteria:**
-* Breadcrumb accurately reflects category tree hierarchy
-* Mega-menu accessible via keyboard and touch
+* Users can compare up to 3 products side-by-side with clear distinction of formulation and quality metrics
+* Tray persists across navigation and allows quick 1-click removal
 
 **Deliverables:**
-* MegaMenu UI component
-* Category landing page
-* Breadcrumb navigation
-* Tests
+* Comparison matrix in apps/web/src/features/marketplace/components/ProductComparison.tsx
 
 ---
-### AYU-MKT-003 – Faceted Search, Multi-Filter & Attribute Sorting
+### AYU-MKT-004 – Shopping Cart Service & 15-Minute Redis Inventory Reservation Lock
 
-**Description:** Implement high-performance catalog search with faceted filters: category, dosage form, dosha balance, price range, brand, and verified seller badge.
+**Description:** Implement shopping cart operations with atomic stock reservations holding inventory for 15 minutes during checkout.
 
 **Priority:** CRITICAL
+
+**Status:** BACKLOG
+
+**Dependencies:**
+* AYU-DB-007
+* AYU-ARCH-009
+
+**Subtasks:**
+
+| ID | Subtask | Area |
+|---|---|---|
+| AYU-MKT-004-01 | Implement CartService managing guest and authenticated user carts in Redis and PostgreSQL | BACKEND |
+| AYU-MKT-004-02 | Implement POST /cart/reserve setting distributed lock (Redis Redlock) on SKU quantities with 15-minute TTL | BACKEND |
+| AYU-MKT-004-03 | Automatically release stock hold if checkout is abandoned or reservation timer expires | BACKEND |
+| AYU-MKT-004-04 | Build CartDrawer flyout component with line items, quantity steppers, and active 15:00 countdown timer | FRONTEND |
+| AYU-MKT-004-05 | Write tests simulating concurrent cart reservations on limited stock asserting zero overselling | TESTING |
+
+**Acceptance Criteria:**
+* Stock held in Redis for 15 minutes during checkout and released if abandoned
+* Overselling prevented under concurrent add-to-cart spikes
+
+**Deliverables:**
+* Cart module in apps/api/src/modules/cart/ and apps/web/src/features/cart/
+
+---
+### AYU-MKT-005 – Wishlist & Saved Items Management
+
+**Description:** Implement customer wishlist management allowing authenticated users to save products for later purchasing.
+
+**Priority:** MEDIUM
 
 **Status:** BACKLOG
 
@@ -105,63 +160,23 @@ This phase delivers key functional capabilities for AyurSetu, establishing paral
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-MKT-003-01 | Implement MarketplaceController.searchProducts with query, filters, facets, and sorting | BACKEND |
-| AYU-MKT-003-02 | Build SearchBar with auto-suggest dropdown in apps/web | FRONTEND |
-| AYU-MKT-003-03 | Build FacetedFilterSidebar with checkbox groups, price slider, and active filter tags | FRONTEND |
-| AYU-MKT-003-04 | Build ProductSortDropdown (Price: Low to High, Newest, Best Selling) | FRONTEND |
-| AYU-MKT-003-05 | Connect search and filters to URL search params and API | INTEGRATION |
-| AYU-MKT-003-06 | Write tests for query filtering and pagination state persistence | TESTING |
-
+| AYU-MKT-005-01 | Implement WishlistService with toggle-item endpoint adding/removing products | BACKEND |
+| AYU-MKT-005-02 | Add heart icon toggle button to product cards and PDP with instantaneous optimistic UI feedback | FRONTEND |
+| AYU-MKT-005-03 | Build SavedItemsPage in client account area displaying saved formulations with one-click "Move to Cart" | FRONTEND |
+| AYU-MKT-005-04 | Trigger price drop and back-in-stock notifications for wishlisted items via BullMQ worker | BACKEND |
+| AYU-MKT-005-05 | Write tests validating wishlist persistence and move-to-cart functionality | TESTING |
 
 **Acceptance Criteria:**
-* Filters update URL search params for shareable search links
-* Facets accurately count matching products
+* Wishlist operations update instantaneously with optimistic UI feedback
+* Saved products easily transferred to shopping cart
 
 **Deliverables:**
-* Faceted search API
-* FacetedFilterSidebar UI
-* SearchBar component
-* Filter test suite
+* Wishlist in apps/web/src/features/wishlist/
 
 ---
-### AYU-MKT-004 – Product Detail Page (PDP) & Ayurvedic Dosage Guide
+### AYU-MKT-006 – Checkout Flow & Pincode Serviceability Check
 
-**Description:** Build comprehensive Product Detail Page displaying packaging options, AYUSH certification badges, ingredient glossary, dosage recommendations, and COA downloads.
-
-**Priority:** CRITICAL
-
-**Status:** BACKLOG
-
-**Dependencies:**
-* AYU-MKT-003
-* AYU-PROD-005
-
-**Subtasks:**
-
-| ID | Subtask | Area |
-|---|---|---|
-| AYU-MKT-004-01 | Implement MarketplaceController.getProductBySlug returning full product details and related items | BACKEND |
-| AYU-MKT-004-02 | Build ProductImageGallery with thumbnail selector and lightbox zoom in apps/web | FRONTEND |
-| AYU-MKT-004-03 | Build VariantSelector (size, packaging) updating price and stock indicator | FRONTEND |
-| AYU-MKT-004-04 | Build AyurvedicSpecAccordion (Classical Reference, Dosha Impact, Ingredients, How to Use) | FRONTEND |
-| AYU-MKT-004-05 | Integrate PDP components with backend API and test variant switching | INTEGRATION |
-| AYU-MKT-004-06 | Write PDP integration and rendering tests | TESTING |
-
-
-**Acceptance Criteria:**
-* Selecting variant updates price and stock status instantly
-* Verified AYUSH license badge displayed prominently
-
-**Deliverables:**
-* PDP API endpoint
-* Product Detail Page (PDP) in apps/web
-* Interactive gallery & selector
-* Tests
-
----
-### AYU-MKT-005 – Shopping Cart State Machine & Guest-to-User Sync
-
-**Description:** Implement shopping cart supporting guest persistence in localStorage and automatic synchronization with user cart on login.
+**Description:** Implement checkout steps including delivery address selection, Indian pincode serviceability validation, and tax calculation.
 
 **Priority:** CRITICAL
 
@@ -169,160 +184,112 @@ This phase delivers key functional capabilities for AyurSetu, establishing paral
 
 **Dependencies:**
 * AYU-MKT-004
-* AYU-AUTH-002
+* AYU-ORD-001
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-MKT-005-01 | Implement CartController and CartService endpoints (getCart, addItem, updateQuantity, removeItem, syncGuestCart) | BACKEND |
-| AYU-MKT-005-02 | Build useCart Zustand store managing local state and API sync in apps/web | FRONTEND |
-| AYU-MKT-005-03 | Build CartDrawer slide-over and full CartPage with item rows and order summary | FRONTEND |
-| AYU-MKT-005-04 | Integrate cart with login flow to merge guest items into database cart | INTEGRATION |
-| AYU-MKT-005-05 | Write tests verifying cart quantity limits and guest cart merging | TESTING |
-
+| AYU-MKT-006-01 | Implement CheckoutPage with 3 steps: Shipping Address, Delivery Method, Payment | FRONTEND |
+| AYU-MKT-006-02 | Validate Indian 6-digit PIN code against logistics serviceability API (Shiprocket/Delhivery) | BACKEND |
+| AYU-MKT-006-03 | Calculate accurate shipping rates and estimated delivery turnaround dates based on destination zone | BACKEND |
+| AYU-MKT-006-04 | Compute itemized order summary (Subtotal, GST 5%/12%/18%, Shipping Fee, Total Amount Payable) | FRONTEND |
+| AYU-MKT-006-05 | Enforce pre-checkout validation asserting valid active inventory reservation lock | BACKEND |
+| AYU-MKT-006-06 | Write Playwright tests verifying complete checkout sequence up to payment launch | TESTING |
 
 **Acceptance Criteria:**
-* Cart accurately calculates subtotal, GST, and shipping
-* Guest cart merges smoothly on login without dropping items
+* PIN code validated against serviceability database before payment initiation
+* Taxes and shipping fees itemized with complete statutory accuracy
 
 **Deliverables:**
-* Cart API service
-* useCart store
-* CartDrawer & CartPage UI
-* Cart sync tests
+* Checkout in apps/web/src/features/checkout/
 
 ---
-### AYU-MKT-006 – Customer Wishlist & Saved Products Management
+### AYU-MKT-007 – 5-Stage Order Tracking UI & Notifications
 
-**Description:** Implement wishlist saving for authenticated customers with instant toggle from product cards and PDP.
+**Description:** Implement customer-facing order tracking displaying live progression across the 5 fulfillment stages from the prototype.
 
-**Priority:** MEDIUM
+**Priority:** CRITICAL
 
 **Status:** BACKLOG
 
 **Dependencies:**
-* AYU-MKT-004
-* AYU-AUTH-002
-
-**Subtasks:**
-
-| ID | Subtask | Area |
-|---|---|---|
-| AYU-MKT-006-01 | Implement WishlistController and Service endpoints (getWishlist, toggleItem, removeItem) | BACKEND |
-| AYU-MKT-006-02 | Build WishlistButton heart toggle and WishlistPage in apps/web | FRONTEND |
-| AYU-MKT-006-03 | Connect wishlist button to API with optimistic UI updates | INTEGRATION |
-| AYU-MKT-006-04 | Write tests for wishlist toggling and unauthenticated redirect | TESTING |
-
-
-**Acceptance Criteria:**
-* Clicking heart toggles item in wishlist with instant optimistic feedback
-* Wishlist page lists saved products
-
-**Deliverables:**
-* Wishlist API
-* WishlistButton component
-* WishlistPage in apps/web
-* Tests
-
----
-### AYU-MKT-007 – Verified Buyer Reviews & Rating Moderation
-
-**Description:** Implement verified buyer product review submission, star rating aggregation, and administrative moderation.
-
-**Priority:** MEDIUM
-
-**Status:** BACKLOG
-
-**Dependencies:**
-* AYU-MKT-004
-
-**Subtasks:**
-
-| ID | Subtask | Area |
-|---|---|---|
-| AYU-MKT-007-01 | Implement ReviewsController and Service endpoints (submitReview, listProductReviews, moderateReview) | BACKEND |
-| AYU-MKT-007-02 | Build ReviewSubmissionModal with star picker and verified purchase badge in apps/web | FRONTEND |
-| AYU-MKT-007-03 | Build ProductReviewList with rating distribution bars on PDP | FRONTEND |
-| AYU-MKT-007-04 | Build ReviewModerationDesk in apps/admin for spam/profanity checks | FRONTEND |
-| AYU-MKT-007-05 | Integrate review submission and moderation workflows | INTEGRATION |
-| AYU-MKT-007-06 | Write tests verifying only buyers of an item can submit verified reviews | TESTING |
-
-
-**Acceptance Criteria:**
-* Reviews require verified purchase to display Verified Buyer badge
-* Rating aggregate updates automatically
-
-**Deliverables:**
-* Review API module
-* Review list & submission UI
-* Admin moderation desk
-* Tests
-
----
-### AYU-MKT-008 – Customer Account Portal & Order Overview
-
-**Description:** Build responsive customer self-service portal in apps/web for profile settings, saved shipping addresses, and order history.
-
-**Priority:** HIGH
-
-**Status:** BACKLOG
-
-**Dependencies:**
-* AYU-AUTH-002
+* AYU-ORD-001
 * AYU-FE-001
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-MKT-008-01 | Implement UsersController customer profile and address book endpoints | BACKEND |
-| AYU-MKT-008-02 | Build AccountLayout with sidebar (Profile, Orders, Addresses, Wishlist) in apps/web | FRONTEND |
-| AYU-MKT-008-03 | Build AddressBookManager with add/edit address modal | FRONTEND |
-| AYU-MKT-008-04 | Connect account views to API and test address management | INTEGRATION |
-| AYU-MKT-008-05 | Write customer account integration tests | TESTING |
-
+| AYU-MKT-007-01 | Implement 5-stage tracker component: Order Placed -> Packed -> Handed to Courier -> In Transit -> Delivered | FRONTEND |
+| AYU-MKT-007-02 | Display courier partner name, AWB tracking number, and live tracking webview link | FRONTEND |
+| AYU-MKT-007-03 | Display allocated batch numbers and downloadable tax invoice PDF | FRONTEND |
+| AYU-MKT-007-04 | Dispatch milestone notification emails and SMS upon each stage transition | BACKEND |
+| AYU-MKT-007-05 | Write Playwright test verifying order tracking stepper rendering across all 5 stages | TESTING |
 
 **Acceptance Criteria:**
-* Customers can save and edit multiple delivery addresses with default selection
-* Order history displayed clearly
+* Order tracking stepper matches prototype 5-stage lifecycle
+* AWB links and tax invoices accessible directly from tracking screen
 
 **Deliverables:**
-* Account API endpoints
-* Account portal pages in apps/web
-* Address manager component
-* Tests
+* Order tracking in apps/web/src/features/orders/OrderTracker.tsx
 
 ---
-### AYU-MKT-009 – Marketplace SEO, Schema.org & OpenGraph Optimization
+### AYU-MKT-008 – Verified Customer Reviews & Magic Remedies Statutory Filter
 
-**Description:** Implement dynamic metadata generation, OpenGraph social sharing tags, and Schema.org Product / Organization JSON-LD markup.
+**Description:** Implement verified buyer product reviews with star ratings and automated pre-moderation blocking illegal therapeutic claims.
 
-**Priority:** MEDIUM
+**Priority:** HIGH
 
 **Status:** BACKLOG
 
 **Dependencies:**
-* AYU-MKT-004
+* AYU-MKT-002
+* AYU-ORD-001
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-MKT-009-01 | Implement generateMetadata in Next.js 16 PDP generating dynamic title, description, and OG image | FRONTEND |
-| AYU-MKT-009-02 | Inject Schema.org Product, AggregateRating, and Offer JSON-LD on PDP | FRONTEND |
-| AYU-MKT-009-03 | Configure dynamic sitemap.ts and robots.ts in apps/web | FRONTEND |
-| AYU-MKT-009-04 | Test structured data output using Google Rich Results validator | TESTING |
-
+| AYU-MKT-008-01 | Restrict review submission to users who completed stage 5 (DELIVERED) for that specific SKU | BACKEND |
+| AYU-MKT-008-02 | Implement review submission form with 1-5 star rating, headline, comments, and image uploads | FRONTEND |
+| AYU-MKT-008-03 | Automated pre-scan of review text scanning for prohibited disease cure claims under Magic Remedies Act | BACKEND |
+| AYU-MKT-008-04 | Route flagged reviews to admin moderation queue before public display | BACKEND |
+| AYU-MKT-008-05 | Display verified buyer badge on approved reviews on PDP | FRONTEND |
 
 **Acceptance Criteria:**
-* Schema.org JSON-LD validates with 0 errors on Google Rich Results tool
-* Social share previews display product image and price
+* Only verified purchasers can leave reviews
+* Reviews violating statutory advertising restrictions quarantined for moderation
 
 **Deliverables:**
-* Dynamic metadata functions
-* JSON-LD structured data generators
-* sitemap.ts
-* SEO tests
+* Review system in apps/api/src/modules/reviews/ and apps/web/src/features/reviews/
 
 ---
+### AYU-MKT-009 – Marketplace E2E User Journey Testing Suite
+
+**Description:** Write end-to-end browser journeys validating discovery, 3-way comparison, cart reservation, checkout, and order tracking.
+
+**Priority:** HIGH
+
+**Status:** BACKLOG
+
+**Dependencies:**
+* AYU-MKT-001
+* AYU-MKT-007
+
+**Subtasks:**
+
+| ID | Subtask | Area |
+|---|---|---|
+| AYU-MKT-009-01 | Write Playwright test for complete consumer journey (Search -> Filter -> PDP -> Add to Cart -> Checkout) | TESTING |
+| AYU-MKT-009-02 | Write test verifying 3-way product comparison matrix calculations and rendering | TESTING |
+| AYU-MKT-009-03 | Write test verifying 15-minute stock lock expiry and inventory release | TESTING |
+| AYU-MKT-009-04 | Write test verifying 5-stage order fulfillment tracking stepper transitions | TESTING |
+| AYU-MKT-009-05 | Achieve >85% E2E test coverage across public marketplace features | TESTING |
+
+**Acceptance Criteria:**
+* All core consumer journeys pass automated E2E browser tests
+* Zero regressions in cart locking or checkout flow
+
+**Deliverables:**
+* E2E tests in apps/web/e2e/marketplace.spec.ts

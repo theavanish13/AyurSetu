@@ -8,17 +8,14 @@
 
 ## 1. Phase Overview & Objectives
 
-This phase establishes the foundational specifications, engineering designs, and operational baselines required for the AyurSetu platform. All tasks and subtasks are planned to enable parallel execution across backend, frontend, database, and integration teams.
+This phase models, documents, and implements the centralized relational database schema using Prisma ORM and PostgreSQL 16+. It captures all domain entities, progressive verification statuses, B2B wholesale pricing tiers, multi-item RFQs, 10-stage regulatory cases, and immutable audit logs.
 
 ---
 
 ## 2. Parallel Development Strategy
 
-* **Specifications & Contracts First:** Data models, DTOs, and API contracts are finalized before functional components are coded.
-* **Independent Workstreams:**
-  * **Backend Engineers** implement models, migrations, controllers, services, and tests.
-  * **Frontend Engineers** implement layouts, screens, forms, tables, and mock client integrations.
-* **Contract Integration:** Once backend endpoints pass integration tests, live API client integration is performed with zero breaking changes.
+* **Schema-First Engineering:** The Prisma schema serves as the single source of truth for both backend type generation and client DTO contracts.
+* **Migration Integrity:** All database migrations are reversible, tracked in version control, and validated against seed datasets before service implementation begins.
 
 ---
 
@@ -26,7 +23,7 @@ This phase establishes the foundational specifications, engineering designs, and
 
 ### AYU-DB-001 – Domain Entity Identification & Data Dictionary
 
-**Description:** Identify all database entities across Identity, Organizations, Regulatory, Documents, Marketplace, B2B, Orders, and Administration, documenting every column and constraint.
+**Description:** Identify all database entities across Identity, Organizations, Regulatory, Documents, Marketplace, B2B, Orders, and Administration, documenting every column, constraint, and default value.
 
 **Priority:** CRITICAL
 
@@ -40,16 +37,16 @@ This phase establishes the foundational specifications, engineering designs, and
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-DB-001-01 | Define Identity & Organization entities (User, Session, Organization, Member, Role, Permission) | DATABASE |
-| AYU-DB-001-02 | Define Regulatory entities (Service, Application, Case, CaseActivity, Quotation, Document) | DATABASE |
-| AYU-DB-001-03 | Define Product & Marketplace entities (Category, Brand, Product, Variant, PriceTier, Review) | DATABASE |
-| AYU-DB-001-04 | Define B2B & Commerce entities (RFQ, RFQItem, SupplierQuote, Order, OrderItem, Payment, Invoice) | DATABASE |
-| AYU-DB-001-05 | Compile complete data dictionary with column definitions and types | DOCUMENTATION |
-
+| AYU-DB-001-01 | Define Identity & Organization entities (User, Session, Organization, OrganizationMember, Role, Permission) | DATABASE |
+| AYU-DB-001-02 | Define Regulatory entities (RegulatoryService, RegulatoryApplication, RegulatoryCase, CaseActivity, CaseQuotation) | DATABASE |
+| AYU-DB-001-03 | Define Document Vault entities (Document, DocumentVersion, DocumentAudit, VerificationSubmission) | DATABASE |
+| AYU-DB-001-04 | Define Product & Marketplace entities (Category, Brand, Product, ProductVariant, BatchCOA, Review, ComparisonTray) | DATABASE |
+| AYU-DB-001-05 | Define B2B & Wholesale entities (WholesalePriceTier, RFQ, RFQItem, SupplierQuote, PurchaseOrder, ProductionMilestone) | DATABASE |
+| AYU-DB-001-06 | Define Commerce & Finance entities (Cart, CartItem, Order, OrderItem, Payment, PayoutSettlement, AuditLog) | DATABASE |
 
 **Acceptance Criteria:**
-* All domain entities identified with explicit primary keys and data types
-* Data dictionary documented
+* Complete data dictionary documented with PostgreSQL column types, nullability, unique constraints, and foreign key relations
+* All entities aligned with prototype business logic and statutory requirements
 
 **Deliverables:**
 * Data Dictionary in docs/database/data-dictionary.md
@@ -70,225 +67,233 @@ This phase establishes the foundational specifications, engineering designs, and
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-DB-002-01 | Draw ERD for Identity, RBAC, and Organization tenancy | DATABASE |
-| AYU-DB-002-02 | Draw ERD for Regulatory Consultancy, Documents, and Case files | DATABASE |
-| AYU-DB-002-03 | Draw ERD for Product Catalogue, Inventory, and Marketplace | DATABASE |
-| AYU-DB-002-04 | Draw ERD for B2B RFQ, Orders, Payments, and Invoicing | DATABASE |
-| AYU-DB-002-05 | Synthesize complete unified ERD in Mermaid | DATABASE |
-
-
-**Acceptance Criteria:**
-* ERD rendered with clear cardinality and foreign key relationships
-* No orphaned entities or circular cascades
-
-**Deliverables:**
-* Unified ERD in docs/database/entity-relationship-diagram.md
-
----
-### AYU-DB-003 – Primary Keys, Foreign Keys & Referential Integrity
-
-**Description:** Define explicit primary key strategies (UUID v4), referential action cascades (Cascade, Restrict, SetNull), and foreign key constraints.
-
-**Priority:** HIGH
-
-**Status:** BACKLOG
-
-**Dependencies:**
-* AYU-DB-002
-
-**Subtasks:**
-
-| ID | Subtask | Area |
-|---|---|---|
-| AYU-DB-003-01 | Standardize UUID v4 primary keys across all domain entities | DATABASE |
-| AYU-DB-003-02 | Define referential actions: Restrict deletion on active cases, orders, and products | DATABASE |
-| AYU-DB-003-03 | Define cascade delete only for owned dependent items (OrderItems, VariantImages) | DATABASE |
-
+| AYU-DB-002-01 | Model ERD for Identity, RBAC, and Multi-Tenant Organization tenancy | DATABASE |
+| AYU-DB-002-02 | Model ERD for Regulatory Consultancy, 10-Stage Case State Machine, and Client Document Vault | DATABASE |
+| AYU-DB-002-03 | Model ERD for 8-Category Product Catalogue, Classical Citations, Variants, and Batch COAs | DATABASE |
+| AYU-DB-002-04 | Model ERD for B2B Wholesale Pricing Tiers, Multi-Item RFQ Builder, and Supplier Quotes | DATABASE |
+| AYU-DB-002-05 | Model ERD for 5-Stage Order Fulfillment, Razorpay Payments, Escrow, and Seller Payouts | DATABASE |
+| AYU-DB-002-06 | Synthesize unified ERD in Mermaid syntax with domain boundary annotations | DATABASE |
 
 **Acceptance Criteria:**
-* Referential integrity rules documented for all entity relationships
-* Data corruption scenarios prevented
+* Unified ERD rendered in Mermaid with zero ambiguous cardinality relationships
+* Foreign key cascades and deletion constraints explicitly specified
 
 **Deliverables:**
-* Referential Integrity Spec in docs/database/referential-integrity.md
+* Unified ERD document in docs/database/entity-relationship-diagram.md
 
 ---
-### AYU-DB-004 – Performance Indexing & Query Optimization Strategy
+### AYU-DB-003 – Identity, Authentication & Tenancy Prisma Models
 
-**Description:** Plan explicit PostgreSQL B-tree, GiST, and compound indexes to support high-throughput lookups, filtering, and multi-tenant isolation.
-
-**Priority:** HIGH
-
-**Status:** BACKLOG
-
-**Dependencies:**
-* AYU-DB-002
-
-**Subtasks:**
-
-| ID | Subtask | Area |
-|---|---|---|
-| AYU-DB-004-01 | Define indexes on all foreign key columns (organization_id, user_id, product_id) | DATABASE |
-| AYU-DB-004-02 | Define compound search indexes [organization_id, status, created_at] | DATABASE |
-| AYU-DB-004-03 | Define unique business constraints (e.g. sku per organization, license_number) | DATABASE |
-
-
-**Acceptance Criteria:**
-* Every query path covered by an index
-* Unique constraints enforced at the database level
-
-**Deliverables:**
-* Indexing Strategy in docs/database/indexing-strategy.md
-
----
-### AYU-DB-005 – Enum Registry & Value Constraint Types
-
-**Description:** Catalog all PostgreSQL enum types for lifecycle statuses, AYUSH product categories, document types, and roles.
-
-**Priority:** HIGH
-
-**Status:** BACKLOG
-
-**Dependencies:**
-* AYU-DB-001
-
-**Subtasks:**
-
-| ID | Subtask | Area |
-|---|---|---|
-| AYU-DB-005-01 | Define UserRole, OrgType, VerificationStatus enums | DATABASE |
-| AYU-DB-005-02 | Define RegulatoryServiceType, CaseStatus, QuotationStatus enums | DATABASE |
-| AYU-DB-005-03 | Define AyushCategory (Classical, Proprietary, Siddha, Unani, Homeopathy) enums | DATABASE |
-| AYU-DB-005-04 | Define OrderStatus, PaymentStatus, RfqStatus enums | DATABASE |
-
-
-**Acceptance Criteria:**
-* All enums defined in Prisma schema and mirrored in @ayursetu/types
-* Naming conventions respected
-
-**Deliverables:**
-* Enum Registry in docs/database/enum-registry.md
-
----
-### AYU-DB-006 – Database Normalization & Data Integrity Rules
-
-**Description:** Verify 3rd Normal Form (3NF) compliance across all transactional tables while identifying controlled denormalizations for reporting performance.
-
-**Priority:** MEDIUM
-
-**Status:** BACKLOG
-
-**Dependencies:**
-* AYU-DB-002
-
-**Subtasks:**
-
-| ID | Subtask | Area |
-|---|---|---|
-| AYU-DB-006-01 | Audit schema for 3NF compliance and eliminate transitive dependencies | DATABASE |
-| AYU-DB-006-02 | Design intentional denormalizations (e.g. historical price snapshot on OrderItem) | DATABASE |
-| AYU-DB-006-03 | Specify check constraints for positive quantities, percentages, and prices | DATABASE |
-
-
-**Acceptance Criteria:**
-* 3NF compliance verified across all domain entities
-* Historical price immutability guaranteed on orders
-
-**Deliverables:**
-* Normalization Review in docs/database/normalization-audit.md
-
----
-### AYU-DB-007 – Soft-Deletion & Temporal Audit Trail Strategy
-
-**Description:** Define soft-delete mechanics (deleted_at timestamp) and immutable audit log architecture for regulatory trace-ability.
-
-**Priority:** HIGH
-
-**Status:** BACKLOG
-
-**Dependencies:**
-* AYU-DB-001
-
-**Subtasks:**
-
-| ID | Subtask | Area |
-|---|---|---|
-| AYU-DB-007-01 | Specify deleted_at pattern for recoverable entities (Products, Users, Documents) | DATABASE |
-| AYU-DB-007-02 | Design AuditLog table schema: entity, entity_id, action, actor_id, changes (JSONB) | DATABASE |
-| AYU-DB-007-03 | Define data retention and automated purging rules | DATABASE |
-
-
-**Acceptance Criteria:**
-* AuditLog table schema supports complete diff history
-* Soft-delete filtering standardized
-
-**Deliverables:**
-* Audit & Deletion Strategy in docs/database/audit-deletion-strategy.md
-
----
-### AYU-DB-008 – Transaction Isolation & Concurrency Control
-
-**Description:** Define PostgreSQL transaction isolation levels (Read Committed, Repeatable Read) and optimistic concurrency locking.
-
-**Priority:** HIGH
-
-**Status:** BACKLOG
-
-**Dependencies:**
-* AYU-ARCH-012
-
-**Subtasks:**
-
-| ID | Subtask | Area |
-|---|---|---|
-| AYU-DB-008-01 | Configure default transaction isolation and statement timeouts | DATABASE |
-| AYU-DB-008-02 | Implement version integer column for optimistic concurrency in Inventory and RFQ | DATABASE |
-
-
-**Acceptance Criteria:**
-* Concurrency controls prevent race conditions in inventory deduction and quotation acceptance
-
-**Deliverables:**
-* Concurrency Control Spec in docs/database/concurrency-control.md
-
----
-### AYU-DB-009 – Comprehensive Prisma Schema Implementation
-
-**Description:** Author the production-ready Prisma schema in prisma/schema.prisma incorporating all models, relations, indexes, and enums.
+**Description:** Implement the Prisma schema models for users, sessions, password reset tokens, OTP verifications, and multi-tenant organization memberships.
 
 **Priority:** CRITICAL
 
 **Status:** BACKLOG
 
 **Dependencies:**
-* AYU-DB-001
 * AYU-DB-002
+
+**Subtasks:**
+
+| ID | Subtask | Area |
+|---|---|---|
+| AYU-DB-003-01 | Implement User model (UUID, email, phone, passwordHash, platformRole, status, emailVerified, phoneVerified) | DATABASE |
+| AYU-DB-003-02 | Implement Organization model (UUID, legalName, tradeName, constitution, panNumber, gstin, verifiedLevel, verifiedBadge) | DATABASE |
+| AYU-DB-003-03 | Implement OrganizationMember model with compound unique key (userId, organizationId) and role enum | DATABASE |
+| AYU-DB-003-04 | Implement UserSession and RefreshToken models with family tracking and revoked status | DATABASE |
+| AYU-DB-003-05 | Implement OtpVerification model with expiration timestamp, attempts counter, and rate limit tracking | DATABASE |
+| AYU-DB-003-06 | Define Prisma enums for PlatformRole, OrgRole, BusinessConstitution, and UserStatus | DATABASE |
+
+**Acceptance Criteria:**
+* Prisma models compile without schema errors
+* Migration generated and verified on local PostgreSQL instance
+
+**Deliverables:**
+* Prisma schema definitions in apps/api/prisma/schema.prisma
+
+---
+### AYU-DB-004 – Regulatory Consultancy & Document Vault Prisma Models
+
+**Description:** Implement Prisma models for the 6 core regulatory services, 10-stage cases, quotations, fee breakdown, and document vaults.
+
+**Priority:** CRITICAL
+
+**Status:** BACKLOG
+
+**Dependencies:**
 * AYU-DB-003
-* AYU-DB-004
+
+**Subtasks:**
+
+| ID | Subtask | Area |
+|---|---|---|
+| AYU-DB-004-01 | Implement RegulatoryService model (code, title, description, baseFee, govtFeeEstimate, turnaroundDays) | DATABASE |
+| AYU-DB-004-02 | Implement RegulatoryApplication model (referenceNo, applicantId, organizationId, serviceId, status, intakeData) | DATABASE |
+| AYU-DB-004-03 | Implement RegulatoryCase model with 10-stage status enum, assignedConsultantId, and SLA deadline timestamps | DATABASE |
+| AYU-DB-004-04 | Implement CaseActivity and CaseQuotation models for audit trails, fee breakdown, and milestone payment tracking | DATABASE |
+| AYU-DB-004-05 | Implement Document and DocumentVersion models with S3 storage keys, mimeType, checksum, and verification status | DATABASE |
+| AYU-DB-004-06 | Implement DocumentAudit model tracking viewerId, action, IP address, and timestamp | DATABASE |
+
+**Acceptance Criteria:**
+* 10-stage case lifecycle and 6 core regulatory services represented in schema
+* Document versioning models support immutable historical revisions
+
+**Deliverables:**
+* Regulatory schema additions in apps/api/prisma/schema.prisma
+
+---
+### AYU-DB-005 – Product Catalogue, Formulation & Inventory Prisma Models
+
+**Description:** Implement Prisma models for categories, products, formulations, classical citations, Schedule E1 flags, and inventory.
+
+**Priority:** CRITICAL
+
+**Status:** BACKLOG
+
+**Dependencies:**
+* AYU-DB-003
+
+**Subtasks:**
+
+| ID | Subtask | Area |
+|---|---|---|
+| AYU-DB-005-01 | Implement Category model supporting the 8 core Ayurvedic categories and hierarchical nesting | DATABASE |
+| AYU-DB-005-02 | Implement Product model with classical reference text, Latin binomials, formulation type, and Schedule E1 flag | DATABASE |
+| AYU-DB-005-03 | Implement ProductVariant model for packaging sizes (e.g. 100ml, 200ml, 500g), SKU codes, and barcodes | DATABASE |
+| AYU-DB-005-04 | Implement BatchCOA model for lab analysis reports (heavy metals, microbiological, pesticide residues) | DATABASE |
+| AYU-DB-005-05 | Implement InventoryItem model supporting multi-warehouse stock levels and reorder alerts | DATABASE |
+| AYU-DB-005-06 | Implement ProductModerationLog model capturing compliance officer remarks and rejection reasons | DATABASE |
+
+**Acceptance Criteria:**
+* Models enforce Schedule E1 poison flagging and classical pharmacopeia citations
+* Variant and batch COA relationships verified with proper foreign key cascades
+
+**Deliverables:**
+* Product catalogue schema additions in apps/api/prisma/schema.prisma
+
+---
+### AYU-DB-006 – B2B Wholesale Pricing, RFQ & Procurement Prisma Models
+
+**Description:** Implement Prisma models for wholesale pricing tiers, 5× MOQ bulk discount calculations, multi-item RFQ tenders, and supplier bids.
+
+**Priority:** CRITICAL
+
+**Status:** BACKLOG
+
+**Dependencies:**
 * AYU-DB-005
 
 **Subtasks:**
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-DB-009-01 | Draft Identity, User, and Organization Prisma models | DATABASE |
-| AYU-DB-009-02 | Draft Regulatory Service, Case, and Document Prisma models | DATABASE |
-| AYU-DB-009-03 | Draft Product, Category, Brand, and Inventory Prisma models | DATABASE |
-| AYU-DB-009-04 | Draft RFQ, Quotation, Order, Payment, and Invoice Prisma models | DATABASE |
-| AYU-DB-009-05 | Validate schema syntax using npx prisma validate | DATABASE |
-
+| AYU-DB-006-01 | Implement WholesalePriceTier model (minQuantity, unitPrice, bulkDiscountPercentage: 8%) | DATABASE |
+| AYU-DB-006-02 | Implement RFQ model (referenceNo: AS-RFQ-YYYY-XXXX, buyerOrgId, status, targetDeliveryDate, paymentTerms) | DATABASE |
+| AYU-DB-006-03 | Implement RFQItem model linking productVariantId, requestedQuantity, targetPrice, and custom packaging specs | DATABASE |
+| AYU-DB-006-04 | Implement SupplierQuote model (supplierOrgId, rfqId, unitPrice, leadTimeDays, validityDate, status) | DATABASE |
+| AYU-DB-006-05 | Implement PurchaseOrder model linking accepted quote, formal terms, GST breakup, and digital signature hash | DATABASE |
+| AYU-DB-006-06 | Implement ProductionMilestone model tracking stage (Raw Material, Batching, QC Lab, e-Way Bill, Dispatch) | DATABASE |
 
 **Acceptance Criteria:**
-* Prisma schema compiles with 0 errors
-* All models conform to database naming conventions
+* Schema models support wholesale tiered discounting and multi-item RFQ cart (st.quote)
+* RFQ bidding, evaluation, and Purchase Order generation structures codified
 
 **Deliverables:**
-* Updated prisma/schema.prisma
+* B2B schema additions in apps/api/prisma/schema.prisma
 
 ---
-### AYU-DB-010 – Migration Pipeline & Verification Strategy
+### AYU-DB-007 – Orders, Commerce, Escrow & Payment Prisma Models
 
-**Description:** Establish the migration generation, review, and zero-downtime execution pipeline.
+**Description:** Implement Prisma models for shopping carts, 5-stage order fulfillment, Razorpay transactions, escrow, and seller payouts.
+
+**Priority:** CRITICAL
+
+**Status:** BACKLOG
+
+**Dependencies:**
+* AYU-DB-005
+* AYU-DB-006
+
+**Subtasks:**
+
+| ID | Subtask | Area |
+|---|---|---|
+| AYU-DB-007-01 | Implement Cart and CartItem models supporting guest carts and 15-minute stock reservation locks | DATABASE |
+| AYU-DB-007-02 | Implement Order model with 5-stage status enum (ORDER_PLACED, PACKED, COURIER, IN_TRANSIT, DELIVERED) | DATABASE |
+| AYU-DB-007-03 | Implement OrderItem model capturing unitPrice, taxAmount (GST 5%/12%/18%), and allocated batchNumber | DATABASE |
+| AYU-DB-007-04 | Implement Payment model tracking Razorpay orderId, paymentId, signatureHash, and status | DATABASE |
+| AYU-DB-007-05 | Implement EscrowHold and PayoutSettlement models tracking T+3 seller payouts, platform commission, and GST ITC | DATABASE |
+| AYU-DB-007-06 | Implement OrderTrackingEvent model recording AWB number, courier updates, and timestamped milestone events | DATABASE |
+
+**Acceptance Criteria:**
+* 5-stage order fulfillment lifecycle and Razorpay payment tracking fully represented
+* Financial models enforce exact GST and commission arithmetic
+
+**Deliverables:**
+* Commerce and payment schema additions in apps/api/prisma/schema.prisma
+
+---
+### AYU-DB-008 – Database Constraints, Check Enums & Referential Integrity
+
+**Description:** Codify PostgreSQL check constraints, unique constraints, and foreign key deletion rules in raw SQL migrations.
+
+**Priority:** HIGH
+
+**Status:** BACKLOG
+
+**Dependencies:**
+* AYU-DB-007
+
+**Subtasks:**
+
+| ID | Subtask | Area |
+|---|---|---|
+| AYU-DB-008-01 | Add CHECK constraint on products table: stock >= 0 to prevent inventory overselling | DATABASE |
+| AYU-DB-008-02 | Add CHECK constraints on PAN and GSTIN regex formats | DATABASE |
+| AYU-DB-008-03 | Configure ON DELETE RESTRICT on audit logs, orders, and regulatory documents to prevent accidental data loss | DATABASE |
+| AYU-DB-008-04 | Configure ON DELETE CASCADE on non-critical child records (e.g. cart items, session tokens) | DATABASE |
+| AYU-DB-008-05 | Verify referential integrity with automated constraint violation test scripts | DATABASE |
+
+**Acceptance Criteria:**
+* Raw SQL migration adds all domain check constraints
+* Database rejects negative stock and malformed PAN/GSTIN strings
+
+**Deliverables:**
+* SQL migration scripts in apps/api/prisma/migrations/
+
+---
+### AYU-DB-009 – High-Performance Indexes & Full-Text Search
+
+**Description:** Create optimized B-tree, GIN, and composite indexes to support high-throughput catalog browsing and administrative filtering.
+
+**Priority:** HIGH
+
+**Status:** BACKLOG
+
+**Dependencies:**
+* AYU-DB-008
+
+**Subtasks:**
+
+| ID | Subtask | Area |
+|---|---|---|
+| AYU-DB-009-01 | Create composite index on products(category_id, status, verified_level) for rapid marketplace faceted filtering | DATABASE |
+| AYU-DB-009-02 | Create PostgreSQL GIN index on product names, Latin binomials, and ingredient arrays for full-text search | DATABASE |
+| AYU-DB-009-03 | Create composite index on regulatory_cases(status, assigned_consultant_id, sla_deadline) | DATABASE |
+| AYU-DB-009-04 | Create index on audit_logs(actor_id, target_resource, created_at DESC) for forensic filtering | DATABASE |
+| AYU-DB-009-05 | Benchmark query execution plans (EXPLAIN ANALYZE) ensuring index scans under 5ms on 100k rows | DATABASE |
+
+**Acceptance Criteria:**
+* GIN and B-Tree indexes created and verified with EXPLAIN ANALYZE
+* Query latency for catalogue search and case queue is sub-10ms
+
+**Deliverables:**
+* Index definitions in apps/api/prisma/migrations/
+
+---
+### AYU-DB-010 – Comprehensive Database Seeding Engine
+
+**Description:** Build realistic development and testing seed scripts populated with authentic Ayurvedic data, prototype records, and test personas.
 
 **Priority:** HIGH
 
@@ -301,22 +306,24 @@ This phase establishes the foundational specifications, engineering designs, and
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-DB-010-01 | Generate initial baseline migration using prisma migrate dev | DATABASE |
-| AYU-DB-010-02 | Verify migration SQL script against PostgreSQL 16+ | DATABASE |
-| AYU-DB-010-03 | Document rollback and troubleshooting runbook | DEVOPS |
-
+| AYU-DB-010-01 | Seed the 8 Ayurvedic categories with descriptions, iconography, and classical citations | DATABASE |
+| AYU-DB-010-02 | Seed the 6 Core Regulatory Services with baseline fees, government fees, and turnaround times | DATABASE |
+| AYU-DB-010-03 | Seed test user personas: Dr. Vikram Patel, Ananya Sharma, Rajesh Gupta, Priya Nair, Ramesh Menon, Admin | DATABASE |
+| AYU-DB-010-04 | Seed verified manufacturer organizations with Level 3 status and sample Form 25D license documents | DATABASE |
+| AYU-DB-010-05 | Seed 20+ realistic Ayurvedic products across all 8 categories with MOQ tiers, Latin names, and batch COAs | DATABASE |
+| AYU-DB-010-06 | Implement idempotent seed execution (npm run db:seed) with clean database wipe option | DATABASE |
 
 **Acceptance Criteria:**
-* Initial migration applies cleanly on fresh PostgreSQL database
-* Prisma Client regenerates successfully
+* Idempotent seed script populates full prototype dataset in under 5 seconds
+* Test accounts and sample products fully browsable immediately after seeding
 
 **Deliverables:**
-* Prisma migration SQL files in prisma/migrations/
+* Seed scripts in apps/api/prisma/seed.ts
 
 ---
-### AYU-DB-011 – Database Seeding & Mock Factory Architecture
+### AYU-DB-011 – Prisma Migrations & CI/CD Pipeline Integration
 
-**Description:** Create idempotent database seed scripts in prisma/seed.ts for core categories, permissions, test users, and regulatory services.
+**Description:** Establish the automated database migration pipeline for development, staging, and production environments with zero downtime.
 
 **Priority:** HIGH
 
@@ -329,17 +336,15 @@ This phase establishes the foundational specifications, engineering designs, and
 
 | ID | Subtask | Area |
 |---|---|---|
-| AYU-DB-011-01 | Seed standard AYUSH product categories (Ayurveda, Yoga/Naturopathy, Unani, Siddha, Homeopathy) | DATABASE |
-| AYU-DB-011-02 | Seed atomic permissions and default role mappings | DATABASE |
-| AYU-DB-011-03 | Seed standard regulatory services (Manufacturing License, Loan License, GMP Review, Claims Review) | DATABASE |
-| AYU-DB-011-04 | Seed demo accounts: Super Admin, Manufacturer, Distributor, Consultant, Customer | DATABASE |
-
+| AYU-DB-011-01 | Configure npm run db:migrate:dev and npm run db:migrate:deploy scripts in package.json | DATABASE |
+| AYU-DB-011-02 | Configure GitHub Actions CI workflow to validate Prisma schema formatting, linting, and test migrations | DEVOPS |
+| AYU-DB-011-03 | Implement migration drift detection command in CI | DEVOPS |
+| AYU-DB-011-04 | Document zero-downtime schema evolution rules (e.g. expand-and-contract pattern for column renames) | DOCUMENTATION |
+| AYU-DB-011-05 | Conduct database architecture review and formal sign-off | DATABASE |
 
 **Acceptance Criteria:**
-* npm run db:seed executes idempotently without duplicate key errors
-* Demo data represents realistic AYUSH entities
+* CI pipeline verifies Prisma schema formatting and runs migrations on isolated PostgreSQL container
+* Zero-downtime migration guidelines documented
 
 **Deliverables:**
-* Idempotent seed script in prisma/seed.ts
-
----
+* CI database workflow in .github/workflows/database.yml

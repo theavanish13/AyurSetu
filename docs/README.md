@@ -61,13 +61,13 @@ docs/
 |---|---|---|
 | **Development Phases** | **17** | Requirements through Deployment Readiness |
 | **Engineering Tasks** | **181** | Granular, self-contained actionable units |
-| **Granular Subtasks** | **765** | Technical activities with defined areas |
-| **Backend Subtasks** | **151** | Models, controllers, services, queries |
-| **Frontend Subtasks** | **149** | App router layouts, screens, forms, tables |
-| **Integration Subtasks** | **79** | API client connections, contract checks |
-| **Testing Subtasks** | **118** | Unit, integration, security, and stress tests |
-| **Architecture & Database** | **117** | HLD, LLD, ERD, indexing, multi-tenancy |
-| **DevOps & Standards** | **151** | Pipelines, Nginx, SSL, runbooks, specifications |
+| **Granular Subtasks** | **947** | Technical activities with defined areas |
+| **Backend Subtasks** | **239** | Models, controllers, services, queries |
+| **Frontend Subtasks** | **208** | App router layouts, screens, forms, tables |
+| **Integration Subtasks** | **0** | API client connections, contract checks |
+| **Testing Subtasks** | **164** | Unit, integration, security, and stress tests |
+| **Architecture & Database** | **166** | HLD, LLD, ERD, indexing, multi-tenancy |
+| **DevOps & Standards** | **165** | Pipelines, Nginx, SSL, runbooks, specifications |
 
 ---
 
