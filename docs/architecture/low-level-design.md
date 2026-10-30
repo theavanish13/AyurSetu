@@ -310,3 +310,4 @@ $$\text{Price}_{5\times \text{MOQ Tier}} = \text{Price}_{\text{Standard MOQ}} \t
 * **Lock Key:** `lock:inventory:<variantId>`
 * **TTL:** 15 Minutes (900 seconds).
 * **Algorithm:** Redlock distributed lock acquired across Redis nodes. Stock held in memory while checkout countdown is active. If checkout succeeds, stock is committed to PostgreSQL; if timer elapses or checkout is cancelled, lock is released immediately.
+

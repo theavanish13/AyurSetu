@@ -67,7 +67,7 @@
 |---|---|---|---|---|---|
 | `AYU-ARCH-001` | High-Level Design (HLD) & System Topology | `CRITICAL` | `COMPLETED` | 5 | [View Task](./phase-03/AYU-ARCH-001.md) |
 | `AYU-ARCH-002` | Low-Level Design (LLD) & Service Interactions | `CRITICAL` | `COMPLETED` | 5 | [View Task](./phase-03/AYU-ARCH-002.md) |
-| `AYU-ARCH-003` | Modular Monolith Architecture & Boundaries | `HIGH` | `BACKLOG` | 5 | [View Task](./phase-03/AYU-ARCH-003.md) |
+| `AYU-ARCH-003` | Modular Monolith Architecture & Boundaries | `HIGH` | `COMPLETED` | 5 | [View Task](./phase-03/AYU-ARCH-003.md) |
 | `AYU-ARCH-004` | Public Web Frontend (Next.js 16) Architecture | `HIGH` | `BACKLOG` | 5 | [View Task](./phase-03/AYU-ARCH-004.md) |
 | `AYU-ARCH-005` | Admin Dashboard (Next.js 16) Architecture | `HIGH` | `BACKLOG` | 5 | [View Task](./phase-03/AYU-ARCH-005.md) |
 | `AYU-ARCH-006` | NestJS Modular Backend Architecture | `CRITICAL` | `BACKLOG` | 5 | [View Task](./phase-03/AYU-ARCH-006.md) |
