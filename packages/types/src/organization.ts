@@ -49,6 +49,11 @@ export interface Organization extends BaseEntity {
   gstin?: string | null;
   ayushLicenseNo?: string | null;
   licenseValidUntil?: Date | string | null;
+  addressLine1?: string | null;
+  addressLine2?: string | null;
+  city?: string | null;
+  state?: string | null;
+  postalCode?: string | null;
   verificationLevel: number; // 1 to 4
   isVerified: boolean;
   status: OrganizationStatus;

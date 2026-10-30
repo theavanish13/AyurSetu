@@ -205,6 +205,7 @@ model User {
   emailVerified    Boolean      @default(false) @map("email_verified")
   phoneVerified    Boolean      @default(false) @map("phone_verified")
   avatarUrl        String?      @map("avatar_url")
+  deletedAt        DateTime?    @map("deleted_at") @db.Timestamptz
   createdAt        DateTime     @default(now()) @map("created_at") @db.Timestamptz
   updatedAt        DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
 
@@ -242,6 +243,11 @@ model Organization {
   gstin              String?              @db.VarChar(15)
   ayushLicenseNo     String?              @map("ayush_license_no") @db.VarChar(100)
   licenseValidUntil  DateTime?            @map("license_valid_until") @db.Date
+  addressLine1       String?              @map("address_line1") @db.VarChar(255)
+  addressLine2       String?              @map("address_line2") @db.VarChar(255)
+  city               String?              @db.VarChar(100)
+  state              String?              @db.VarChar(100)
+  postalCode         String?              @map("postal_code") @db.VarChar(20)
   verificationLevel  Int                  @default(1) @map("verification_level") @db.SmallInt
   isVerified         Boolean              @default(false) @map("is_verified")
   status             OrganizationStatus   @default(PENDING)
@@ -395,6 +401,7 @@ model RegulatoryApplication {
   applicantId       String            @map("applicant_id") @db.Uuid
   organizationId    String            @map("organization_id") @db.Uuid
   serviceId         String            @map("service_id") @db.VarChar(30)
+  stateAyushAuthority String?         @map("state_ayush_authority") @db.VarChar(100)
   intakePayload     Json              @map("intake_payload")
   status            ApplicationStatus @default(SUBMITTED)
   createdAt         DateTime          @default(now()) @map("created_at") @db.Timestamptz
@@ -583,7 +590,9 @@ model VerificationSubmission {
 
 model Category {
   id           String     @id @db.VarChar(50)
+  slug         String?    @unique @db.VarChar(100)
   title        String     @db.VarChar(100)
+  description  String?
   parentId     String?    @map("parent_id") @db.VarChar(50)
   displayOrder Int        @default(0) @map("display_order") @db.SmallInt
   iconUrl      String?    @map("icon_url")
@@ -620,13 +629,21 @@ model Product {
   slug                String                 @unique @db.VarChar(255)
   title               String                 @db.VarChar(255)
   ayurvedicName       String                 @map("ayurvedic_name") @db.VarChar(255)
+  shortDescription    String?                @map("short_description")
+  fullDescription     String?                @map("full_description")
   classicalReference  String?                @map("classical_reference") @db.VarChar(255)
   latinBinomials      String[]               @default([]) @map("latin_binomials")
   formulationType     FormulationType        @default(CLASSICAL) @map("formulation_type")
+  dosageForm          String?                @map("dosage_form") @db.VarChar(100)
+  indications         String[]               @default([])
+  contraindications   String[]               @default([])
   containsScheduleE1  Boolean                @default(false) @map("contains_schedule_e1")
   scheduleE1Notes     String?                @map("schedule_e1_notes")
+  ayushLicenseNo      String?                @map("ayush_license_no") @db.VarChar(100)
   verificationLevel   Int                    @default(1) @map("verification_level") @db.SmallInt
+  images              String[]               @default([])
   status              ProductStatus          @default(DRAFT)
+  rejectionReason     String?                @map("rejection_reason")
   createdAt           DateTime               @default(now()) @map("created_at") @db.Timestamptz
   updatedAt           DateTime               @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
 
@@ -647,6 +664,7 @@ model ProductVariant {
   id                 String               @id @default(uuid()) @db.Uuid
   productId          String               @map("product_id") @db.Uuid
   sku                String               @unique @db.VarChar(100)
+  barcode            String?              @unique @db.VarChar(50)
   packagingSize      String               @map("packaging_size") @db.VarChar(100)
   retailMrp          Decimal              @map("retail_mrp") @db.Decimal(10, 2)
   sellingPrice       Decimal              @map("selling_price") @db.Decimal(10, 2)
@@ -677,6 +695,8 @@ model BatchCOA {
   nablReportNo         String         @map("nabl_report_no") @db.VarChar(100)
   heavyMetalsPass      Boolean        @default(true) @map("heavy_metals_pass")
   microbiologicalPass  Boolean        @default(true) @map("microbiological_pass")
+  pesticideResiduesPass Boolean       @default(true) @map("pesticide_residues_pass")
+  assayParameters      Json?          @map("assay_parameters")
   documentId           String?        @unique @map("document_id") @db.Uuid
   createdAt            DateTime       @default(now()) @map("created_at") @db.Timestamptz
 
@@ -798,10 +818,13 @@ model RFQ {
   id                  String          @id @default(uuid()) @db.Uuid
   referenceNo         String          @unique @map("reference_no") @db.VarChar(50)
   buyerOrganizationId String          @map("buyer_organization_id") @db.Uuid
+  title               String?         @db.VarChar(255)
   status              RfqStatus       @default(DRAFT)
   targetDeliveryDate  DateTime        @map("target_delivery_date") @db.Date
   paymentTerms        String          @default("30_DAYS_ESCROW") @map("payment_terms") @db.VarChar(100)
   deliveryState       String          @map("delivery_state") @db.VarChar(100)
+  deliveryPincode     String?         @map("delivery_pincode") @db.VarChar(20)
+  notes               String?
   createdAt           DateTime        @default(now()) @map("created_at") @db.Timestamptz
 
   buyerOrganization   Organization    @relation("BuyerOrg", fields: [buyerOrganizationId], references: [id])
@@ -830,12 +853,15 @@ model RFQItem {
 
 model SupplierQuote {
   id                     String              @id @default(uuid()) @db.Uuid
+  quoteNumber            String?             @unique @map("quote_number") @db.VarChar(50)
   rfqId                  String              @map("rfq_id") @db.Uuid
   supplierOrganizationId String              @map("supplier_organization_id") @db.Uuid
   quotedUnitPrice        Decimal             @map("quoted_unit_price") @db.Decimal(12, 2)
+  moqOffered             Int?                @default(1) @map("moq_offered")
   leadTimeDays           Int                 @map("lead_time_days")
   quoteValidityDate      DateTime            @map("quote_validity_date") @db.Date
   status                 SupplierQuoteStatus @default(SUBMITTED)
+  notes                  String?
   createdAt              DateTime            @default(now()) @map("created_at") @db.Timestamptz
 
   rfq                    RFQ                 @relation(fields: [rfqId], references: [id], onDelete: Cascade)
@@ -855,7 +881,9 @@ model PurchaseOrder {
   buyerOrgId    String                @map("buyer_org_id") @db.Uuid
   supplierOrgId String                @map("supplier_org_id") @db.Uuid
   totalAmount   Decimal               @map("total_amount") @db.Decimal(12, 2)
+  advanceAmount Decimal?              @default(0.00) @map("advance_amount") @db.Decimal(12, 2)
   gstAmount     Decimal               @map("gst_amount") @db.Decimal(12, 2)
+  deliveryTerms String?               @map("delivery_terms") @db.VarChar(100)
   status        String                @default("ISSUED") @db.VarChar(30)
   createdAt     DateTime              @default(now()) @map("created_at") @db.Timestamptz
 
@@ -874,6 +902,8 @@ model ProductionMilestone {
   id               String          @id @default(uuid()) @db.Uuid
   poId             String          @map("po_id") @db.Uuid
   milestoneName    String          @map("milestone_name") @db.VarChar(100)
+  description      String?
+  targetDate       DateTime?       @map("target_date") @db.Date
   status           MilestoneStatus @default(PENDING)
   proofDocumentId  String?         @map("proof_document_id") @db.Uuid
   completedAt      DateTime?       @map("completed_at") @db.Timestamptz
@@ -928,6 +958,8 @@ model Order {
   shippingAmount  Decimal      @default(0.00) @map("shipping_amount") @db.Decimal(12, 2)
   grandTotal      Decimal      @map("grand_total") @db.Decimal(12, 2)
   shippingAddress Json         @map("shipping_address")
+  billingAddress  Json?        @map("billing_address")
+  gstin           String?      @db.VarChar(15)
   awbNumber       String?      @map("awb_number") @db.VarChar(100)
   createdAt       DateTime     @default(now()) @map("created_at") @db.Timestamptz
 

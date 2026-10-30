@@ -92,6 +92,7 @@ CREATE TABLE "users" (
     "email_verified" BOOLEAN NOT NULL DEFAULT false,
     "phone_verified" BOOLEAN NOT NULL DEFAULT false,
     "avatar_url" TEXT,
+    "deleted_at" TIMESTAMPTZ,
     "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
@@ -108,6 +109,11 @@ CREATE TABLE "organizations" (
     "gstin" VARCHAR(15),
     "ayush_license_no" VARCHAR(100),
     "license_valid_until" DATE,
+    "address_line1" VARCHAR(255),
+    "address_line2" VARCHAR(255),
+    "city" VARCHAR(100),
+    "state" VARCHAR(100),
+    "postal_code" VARCHAR(20),
     "verification_level" SMALLINT NOT NULL DEFAULT 1,
     "is_verified" BOOLEAN NOT NULL DEFAULT false,
     "status" "OrganizationStatus" NOT NULL DEFAULT 'PENDING',
@@ -219,6 +225,7 @@ CREATE TABLE "regulatory_applications" (
     "applicant_id" UUID NOT NULL,
     "organization_id" UUID NOT NULL,
     "service_id" VARCHAR(30) NOT NULL,
+    "state_ayush_authority" VARCHAR(100),
     "intake_payload" JSONB NOT NULL,
     "status" "ApplicationStatus" NOT NULL DEFAULT 'SUBMITTED',
     "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -352,7 +359,9 @@ CREATE TABLE "verification_submissions" (
 -- CreateTable
 CREATE TABLE "categories" (
     "id" VARCHAR(50) NOT NULL,
+    "slug" VARCHAR(100),
     "title" VARCHAR(100) NOT NULL,
+    "description" TEXT,
     "parent_id" VARCHAR(50),
     "display_order" SMALLINT NOT NULL DEFAULT 0,
     "icon_url" TEXT,
@@ -382,13 +391,21 @@ CREATE TABLE "products" (
     "slug" VARCHAR(255) NOT NULL,
     "title" VARCHAR(255) NOT NULL,
     "ayurvedic_name" VARCHAR(255) NOT NULL,
+    "short_description" TEXT,
+    "full_description" TEXT,
     "classical_reference" VARCHAR(255),
     "latin_binomials" TEXT[] DEFAULT ARRAY[]::TEXT[],
     "formulation_type" "FormulationType" NOT NULL DEFAULT 'CLASSICAL',
+    "dosage_form" VARCHAR(100),
+    "indications" TEXT[] DEFAULT ARRAY[]::TEXT[],
+    "contraindications" TEXT[] DEFAULT ARRAY[]::TEXT[],
     "contains_schedule_e1" BOOLEAN NOT NULL DEFAULT false,
     "schedule_e1_notes" TEXT,
+    "ayush_license_no" VARCHAR(100),
     "verification_level" SMALLINT NOT NULL DEFAULT 1,
+    "images" TEXT[] DEFAULT ARRAY[]::TEXT[],
     "status" "ProductStatus" NOT NULL DEFAULT 'DRAFT',
+    "rejection_reason" TEXT,
     "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
@@ -400,6 +417,7 @@ CREATE TABLE "product_variants" (
     "id" UUID NOT NULL,
     "product_id" UUID NOT NULL,
     "sku" VARCHAR(100) NOT NULL,
+    "barcode" VARCHAR(50),
     "packaging_size" VARCHAR(100) NOT NULL,
     "retail_mrp" DECIMAL(10,2) NOT NULL,
     "selling_price" DECIMAL(10,2) NOT NULL,
@@ -421,6 +439,8 @@ CREATE TABLE "batch_coas" (
     "nabl_report_no" VARCHAR(100) NOT NULL,
     "heavy_metals_pass" BOOLEAN NOT NULL DEFAULT true,
     "microbiological_pass" BOOLEAN NOT NULL DEFAULT true,
+    "pesticide_residues_pass" BOOLEAN NOT NULL DEFAULT true,
+    "assay_parameters" JSONB,
     "document_id" UUID,
     "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
@@ -514,10 +534,13 @@ CREATE TABLE "rfqs" (
     "id" UUID NOT NULL,
     "reference_no" VARCHAR(50) NOT NULL,
     "buyer_organization_id" UUID NOT NULL,
+    "title" VARCHAR(255),
     "status" "RfqStatus" NOT NULL DEFAULT 'DRAFT',
     "target_delivery_date" DATE NOT NULL,
     "payment_terms" VARCHAR(100) NOT NULL DEFAULT '30_DAYS_ESCROW',
     "delivery_state" VARCHAR(100) NOT NULL,
+    "delivery_pincode" VARCHAR(20),
+    "notes" TEXT,
     "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT "rfqs_pkey" PRIMARY KEY ("id")
@@ -538,12 +561,15 @@ CREATE TABLE "rfq_items" (
 -- CreateTable
 CREATE TABLE "supplier_quotes" (
     "id" UUID NOT NULL,
+    "quote_number" VARCHAR(50),
     "rfq_id" UUID NOT NULL,
     "supplier_organization_id" UUID NOT NULL,
     "quoted_unit_price" DECIMAL(12,2) NOT NULL,
+    "moq_offered" INTEGER DEFAULT 1,
     "lead_time_days" INTEGER NOT NULL,
     "quote_validity_date" DATE NOT NULL,
     "status" "SupplierQuoteStatus" NOT NULL DEFAULT 'SUBMITTED',
+    "notes" TEXT,
     "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT "supplier_quotes_pkey" PRIMARY KEY ("id")
@@ -558,7 +584,9 @@ CREATE TABLE "purchase_orders" (
     "buyer_org_id" UUID NOT NULL,
     "supplier_org_id" UUID NOT NULL,
     "total_amount" DECIMAL(12,2) NOT NULL,
+    "advance_amount" DECIMAL(12,2) DEFAULT 0.00,
     "gst_amount" DECIMAL(12,2) NOT NULL,
+    "delivery_terms" VARCHAR(100),
     "status" VARCHAR(30) NOT NULL DEFAULT 'ISSUED',
     "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
@@ -570,6 +598,8 @@ CREATE TABLE "production_milestones" (
     "id" UUID NOT NULL,
     "po_id" UUID NOT NULL,
     "milestone_name" VARCHAR(100) NOT NULL,
+    "description" TEXT,
+    "target_date" DATE,
     "status" "MilestoneStatus" NOT NULL DEFAULT 'PENDING',
     "proof_document_id" UUID,
     "completed_at" TIMESTAMPTZ,
@@ -612,6 +642,8 @@ CREATE TABLE "orders" (
     "shipping_amount" DECIMAL(12,2) NOT NULL DEFAULT 0.00,
     "grand_total" DECIMAL(12,2) NOT NULL,
     "shipping_address" JSONB NOT NULL,
+    "billing_address" JSONB,
+    "gstin" VARCHAR(15),
     "awb_number" VARCHAR(100),
     "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
@@ -807,6 +839,9 @@ CREATE INDEX "document_audits_document_id_created_at_idx" ON "document_audits"("
 CREATE INDEX "verification_submissions_organization_id_status_idx" ON "verification_submissions"("organization_id", "status");
 
 -- CreateIndex
+CREATE UNIQUE INDEX "categories_slug_key" ON "categories"("slug");
+
+-- CreateIndex
 CREATE INDEX "categories_parent_id_idx" ON "categories"("parent_id");
 
 -- CreateIndex
@@ -829,6 +864,9 @@ CREATE INDEX "products_slug_idx" ON "products"("slug");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "product_variants_sku_key" ON "product_variants"("sku");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "product_variants_barcode_key" ON "product_variants"("barcode");
 
 -- CreateIndex
 CREATE INDEX "product_variants_product_id_idx" ON "product_variants"("product_id");
@@ -883,6 +921,9 @@ CREATE INDEX "rfqs_buyer_organization_id_status_idx" ON "rfqs"("buyer_organizati
 
 -- CreateIndex
 CREATE INDEX "rfq_items_rfq_id_idx" ON "rfq_items"("rfq_id");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "supplier_quotes_quote_number_key" ON "supplier_quotes"("quote_number");
 
 -- CreateIndex
 CREATE INDEX "supplier_quotes_rfq_id_status_idx" ON "supplier_quotes"("rfq_id", "status");
@@ -1230,7 +1271,7 @@ ALTER TABLE "rfq_items"
   ADD CONSTRAINT "chk_rfq_items_target_price_positive" CHECK ("target_unit_price" IS NULL OR "target_unit_price" > 0);
 
 ALTER TABLE "supplier_quotes"
-  ADD CONSTRAINT "chk_supplier_quotes_price_positive" CHECK ("unit_price_offered" > 0);
+  ADD CONSTRAINT "chk_supplier_quotes_price_positive" CHECK ("quoted_unit_price" > 0);
 
 -- ==============================================================================
 -- HIGH-PERFORMANCE GIN & COMPOSITE INDEXES

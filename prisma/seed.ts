@@ -18,56 +18,72 @@ async function main() {
   const categoriesData = [
     {
       id: 'classical-asava-arishta',
+      slug: 'classical-asava-arishta',
       title: 'Classical Asava & Arishta',
+      description: 'Authentic classical naturally fermented biomedical liquid formulations.',
       displayOrder: 1,
       iconUrl: '/icons/categories/asava.svg',
       isActive: true,
     },
     {
       id: 'medicated-ghruta-taila',
+      slug: 'medicated-ghruta-taila',
       title: 'Medicated Ghruta & Taila',
+      description: 'Lipid-soluble medicated cow ghee and sesame oils for internal and external therapies.',
       displayOrder: 2,
       iconUrl: '/icons/categories/taila.svg',
       isActive: true,
     },
     {
       id: 'vati-gutika',
+      slug: 'vati-gutika',
       title: 'Vati & Gutika (Tablets/Pills)',
+      description: 'Compressed herbal pills and classical guggulu rasayanas.',
       displayOrder: 3,
       iconUrl: '/icons/categories/vati.svg',
       isActive: true,
     },
     {
       id: 'churna-kwatha',
+      slug: 'churna-kwatha',
       title: 'Churna & Kwatha (Powders & Decoctions)',
+      description: 'Micro-pulverized herbal powders and coarse decoctions.',
       displayOrder: 4,
       iconUrl: '/icons/categories/churna.svg',
       isActive: true,
     },
     {
       id: 'bhasma-rasashastra',
+      slug: 'bhasma-rasashastra',
       title: 'Bhasma & Rasashastra Formulations',
+      description: 'Purified mineral, metal calces and herbomineral nano-compounds.',
       displayOrder: 5,
       iconUrl: '/icons/categories/bhasma.svg',
       isActive: true,
     },
     {
       id: 'avaleha-paka',
+      slug: 'avaleha-paka',
       title: 'Avaleha & Paka (Herbal Jams)',
+      description: 'Nutritive semi-solid herbal electuaries and confections.',
       displayOrder: 6,
       iconUrl: '/icons/categories/avaleha.svg',
       isActive: true,
     },
     {
       id: 'standardized-extracts',
+      slug: 'standardized-extracts',
       title: 'Standardized Herbal Extracts (Ghan Satva)',
+      description: 'Aqueous dried extracts standardized to statutory biomarker percentages.',
       displayOrder: 7,
       iconUrl: '/icons/categories/extracts.svg',
       isActive: true,
     },
     {
       id: 'ayush-cosmetics-topicals',
+      slug: 'ayush-cosmetics-topicals',
       title: 'AYUSH Cosmetics & Topical Ointments',
+      description: 'Therapeutic and beautifying herbal skin and hair care topicals.',
       displayOrder: 8,
       iconUrl: '/icons/categories/cosmetics.svg',
       isActive: true,
@@ -172,6 +188,10 @@ async function main() {
       gstin: '32AABCK1234F1Z5',
       ayushLicenseNo: 'AYU-KL-MFG-2021-049',
       licenseValidUntil: new Date('2028-12-31'),
+      addressLine1: 'Plot 45, Aluva Industrial Development Area',
+      city: 'Kochi',
+      state: 'Kerala',
+      postalCode: '683101',
       verificationLevel: 3,
       isVerified: true,
       status: OrganizationStatus.ACTIVE,
@@ -189,6 +209,10 @@ async function main() {
       gstin: '27AABCD5678G1Z8',
       ayushLicenseNo: 'AYU-MH-MFG-2019-112',
       licenseValidUntil: new Date('2029-06-30'),
+      addressLine1: 'Gala 12, Dhanvantari Industrial Park, MIDC',
+      city: 'Pune',
+      state: 'Maharashtra',
+      postalCode: '411018',
       verificationLevel: 4,
       isVerified: true,
       status: OrganizationStatus.ACTIVE,
@@ -204,6 +228,10 @@ async function main() {
       constitution: BusinessConstitution.LLP,
       panNumber: 'AABCA9012H',
       gstin: '29AABCA9012H1Z2',
+      addressLine1: 'Building B3, Indian Logistics Park, Mankoli',
+      city: 'Bhiwandi',
+      state: 'Maharashtra',
+      postalCode: '421302',
       verificationLevel: 2,
       isVerified: true,
       status: OrganizationStatus.ACTIVE,
@@ -749,15 +777,30 @@ async function main() {
   ];
 
   for (const p of productsSeedData) {
+    const dosageForm = p.title.includes('Tablets') || p.title.includes('Pills') ? 'Vati (Tablets)' 
+      : p.title.includes('Powder') ? 'Churna (Powder)' 
+      : p.title.includes('Oil') ? 'Taila (Medicated Oil)' 
+      : p.title.includes('Ghee') ? 'Ghruta (Medicated Ghee)'
+      : p.title.includes('Jam') ? 'Avaleha (Confection)'
+      : p.title.includes('Extract') ? 'Ghan Satva (Extract)'
+      : 'Asava / Arishta (Liquid)';
+
     const product = await prisma.product.upsert({
       where: { slug: p.slug },
       update: {
         title: p.title,
         ayurvedicName: p.ayurvedicName,
+        shortDescription: `${p.title} - Classical formulation referenced in ${p.classicalReference || 'API'}.`,
+        fullDescription: `Authentic Ayurvedic formulation prepared strictly in accordance with statutory guidelines and Schedule T Good Manufacturing Practices. Latin Actives: ${p.latinBinomials.join(', ')}.`,
         categoryId: p.categoryId,
         classicalReference: p.classicalReference,
         latinBinomials: p.latinBinomials,
         formulationType: p.formulationType,
+        dosageForm,
+        indications: ['Digestive balance', 'Vata-Pitta equilibrium', 'Tissue rejuvenation'],
+        contraindications: p.containsScheduleE1 ? ['To be consumed strictly under prescription of registered Ayurvedic Medical Practitioner'] : [],
+        ayushLicenseNo: 'AYU-KL-MFG-2021-049',
+        images: [`/images/products/${p.slug}.webp`],
         containsScheduleE1: p.containsScheduleE1,
         scheduleE1Notes: p.scheduleE1Notes,
         verificationLevel: p.verificationLevel,
@@ -768,10 +811,17 @@ async function main() {
         slug: p.slug,
         title: p.title,
         ayurvedicName: p.ayurvedicName,
+        shortDescription: `${p.title} - Classical formulation referenced in ${p.classicalReference || 'API'}.`,
+        fullDescription: `Authentic Ayurvedic formulation prepared strictly in accordance with statutory guidelines and Schedule T Good Manufacturing Practices. Latin Actives: ${p.latinBinomials.join(', ')}.`,
         categoryId: p.categoryId,
         classicalReference: p.classicalReference,
         latinBinomials: p.latinBinomials,
         formulationType: p.formulationType,
+        dosageForm,
+        indications: ['Digestive balance', 'Vata-Pitta equilibrium', 'Tissue rejuvenation'],
+        contraindications: p.containsScheduleE1 ? ['To be consumed strictly under prescription of registered Ayurvedic Medical Practitioner'] : [],
+        ayushLicenseNo: 'AYU-KL-MFG-2021-049',
+        images: [`/images/products/${p.slug}.webp`],
         containsScheduleE1: p.containsScheduleE1,
         scheduleE1Notes: p.scheduleE1Notes,
         verificationLevel: p.verificationLevel,
@@ -780,10 +830,12 @@ async function main() {
     });
 
     for (const v of p.variants) {
+      const barcode = `890${v.sku.slice(3, 12).replace(/[^0-9]/g, '1').padEnd(10, '0')}`;
       const variant = await prisma.productVariant.upsert({
         where: { sku: v.sku },
         update: {
           packagingSize: v.packagingSize,
+          barcode,
           retailMrp: v.retailMrp,
           sellingPrice: v.sellingPrice,
           baseMoq: v.baseMoq,
@@ -793,6 +845,7 @@ async function main() {
         create: {
           productId: product.id,
           sku: v.sku,
+          barcode,
           packagingSize: v.packagingSize,
           retailMrp: v.retailMrp,
           sellingPrice: v.sellingPrice,
@@ -817,6 +870,15 @@ async function main() {
           nablReportNo: `NABL-AYU-2026-${v.sku.slice(3, 7)}`,
           heavyMetalsPass: true,
           microbiologicalPass: true,
+          pesticideResiduesPass: true,
+          assayParameters: {
+            leadPpm: 2.1,
+            arsenicPpm: 0.8,
+            mercuryPpm: 0.1,
+            cadmiumPpm: 0.2,
+            totalBacterialCountCfuG: 120,
+            yeastAndMouldCfuG: 15,
+          },
         },
       });
 

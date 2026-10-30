@@ -48,13 +48,13 @@ export interface Product extends BaseEntity {
   formulationType: FormulationType;
   classicalTextRef?: string | null;
   latinBinomials: string[];
-  activeIngredients: Record<string, unknown>;
-  dosageForm: string;
+  activeIngredients?: Record<string, unknown> | null;
+  dosageForm?: string | null;
   indications: string[];
   contraindications: string[];
   isScheduleE1: boolean;
   scheduleE1Warning?: string | null;
-  ayushLicenseNo: string;
+  ayushLicenseNo?: string | null;
   verificationLevel: number;
   status: ProductStatus;
   rejectionReason?: string | null;
@@ -64,6 +64,7 @@ export interface Product extends BaseEntity {
 export interface ProductVariant extends BaseEntity {
   productId: ID;
   sku: string;
+  barcode?: string | null;
   packagingSize: string;
   retailMrp: number;
   sellingPrice: number;
@@ -81,6 +82,8 @@ export interface BatchCOA extends BaseEntity {
   nablReportNo: string;
   heavyMetalsPass: boolean;
   microbiologicalPass: boolean;
+  pesticideResiduesPass?: boolean;
+  assayParameters?: Record<string, unknown> | null;
   documentId?: ID | null;
 }
 

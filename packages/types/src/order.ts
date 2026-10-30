@@ -57,6 +57,8 @@ export interface Order extends BaseEntity {
   shippingAmount: number;
   grandTotal: number;
   shippingAddress: Record<string, unknown>;
+  billingAddress?: Record<string, unknown> | null;
+  gstin?: string | null;
   awbNumber?: string | null;
 }
 

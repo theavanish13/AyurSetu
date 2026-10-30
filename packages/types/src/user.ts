@@ -68,6 +68,7 @@ export interface User extends BaseEntity {
   emailVerified: boolean;
   phoneVerified: boolean;
   avatarUrl?: string | null;
+  deletedAt?: Date | string | null;
 }
 
 export interface UserSession extends BaseEntity {

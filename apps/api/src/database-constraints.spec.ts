@@ -187,6 +187,62 @@ describe('AyurSetu Database Statutory Constraints & Referential Integrity', () =
       const batchField = orderItemModel?.fields.find((f) => f.name === 'batchCOA');
       expect(batchField?.relationOnDelete).toBe('Restrict');
     });
+
+    it('should have all statutory and regulatory fields on Product model', () => {
+      const productModel = models.find((m) => m.name === 'Product');
+      expect(productModel).toBeDefined();
+      const fieldNames = productModel?.fields.map((f) => f.name);
+      expect(fieldNames).toContain('shortDescription');
+      expect(fieldNames).toContain('fullDescription');
+      expect(fieldNames).toContain('dosageForm');
+      expect(fieldNames).toContain('indications');
+      expect(fieldNames).toContain('contraindications');
+      expect(fieldNames).toContain('ayushLicenseNo');
+      expect(fieldNames).toContain('images');
+      expect(fieldNames).toContain('containsScheduleE1');
+      expect(fieldNames).toContain('scheduleE1Notes');
+      expect(fieldNames).toContain('rejectionReason');
+    });
+
+    it('should have barcode field on ProductVariant model', () => {
+      const variantModel = models.find((m) => m.name === 'ProductVariant');
+      expect(variantModel).toBeDefined();
+      const fieldNames = variantModel?.fields.map((f) => f.name);
+      expect(fieldNames).toContain('barcode');
+    });
+
+    it('should have pesticideResiduesPass and assayParameters on BatchCOA model', () => {
+      const coaModel = models.find((m) => m.name === 'BatchCOA');
+      expect(coaModel).toBeDefined();
+      const fieldNames = coaModel?.fields.map((f) => f.name);
+      expect(fieldNames).toContain('pesticideResiduesPass');
+      expect(fieldNames).toContain('assayParameters');
+    });
+
+    it('should have registered office address fields on Organization model', () => {
+      const orgModel = models.find((m) => m.name === 'Organization');
+      expect(orgModel).toBeDefined();
+      const fieldNames = orgModel?.fields.map((f) => f.name);
+      expect(fieldNames).toContain('addressLine1');
+      expect(fieldNames).toContain('city');
+      expect(fieldNames).toContain('state');
+      expect(fieldNames).toContain('postalCode');
+    });
+
+    it('should have DPDPA deletedAt field on User model', () => {
+      const userModel = models.find((m) => m.name === 'User');
+      expect(userModel).toBeDefined();
+      const fieldNames = userModel?.fields.map((f) => f.name);
+      expect(fieldNames).toContain('deletedAt');
+    });
+
+    it('should have B2B billing and GSTIN fields on Order model', () => {
+      const orderModel = models.find((m) => m.name === 'Order');
+      expect(orderModel).toBeDefined();
+      const fieldNames = orderModel?.fields.map((f) => f.name);
+      expect(fieldNames).toContain('billingAddress');
+      expect(fieldNames).toContain('gstin');
+    });
   });
 });
 

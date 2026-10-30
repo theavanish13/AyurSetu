@@ -27,7 +27,10 @@ export interface RFQ extends BaseEntity {
   buyerOrganizationId: ID;
   title: string;
   deliveryPincode: string;
+  deliveryState?: string | null;
   targetDeliveryDate?: Date | string | null;
+  paymentTerms?: string | null;
+  notes?: string | null;
   status: RfqStatus;
 }
 
@@ -36,6 +39,7 @@ export interface RFQItem extends BaseEntity {
   variantId: ID;
   quantityRequested: number;
   targetUnitPrice?: number | null;
+  packagingSpec?: string | null;
 }
 
 export interface SupplierQuote extends BaseEntity {
@@ -46,6 +50,7 @@ export interface SupplierQuote extends BaseEntity {
   moqOffered: number;
   leadTimeDays: number;
   paymentTerms?: string | null;
+  notes?: string | null;
   validUntil: Date | string;
   status: SupplierQuoteStatus;
 }
@@ -58,6 +63,7 @@ export interface PurchaseOrder extends BaseEntity {
   supplierOrgId: ID;
   totalAmount: number;
   advanceAmount: number;
+  deliveryTerms?: string | null;
   status: string;
 }
 

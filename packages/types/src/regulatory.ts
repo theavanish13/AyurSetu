@@ -71,7 +71,7 @@ export interface RegulatoryApplication extends BaseEntity {
   applicantId: ID;
   organizationId: ID;
   serviceType: string;
-  stateAyushAuthority: string;
+  stateAyushAuthority?: string | null;
   formData: Record<string, unknown>;
   status: ApplicationStatus;
 }
