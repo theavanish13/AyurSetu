@@ -1,8 +1,9 @@
-import { Controller, Get, Param, Query, Patch, Body, HttpCode, HttpStatus } from '@nestjs/common';
+import { Controller, Get, Post, Param, Query, Patch, Body, HttpCode, HttpStatus } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse, ApiParam } from '@nestjs/swagger';
 import { ProductsService } from './products.service';
 import { ProductQueryDto } from './dto/product-query.dto';
 import { UpdateProductStatusDto } from './dto/update-product-status.dto';
+import { CreateProductDto } from './dto/create-products.dto';
 
 @ApiTags('Products')
 @Controller('products')
@@ -14,6 +15,22 @@ export class ProductsController {
   @ApiResponse({ status: 200, description: 'Filtered products retrieved successfully' })
   async findAll(@Query() query: ProductQueryDto) {
     return this.productsService.findAll(query);
+  }
+
+  @Post()
+  @HttpCode(HttpStatus.CREATED)
+  @ApiOperation({ summary: 'Create and upload new product formulation under specified category' })
+  @ApiResponse({ status: 201, description: 'Product created and registered in catalog successfully' })
+  async create(@Body() dto: CreateProductDto) {
+    return this.productsService.create(dto);
+  }
+
+  @Post('admin')
+  @HttpCode(HttpStatus.CREATED)
+  @ApiOperation({ summary: 'Admin create and upload new product formulation under specified category' })
+  @ApiResponse({ status: 201, description: 'Product created and registered in catalog successfully' })
+  async createAdmin(@Body() dto: CreateProductDto) {
+    return this.productsService.create(dto);
   }
 
   @Get('admin/catalog')

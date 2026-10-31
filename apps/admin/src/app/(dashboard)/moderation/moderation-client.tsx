@@ -14,6 +14,7 @@ import {
   FileCheck2,
   AlertCircle,
   ExternalLink,
+  Plus,
 } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -22,6 +23,7 @@ import {
   ModerationCatalogItem,
   CatalogCounts,
 } from "@/services/catalog-moderation.service";
+import { ProductUploadModal } from "./product-upload-modal";
 
 const STATUTORY_REJECTION_REASONS = [
   "Rule 161: Missing conspicuous red vertical caution border for Schedule E(1) poisonous herb.",
@@ -58,6 +60,9 @@ export function ModerationClient() {
 
   // Dossier Modal State
   const [dossierTarget, setDossierTarget] = useState<ModerationCatalogItem | null>(null);
+
+  // Upload Product Modal State
+  const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
 
   const loadData = async () => {
     setLoading(true);
@@ -171,6 +176,14 @@ export function ModerationClient() {
         </div>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setIsUploadModalOpen(true)}
+            className="px-3.5 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-lg flex items-center gap-1.5 shadow-xs transition-colors"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            Upload Product
+          </button>
           <button
             type="button"
             onClick={loadData}
@@ -699,6 +712,16 @@ export function ModerationClient() {
           </div>
         </div>
       )}
+
+      {/* Product Upload Modal */}
+      <ProductUploadModal
+        isOpen={isUploadModalOpen}
+        onClose={() => setIsUploadModalOpen(false)}
+        onSuccess={() => {
+          setIsUploadModalOpen(false);
+          loadData();
+        }}
+      />
     </div>
   );
 }

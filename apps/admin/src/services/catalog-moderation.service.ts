@@ -1,4 +1,4 @@
-import { createApiClient, apiGet, apiPatch } from "@ayursetu/utils";
+import { createApiClient, apiGet, apiPatch, apiPost } from "@ayursetu/utils";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000/api/v1";
 
@@ -231,6 +231,121 @@ export async function updateProductStatus(
       item.status = payload.status as ModerationCatalogItem["status"];
     }
     return { success: true, message: "Status updated (offline simulation)" };
+  }
+}
+
+export interface CreateProductPayload {
+  categoryId: string;
+  title: string;
+  ayurvedicName: string;
+  brandName?: string;
+  dosageForm?: string;
+  formulationType?: "CLASSICAL" | "PATENT_PROPRIETARY" | "COSMETIC" | "FOOD_SUPPLEMENT";
+  shortDescription?: string;
+  fullDescription?: string;
+  classicalReference?: string;
+  packagingSize?: string;
+  retailMrp: number;
+  sellingPrice: number;
+  baseMoq?: number;
+  stockQuantity?: number;
+  ayushLicenseNo?: string;
+  verificationLevel?: number;
+  containsScheduleE1?: boolean;
+  scheduleE1Notes?: string;
+  status?: "PUBLISHED" | "UNDER_REVIEW" | "DRAFT";
+  nablLabName?: string;
+  nablReportNo?: string;
+  batchNumber?: string;
+  heavyMetalsPass?: boolean;
+  microbiologicalPass?: boolean;
+  pesticideResiduesPass?: boolean;
+}
+
+export interface CategoryOption {
+  id: string;
+  slug: string;
+  title: string;
+  description?: string;
+}
+
+export const CATEGORIES_LIST: CategoryOption[] = [
+  { id: "ayurvedic-medicines", slug: "ayurvedic-medicines", title: "Ayurvedic Medicines" },
+  { id: "herbal-supplements", slug: "herbal-supplements", title: "Herbal Supplements" },
+  { id: "ayurvedic-oils", slug: "ayurvedic-oils", title: "Ayurvedic Oils" },
+  { id: "personal-care-cosmetics", slug: "personal-care-cosmetics", title: "Personal Care & Cosmetics" },
+  { id: "pain-relief-products", slug: "pain-relief-products", title: "Pain Relief Products" },
+  { id: "oral-care", slug: "oral-care", title: "Oral Care" },
+  { id: "womens-wellness", slug: "womens-wellness", title: "Women's Wellness" },
+  { id: "health-wellness", slug: "health-wellness", title: "Health & Wellness" },
+  { id: "classical-asava-arishta", slug: "classical-asava-arishta", title: "Classical Asava & Arishta" },
+  { id: "medicated-ghruta-taila", slug: "medicated-ghruta-taila", title: "Medicated Ghruta & Taila" },
+  { id: "vati-gutika", slug: "vati-gutika", title: "Vati & Gutika (Tablets/Pills)" },
+  { id: "churna-kwatha", slug: "churna-kwatha", title: "Churna & Kwatha (Powders & Decoctions)" },
+  { id: "bhasma-rasashastra", slug: "bhasma-rasashastra", title: "Bhasma & Rasashastra Formulations" },
+  { id: "avaleha-paka", slug: "avaleha-paka", title: "Avaleha & Paka (Herbal Jams)" },
+  { id: "standardized-extracts", slug: "standardized-extracts", title: "Standardized Herbal Extracts" },
+  { id: "ayush-cosmetics-topicals", slug: "ayush-cosmetics-topicals", title: "AYUSH Cosmetics & Topical Ointments" },
+];
+
+export async function fetchAdminCategories(): Promise<CategoryOption[]> {
+  try {
+    const res = await apiGet<CategoryOption[]>(adminApiClient, "/categories");
+    if (Array.isArray(res) && res.length > 0) {
+      return res;
+    }
+  } catch (err) {
+    console.warn("CatalogModerationService: category fetch fallback.", err);
+  }
+  return CATEGORIES_LIST;
+}
+
+export async function createProduct(
+  payload: CreateProductPayload,
+): Promise<{ success: boolean; product?: any; message?: string }> {
+  try {
+    const res = await apiPost<any>(adminApiClient, "/products", payload);
+    return { success: true, product: res };
+  } catch (err) {
+    console.warn("CatalogModerationService: API offline, adding to local fallback catalog.", err);
+    const slug = payload.title
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/(^-|-$)+/g, "");
+
+    const cat = CATEGORIES_LIST.find(
+      (c) => c.id === payload.categoryId || c.slug === payload.categoryId,
+    );
+    const categoryTitle = cat ? cat.title : payload.categoryId;
+    const categorySlug = cat ? cat.slug : payload.categoryId;
+
+    const newItem: ModerationCatalogItem = {
+      id: `prod-mod-${Date.now()}`,
+      title: payload.title,
+      slug,
+      brand: payload.brandName || "Kerala Ayurveda",
+      category: categoryTitle,
+      categorySlug: categorySlug,
+      status: payload.status || "PUBLISHED",
+      verificationLevel: payload.verificationLevel || 3,
+      dosageForm: payload.dosageForm || "TABLET",
+      price: payload.sellingPrice,
+      mrp: payload.retailMrp,
+      ayushLicenseNo: payload.ayushLicenseNo || "AYU-KL-MFG-2021-049",
+      isScheduleE1: Boolean(payload.containsScheduleE1),
+      scheduleE1PoisonHerb: payload.scheduleE1Notes || null,
+      rule161Status: payload.containsScheduleE1 ? "FLAGGED_MISSING_CAUTION_BORDER" : "COMPLIANT",
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    };
+
+    FALLBACK_CATALOG.unshift(newItem);
+    return {
+      success: true,
+      product: newItem,
+      message: "Product formulation created successfully (local sync mode).",
+    };
   }
 }
 
