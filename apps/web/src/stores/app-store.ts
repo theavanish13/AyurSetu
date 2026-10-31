@@ -162,3 +162,4 @@ export const useAppStore = create<AppState>((set, get) => ({
   isLoggedIn: false,
   setIsLoggedIn: (logged) => set({ isLoggedIn: logged }),
 }));
+
