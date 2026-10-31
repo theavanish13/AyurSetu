@@ -131,11 +131,12 @@ export const useAppStore = create<AppState>((set, get) => ({
   chatMessages: [
     {
       me: false,
-      text: "Namaste! I can help with AYUSH licences, tracking orders or selling on AyurSetu.",
+      text: "Namaste! I’m the AyurSetu assistant. Ask about licensing, orders, selling or wholesale.",
       links: [
-        ["Licensing support", "/services"],
-        ["Order tracking", "#ordertrack"],
-        ["Become a seller", "/manufacturers"],
+        ["Licence process", "?licence"],
+        ["Track my order", "?track order"],
+        ["Become a seller", "?seller"],
+        ["Talk to a person", "?talk"],
       ],
     },
   ],

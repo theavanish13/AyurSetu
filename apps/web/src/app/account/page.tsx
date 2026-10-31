@@ -222,7 +222,8 @@ export default function AccountPage() {
                 : []),
               ["doccheck", "Licensing cases", "Track AYUSH licensing cases and consultant notes.", "/services/track"],
               ["store", "Shop products", "Browse verified Ayurvedic formulations.", "/shop"],
-              ["chat", "Get help", "Contact our team about an order, case or your account.", "/contact"],
+              ["doccheck", "Help Centre & FAQs", "Search answers on licensing, seller rules, returns, and account recovery.", "/help"],
+              ["chat", "Contact Support", "Reach our team about an order, case or your account.", "/contact"],
               ...(!isSeller
                 ? [["factory", "Sell on AyurSetu", "Register your business as a manufacturer or brand owner.", "/manufacturers"]]
                 : []),

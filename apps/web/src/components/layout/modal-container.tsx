@@ -1,10 +1,22 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { Icon } from "@/components/shared/icons-sprite";
 import { useAppStore } from "@/stores/app-store";
 import { PRODUCTS, IMG } from "@/lib/prototype-data";
+
+const SLOTS = ["10:00 AM", "11:00 AM", "12:30 PM", "2:00 PM", "3:30 PM", "5:00 PM"];
+
+const slotDays = () => {
+  const d: Date[] = [];
+  let t = new Date();
+  while (d.length < 6) {
+    t = new Date(t.getTime() + 864e5);
+    if (t.getDay() !== 0) d.push(new Date(t));
+  }
+  return d;
+};
 
 export function ModalContainer() {
   const {
@@ -16,8 +28,14 @@ export function ModalContainer() {
     addToCart,
     bookingTopic,
     setBookingTopic,
-    showToast,
   } = useAppStore();
+
+  const [selectedDay, setSelectedDay] = useState(0);
+  const [selectedSlot, setSelectedSlot] = useState<string | null>(null);
+  const [selectedMode, setSelectedMode] = useState("Video call");
+  const [bkName, setBkName] = useState("");
+  const [bkMobile, setBkMobile] = useState("");
+  const [isBooked, setIsBooked] = useState(false);
 
   const isOpen = !!quickViewProduct || isCompareModalOpen || !!bookingTopic;
 
@@ -25,9 +43,17 @@ export function ModalContainer() {
     setQuickViewProduct(null);
     setCompareModalOpen(false);
     setBookingTopic(null);
+    setIsBooked(false);
+    setSelectedSlot(null);
+    setSelectedDay(0);
+    setBkName("");
+    setBkMobile("");
   };
 
   if (!isOpen) return null;
+
+  const days = slotDays();
+  const activeDay = days[selectedDay] || days[0];
 
   return (
     <>
@@ -92,7 +118,7 @@ export function ModalContainer() {
                   </button>
                   <Link
                     className="btn btn-outline"
-                    href={`#product-${quickViewProduct.id}`}
+                    href={`/shop`}
                     onClick={closeAll}
                   >
                     View Details
@@ -113,26 +139,26 @@ export function ModalContainer() {
                 <table className="tbl">
                   <thead>
                     <tr>
-                      <th style={{ width: "20%" }}>Attribute</th>
+                      <th style={{ width: "22%" }}>Attribute</th>
                       {compare.map((id) => {
-                        const p = PRODUCTS.find((x) => x.id === id);
-                        if (!p) return null;
+                        const prod = PRODUCTS.find((p) => p.id === id);
+                        if (!prod) return null;
                         return (
-                          <th key={p.id} style={{ width: `${80 / compare.length}%` }}>
-                            {IMG[p.img] && (
-                              <img
-                                src={IMG[p.img]}
-                                alt={p.name}
-                                style={{
-                                  width: "60px",
-                                  height: "45px",
-                                  borderRadius: "6px",
-                                  objectFit: "cover",
-                                  marginBottom: "6px",
-                                }}
-                              />
-                            )}
-                            <div>{p.name}</div>
+                          <th key={id} style={{ width: "26%" }}>
+                            <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                              <span style={{ fontSize: "15px", fontWeight: 700 }}>
+                                {prod.name}
+                              </span>
+                              <span className="price" style={{ fontSize: "16px" }}>
+                                ₹{prod.price}
+                              </span>
+                              <button
+                                className="btn btn-primary btn-sm"
+                                onClick={() => addToCart(prod.id, 1)}
+                              >
+                                Add to Cart
+                              </button>
+                            </div>
                           </th>
                         );
                       })}
@@ -140,94 +166,36 @@ export function ModalContainer() {
                   </thead>
                   <tbody>
                     <tr>
-                      <td><b>Price</b></td>
-                      {compare.map((id) => {
-                        const p = PRODUCTS.find((x) => x.id === id);
-                        if (!p) return null;
-                        return (
-                          <td key={p.id}>
-                            <b>₹{p.price}</b>
-                            {p.mrp > 0 && <s className="muted" style={{ marginLeft: "6px" }}>₹{p.mrp}</s>}
-                          </td>
-                        );
-                      })}
+                      <td>Category</td>
+                      {compare.map((id) => (
+                        <td key={id}>{PRODUCTS.find((p) => p.id === id)?.cat || "—"}</td>
+                      ))}
                     </tr>
                     <tr>
-                      <td><b>Brand</b></td>
-                      {compare.map((id) => {
-                        const p = PRODUCTS.find((x) => x.id === id);
-                        return <td key={id}>{p?.brand}</td>;
-                      })}
+                      <td>Dosage Form</td>
+                      {compare.map((id) => (
+                        <td key={id}>{PRODUCTS.find((p) => p.id === id)?.form || "—"}</td>
+                      ))}
                     </tr>
                     <tr>
-                      <td><b>Category</b></td>
-                      {compare.map((id) => {
-                        const p = PRODUCTS.find((x) => x.id === id);
-                        return <td key={id}>{p?.cat}</td>;
-                      })}
+                      <td>Classification</td>
+                      {compare.map((id) => (
+                        <td key={id}>{PRODUCTS.find((p) => p.id === id)?.type || "—"}</td>
+                      ))}
                     </tr>
                     <tr>
-                      <td><b>Regulatory Type</b></td>
-                      {compare.map((id) => {
-                        const p = PRODUCTS.find((x) => x.id === id);
-                        return <td key={id}>{p?.type}</td>;
-                      })}
+                      <td>Pack Size</td>
+                      {compare.map((id) => (
+                        <td key={id}>{PRODUCTS.find((p) => p.id === id)?.size || "—"}</td>
+                      ))}
                     </tr>
                     <tr>
-                      <td><b>Form &amp; Pack</b></td>
+                      <td>Rating</td>
                       {compare.map((id) => {
-                        const p = PRODUCTS.find((x) => x.id === id);
+                        const prod = PRODUCTS.find((p) => p.id === id);
                         return (
                           <td key={id}>
-                            {p?.form} ({p?.size})
-                          </td>
-                        );
-                      })}
-                    </tr>
-                    <tr>
-                      <td><b>Wholesale MOQ</b></td>
-                      {compare.map((id) => {
-                        const p = PRODUCTS.find((x) => x.id === id);
-                        return (
-                          <td key={id}>
-                            ₹{p?.bulk} @ {p?.moq} units
-                          </td>
-                        );
-                      })}
-                    </tr>
-                    <tr>
-                      <td><b>Seller Status</b></td>
-                      {compare.map((id) => {
-                        const p = PRODUCTS.find((x) => x.id === id);
-                        return (
-                          <td key={id}>
-                            {p?.v ? (
-                              <span className="chip">
-                                <Icon name="shield" /> Verified
-                              </span>
-                            ) : (
-                              <span className="chip grey">Pending</span>
-                            )}
-                          </td>
-                        );
-                      })}
-                    </tr>
-                    <tr>
-                      <td><b>Action</b></td>
-                      {compare.map((id) => {
-                        const p = PRODUCTS.find((x) => x.id === id);
-                        if (!p) return null;
-                        return (
-                          <td key={p.id}>
-                            <button
-                              className="btn btn-primary btn-sm"
-                              onClick={() => {
-                                addToCart(p.id, 1);
-                                closeAll();
-                              }}
-                            >
-                              Add to Cart
-                            </button>
+                            ★ {prod?.r || "—"} ({prod?.n || 0} reviews)
                           </td>
                         );
                       })}
@@ -238,43 +206,129 @@ export function ModalContainer() {
             </div>
           )}
 
-          {/* Consultation Booking Modal */}
+          {/* Exact Prototype Consultation Booking Modal */}
           {bookingTopic && (
-            <div>
-              <span className="chip" style={{ marginBottom: "10px" }}>Consultation Booking</span>
-              <h2>Book a 20-min Regulatory Session</h2>
-              <p className="muted" style={{ margin: "8px 0 20px" }}>
-                Topic: <b>{bookingTopic}</b>. Connect with an AYUSH licensing specialist.
-              </p>
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  showToast("Consultation booked! A calendar invite has been sent.");
-                  closeAll();
-                }}
-                style={{ display: "flex", flexDirection: "column", gap: "14px" }}
-              >
-                <div className="field">
-                  <label htmlFor="bkName">Your Full Name</label>
-                  <input className="input" id="bkName" required placeholder="Dr. / Mr. / Ms." />
+            isBooked ? (
+              <div className="success" style={{ padding: "10px 0" }}>
+                <div className="big">
+                  <Icon name="check" />
                 </div>
-                <div className="field">
-                  <label htmlFor="bkEmail">Email Address</label>
-                  <input className="input" id="bkEmail" type="email" required placeholder="name@company.com" />
-                </div>
-                <div className="field">
-                  <label htmlFor="bkPhone">Mobile Phone (WhatsApp)</label>
-                  <input className="input" id="bkPhone" type="tel" required placeholder="+91 98765 43210" />
-                </div>
-                <button type="submit" className="btn btn-primary btn-block" style={{ marginTop: "10px" }}>
-                  Confirm Free Booking
+                <h2>Consultation booked</h2>
+                <p className="muted">
+                  {activeDay.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })} at {selectedSlot} · {selectedMode}
+                </p>
+                <span className="ref">
+                  AS-BK-{activeDay.getDate() * 97 + (selectedSlot ? SLOTS.indexOf(selectedSlot) : 0) * 13 + 1000}
+                </span>
+                <p className="muted" style={{ fontSize: "13.5px", maxWidth: "42ch" }}>
+                  We’ll send the meeting link and a reminder by SMS and email. Keep your product details and any existing licences handy.
+                </p>
+                <button className="btn btn-primary" onClick={closeAll}>
+                  Done
                 </button>
-              </form>
-            </div>
+              </div>
+            ) : (
+              <div>
+                <span className="eyebrow">Book a consultation</span>
+                <h2 style={{ margin: "12px 0 4px" }}>Choose a time</h2>
+                <p className="muted" style={{ marginBottom: "18px" }}>
+                  {bookingTopic} · 20 minutes · free introductory call
+                </p>
+
+                <div className="bk-days">
+                  {days.map((d, k) => (
+                    <button
+                      key={k}
+                      type="button"
+                      className={`bk-day ${selectedDay === k ? "on" : ""}`}
+                      onClick={() => setSelectedDay(k)}
+                    >
+                      <small>{d.toLocaleDateString("en-IN", { weekday: "short" })}</small>
+                      <b>{d.getDate()}</b>
+                      <small>{d.toLocaleDateString("en-IN", { month: "short" })}</small>
+                    </button>
+                  ))}
+                </div>
+
+                <div className="bk-slots">
+                  {SLOTS.map((s, k) => {
+                    const full = (selectedDay * 3 + k) % 5 === 1;
+                    return (
+                      <button
+                        key={s}
+                        type="button"
+                        className={`bk-slot ${selectedSlot === s ? "on" : ""}`}
+                        disabled={full}
+                        onClick={() => setSelectedSlot(s)}
+                      >
+                        {full ? "Booked" : s}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="seg" style={{ margin: "16px 0" }}>
+                  {["Video call", "Phone call", "Office visit"].map((m) => (
+                    <button
+                      key={m}
+                      type="button"
+                      className={selectedMode === m ? "on" : ""}
+                      onClick={() => setSelectedMode(m)}
+                    >
+                      {m}
+                    </button>
+                  ))}
+                </div>
+
+                <form
+                  className="form"
+                  id="bookForm"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    if (selectedSlot) {
+                      setIsBooked(true);
+                    }
+                  }}
+                >
+                  <div className="field">
+                    <label htmlFor="bk1">
+                      Full name <span className="req">*</span>
+                    </label>
+                    <input
+                      className="input"
+                      id="bk1"
+                      required
+                      value={bkName}
+                      onChange={(e) => setBkName(e.target.value)}
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="bk2">
+                      Mobile <span className="req">*</span>
+                    </label>
+                    <input
+                      className="input"
+                      id="bk2"
+                      type="tel"
+                      required
+                      value={bkMobile}
+                      onChange={(e) => setBkMobile(e.target.value)}
+                    />
+                  </div>
+                  <button
+                    className="btn btn-primary field full"
+                    type="submit"
+                    disabled={!selectedSlot}
+                    style={{ opacity: selectedSlot ? 1 : 0.5 }}
+                  >
+                    {selectedSlot ? `Confirm ${selectedSlot}` : "Select a time slot"}
+                  </button>
+                </form>
+              </div>
+            )
           )}
         </div>
       </div>
     </>
   );
 }
-
