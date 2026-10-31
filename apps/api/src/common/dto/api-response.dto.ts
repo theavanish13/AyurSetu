@@ -70,3 +70,4 @@ export class StandardErrorResponseDto {
   @ApiProperty({ example: '/api/v1/regulatory/applications', description: 'Canonical request URL path' })
   path!: string;
 }
+

@@ -17,3 +17,4 @@ export interface ChainVerificationResult {
   brokenAtId?: string;
   verifiedAt: string;
 }
+

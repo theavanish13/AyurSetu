@@ -35,3 +35,4 @@ export class QueryAuditLogsDto extends PaginationQueryDto {
   @IsDateString()
   endDate?: string;
 }
+
