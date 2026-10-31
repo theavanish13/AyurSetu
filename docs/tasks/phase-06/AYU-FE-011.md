@@ -2,10 +2,10 @@
 
 **Phase:** Phase 06 – Frontend Architecture & Design System  
 **Task ID:** `AYU-FE-011`  
-**Status:** `BACKLOG`  
+**Status:** `COMPLETED`  
 **Priority:** `MEDIUM`  
 **Lead Workstream:** Frontend UI Engineering Team  
-**Primary Deliverables:** Error boundaries and loading states in apps/web/src/app/ and apps/admin/src/app/  
+**Primary Deliverables:** Error boundaries, loading skeletons, 404 pages, empty states, and offline detection in apps/web/, apps/admin/, and packages/ui/  
 
 ---
 
@@ -75,7 +75,21 @@ This task is part of **Phase 06 (Frontend Architecture & Design System)** of the
 ## 4. Technical File Touchpoints
 
 The following repository files and directories are directly touched or created by this task:
-* `apps/web/src/app/`
+* `packages/ui/src/components/skeleton.tsx` (Core skeleton primitive and composites for products, grids, PDPs, admin tables, and regulatory dashboards)
+* `packages/ui/src/components/empty-state.tsx` (Authentic empty states for cart, quote tray, search results, wishlist, cases, and filters)
+* `packages/ui/src/components/offline-banner.tsx` (Client-side offline network detection banner with sync toast)
+* `packages/ui/src/components/error-boundary-view.tsx` (Authentic error boundary presentation component with retry and support actions)
+* `packages/ui/src/loading-error.test.ts` (Automated unit tests for error, loading, empty states, and offline banner)
+* `apps/web/src/app/error.tsx` (Global client error boundary for web application)
+* `apps/web/src/app/loading.tsx` (Global suspense skeleton screen for marketplace)
+* `apps/web/src/app/not-found.tsx` (404 page matching prototype with botanical illustration and category pills)
+* `apps/web/src/app/layout.tsx` (Integration of SkipToContent and OfflineBanner)
+* `apps/admin/src/app/error.tsx` (Global client error boundary for admin portal)
+* `apps/admin/src/app/loading.tsx` (Global suspense skeleton screen for admin portal)
+* `apps/admin/src/app/not-found.tsx` (404 page for admin backoffice)
+* `apps/admin/src/app/(dashboard)/error.tsx` (Route-level error boundary for admin dashboard)
+* `apps/admin/src/app/(dashboard)/loading.tsx` (Suspense skeleton for regulatory queues and tables)
+* `apps/admin/src/app/layout.tsx` (Integration of SkipToContent and OfflineBanner)
 
 ---
 
@@ -89,13 +103,13 @@ The following repository files and directories are directly touched or created b
 
 ## 6. Acceptance Criteria Checklist
 
-- [ ] Graceful error boundaries prevent unhandled exceptions from crashing the application
-- [ ] Skeleton loaders match final rendered component dimensions to prevent Cumulative Layout Shift (CLS)
-- [ ] `AYU-FE-011-01`: Implement global and route-level error.tsx boundaries with retry button and error reporting fully implemented and verified
-- [ ] `AYU-FE-011-02`: Implement loading.tsx skeleton screens for product grid, PDP, regulatory dashboard, and admin tables fully implemented and verified
-- [ ] `AYU-FE-011-03`: Implement not-found.tsx 404 page with authentic Ayurvedic botanical illustrations and category navigation fully implemented and verified
-- [ ] `AYU-FE-011-04`: Implement empty state components for empty cart, empty quote tray, and empty search results fully implemented and verified
-- [ ] `AYU-FE-011-05`: Implement offline detection banner alerting users when network connectivity is lost fully implemented and verified
+- [x] Graceful error boundaries prevent unhandled exceptions from crashing the application
+- [x] Skeleton loaders match final rendered component dimensions to prevent Cumulative Layout Shift (CLS)
+- [x] `AYU-FE-011-01`: Implement global and route-level error.tsx boundaries with retry button and error reporting fully implemented and verified
+- [x] `AYU-FE-011-02`: Implement loading.tsx skeleton screens for product grid, PDP, regulatory dashboard, and admin tables fully implemented and verified
+- [x] `AYU-FE-011-03`: Implement not-found.tsx 404 page with authentic Ayurvedic botanical illustrations and category navigation fully implemented and verified
+- [x] `AYU-FE-011-04`: Implement empty state components for empty cart, empty quote tray, and empty search results fully implemented and verified
+- [x] `AYU-FE-011-05`: Implement offline detection banner alerting users when network connectivity is lost fully implemented and verified
 
 ---
 

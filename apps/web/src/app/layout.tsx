@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Figtree, Lora } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
+import { SkipToContent, OfflineBanner } from "@ayursetu/ui";
 import { IconsSprite } from "@/components/shared/icons-sprite";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
@@ -51,6 +52,12 @@ export default function RootLayout({
       </head>
       <body>
         <Providers>
+          {/* Skip Navigation Link for Screen Readers (WCAG 2.1 AA) */}
+          <SkipToContent targetId="app" />
+
+          {/* Network Offline Detection Banner (AYU-FE-011-05) */}
+          <OfflineBanner />
+
           {/* SVG Symbol Sprite Sheet */}
           <IconsSprite />
 
