@@ -44,12 +44,12 @@ export function Footer() {
           {/* Services Column */}
           <div>
             <h5>Services</h5>
-            <Link href="#service-mfg">Manufacturing Licence</Link>
-            <Link href="#service-label">Label &amp; Claims Review</Link>
-            <Link href="#service-gmp">GMP Guidance</Link>
-            <Link href="#service-export">Export Support</Link>
-            <Link href="#classify">Classification Checker</Link>
-            <Link href="#track">Track Application</Link>
+            <Link href="/services/manufacturing-licence">Manufacturing Licence</Link>
+            <Link href="/services/label-claims-review">Label &amp; Claims Review</Link>
+            <Link href="/services/gmp-compliance">GMP Guidance</Link>
+            <Link href="/services/export-documentation">Export Support</Link>
+            <Link href="/services/classification-checker">Classification Checker</Link>
+            <Link href="/services/track">Track Application</Link>
           </div>
 
           {/* Marketplace Column */}

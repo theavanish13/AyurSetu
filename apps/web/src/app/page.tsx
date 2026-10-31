@@ -62,7 +62,7 @@ export default function HomePage() {
               authentic Ayurvedic products.
             </p>
             <div className="btns">
-              <Link className="btn btn-primary" href="#services">
+              <Link className="btn btn-primary" href="/services">
                 Get AYUSH Licensing Support <Icon name="arrow" />
               </Link>
               <Link className="btn btn-outline" href="/shop">
@@ -141,7 +141,7 @@ export default function HomePage() {
                   Export Support
                 </li>
               </ul>
-              <Link className="btn btn-primary" href="#services">
+              <Link className="btn btn-primary" href="/services">
                 Get Consulting Support <Icon name="arrow" />
               </Link>
             </div>
@@ -418,7 +418,7 @@ export default function HomePage() {
               </p>
               <Link
                 className="link"
-                href="#service-loan"
+                href="/services/loan-licence"
                 style={{ marginTop: "auto" }}
               >
                 Loan licence support <Icon name="arrow" />

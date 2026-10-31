@@ -2,28 +2,26 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Icon } from "@/components/shared/icons-sprite";
 import { useAppStore } from "@/stores/app-store";
 
 export function BottomNav() {
+  const pathname = usePathname();
   const { cart, setDrawerOpen } = useAppStore();
   const [mounted, setMounted] = useState(false);
   const [activeTab, setActiveTab] = useState("home");
 
   useEffect(() => {
     setMounted(true);
-    const updateActive = () => {
-      const hash = window.location.hash || "#home";
-      if (hash.startsWith("#shop") || hash.startsWith("#product")) setActiveTab("shop");
-      else if (hash.startsWith("#services") || hash.startsWith("#service") || hash.startsWith("#classify") || hash.startsWith("#track")) setActiveTab("services");
-      else if (hash.startsWith("#cart")) setActiveTab("cart");
-      else if (hash.startsWith("#account") || hash.startsWith("#login") || hash.startsWith("#ordertrack")) setActiveTab("account");
-      else setActiveTab("home");
-    };
-    updateActive();
-    window.addEventListener("hashchange", updateActive);
-    return () => window.removeEventListener("hashchange", updateActive);
-  }, []);
+    if (pathname.startsWith("/shop") || pathname.startsWith("/products")) {
+      setActiveTab("shop");
+    } else if (pathname.startsWith("/services")) {
+      setActiveTab("services");
+    } else if (pathname === "/") {
+      setActiveTab("home");
+    }
+  }, [pathname]);
 
   const cartCount = mounted
     ? Object.values(cart).reduce((total, qty) => total + qty, 0)
@@ -50,7 +48,7 @@ export function BottomNav() {
       </Link>
 
       <Link
-        href="#services"
+        href="/services"
         data-b="services service classify track"
         className={activeTab === "services" ? "on" : ""}
       >

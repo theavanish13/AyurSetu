@@ -184,19 +184,30 @@ export function Header() {
                     {matchedServices.length > 0 && (
                       <>
                         <div className="sg-h">Regulatory Services</div>
-                        {matchedServices.map((s) => (
-                          <Link
-                            key={s.id}
-                            className="sg-i"
-                            href={`#service-${s.id}`}
-                            onClick={() => setSuggestOpen(false)}
-                          >
-                            <span>
-                              <b>{s.t}</b>
-                              <small>Starting from ₹{s.price.toLocaleString("en-IN")} · {s.time}</small>
-                            </span>
-                          </Link>
-                        ))}
+                        {matchedServices.map((s) => {
+                          const serviceSlugMap: Record<string, string> = {
+                            mfg: "manufacturing-licence",
+                            loan: "loan-licence",
+                            class: "product-classification",
+                            label: "label-claims-review",
+                            gmp: "gmp-compliance",
+                            export: "export-documentation",
+                          };
+                          const slug = serviceSlugMap[s.id] || s.id;
+                          return (
+                            <Link
+                              key={s.id}
+                              className="sg-i"
+                              href={`/services/${slug}`}
+                              onClick={() => setSuggestOpen(false)}
+                            >
+                              <span>
+                                <b>{s.t}</b>
+                                <small>Starting from ₹{s.price.toLocaleString("en-IN")} · {s.time}</small>
+                              </span>
+                            </Link>
+                          );
+                        })}
                       </>
                     )}
 
@@ -305,35 +316,35 @@ export function Header() {
             </div>
             <div>
               <Link
-                href="#services"
+                href="/services"
                 data-r="services service"
                 onClick={() => setMenuOpen(false)}
               >
                 AYUSH Services <Icon name="down" />
               </Link>
               <div className="drop">
-                <Link href="#service-mfg" onClick={() => setMenuOpen(false)}>
+                <Link href="/services/manufacturing-licence" onClick={() => setMenuOpen(false)}>
                   Manufacturing Licence
                 </Link>
-                <Link href="#service-loan" onClick={() => setMenuOpen(false)}>
+                <Link href="/services/loan-licence" onClick={() => setMenuOpen(false)}>
                   Loan Licence Support
                 </Link>
-                <Link href="#service-class" onClick={() => setMenuOpen(false)}>
+                <Link href="/services/product-classification" onClick={() => setMenuOpen(false)}>
                   Product Classification
                 </Link>
-                <Link href="#service-label" onClick={() => setMenuOpen(false)}>
+                <Link href="/services/label-claims-review" onClick={() => setMenuOpen(false)}>
                   Label &amp; Claims Review
                 </Link>
-                <Link href="#service-gmp" onClick={() => setMenuOpen(false)}>
+                <Link href="/services/gmp-compliance" onClick={() => setMenuOpen(false)}>
                   GMP &amp; Compliance
                 </Link>
-                <Link href="#service-export" onClick={() => setMenuOpen(false)}>
+                <Link href="/services/export-documentation" onClick={() => setMenuOpen(false)}>
                   Export Documentation
                 </Link>
-                <Link href="#classify" onClick={() => setMenuOpen(false)}>
+                <Link href="/services/classification-checker" onClick={() => setMenuOpen(false)}>
                   Classification Checker
                 </Link>
-                <Link href="#track" onClick={() => setMenuOpen(false)}>
+                <Link href="/services/track" onClick={() => setMenuOpen(false)}>
                   Track Your Application
                 </Link>
               </div>
