@@ -1,3 +1,5 @@
+"use client";
+
 import { RegulatoryDashboardSkeleton } from "@ayursetu/ui";
 
 export default function DashboardLoading() {

@@ -1,3 +1,5 @@
+"use client";
+
 import { Skeleton } from "@ayursetu/ui";
 
 export default function AdminLoading() {

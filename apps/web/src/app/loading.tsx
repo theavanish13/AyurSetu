@@ -1,3 +1,5 @@
+"use client";
+
 import { Skeleton, ProductGridSkeleton } from "@ayursetu/ui";
 
 export default function Loading() {

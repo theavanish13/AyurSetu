@@ -35,7 +35,7 @@
     "build": "tsc",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src/ --ext .ts,.tsx",
-    "test": "tsx src/styles/contrast.test.ts && tsx src/components/components.test.ts && tsx src/components/form.test.ts && tsx src/a11y.test.ts"
+    "test": "tsx src/styles/contrast.test.ts && tsx src/components/components.test.ts && tsx src/components/form.test.ts && tsx src/a11y.test.ts && tsx src/loading-error.test.ts"
   },
   "dependencies": {
     "@ayursetu/utils": "*",

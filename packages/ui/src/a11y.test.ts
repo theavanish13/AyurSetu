@@ -7,7 +7,12 @@ import {
   LiveRegionProvider,
   useAnnounce,
 } from "./index";
-import { AYURSETU_LIGHT_TOKENS, AYURSETU_DARK_TOKENS, getContrastRatio } from "./styles/tokens";
+import {
+  brandColors,
+  neutralColors,
+  semanticStatusColors,
+  calculateContrastRatio,
+} from "./styles/tokens";
 
 console.log("=== Running AYU-FE-010 Accessibility & Responsive Suite ===");
 
@@ -82,12 +87,18 @@ async function runTests() {
   });
 
   it("LiveRegion: useAnnounce provides graceful fallback outside provider tree", () => {
-    const fallback = useAnnounce();
-    assert.strictEqual(typeof fallback.announce, "function");
-    assert.strictEqual(typeof fallback.clearAnnouncements, "function");
-    // Invoking fallback outside tree should not throw
-    fallback.announce("Test message", "polite");
-    fallback.announce("Urgent warning", "assertive");
+    const originalError = console.error;
+    console.error = () => {};
+    try {
+      const fallback = useAnnounce();
+      assert.strictEqual(typeof fallback.announce, "function");
+      assert.strictEqual(typeof fallback.clearAnnouncements, "function");
+      // Invoking fallback outside tree should not throw
+      fallback.announce("Test message", "polite");
+      fallback.announce("Urgent warning", "assertive");
+    } finally {
+      console.error = originalError;
+    }
   });
 
   // -------------------------------------------------------------------------
@@ -103,28 +114,28 @@ async function runTests() {
   // -------------------------------------------------------------------------
   it("WCAG 2.1 AA: normal text contrast meets or exceeds 4.5:1 ratio", () => {
     // Light mode text tokens
-    const bodyContrast = getContrastRatio(AYURSETU_LIGHT_TOKENS.ink, AYURSETU_LIGHT_TOKENS.paper);
+    const bodyContrast = calculateContrastRatio(neutralColors.ink, neutralColors.paper);
     assert.ok(bodyContrast >= 4.5, `Body text contrast ${bodyContrast} must be >= 4.5:1`);
 
-    const mutedContrast = getContrastRatio(AYURSETU_LIGHT_TOKENS.mute, AYURSETU_LIGHT_TOKENS.paper);
+    const mutedContrast = calculateContrastRatio(neutralColors.mute, neutralColors.paper);
     assert.ok(mutedContrast >= 4.5, `Muted text contrast ${mutedContrast} must be >= 4.5:1`);
 
-    const buttonContrast = getContrastRatio("#ffffff", AYURSETU_LIGHT_TOKENS.forest);
+    const buttonContrast = calculateContrastRatio("#ffffff", brandColors.forest.DEFAULT);
     assert.ok(buttonContrast >= 4.5, `Button text contrast ${buttonContrast} must be >= 4.5:1`);
 
     // Dark mode text tokens
-    const darkBodyContrast = getContrastRatio(AYURSETU_DARK_TOKENS.ink, AYURSETU_DARK_TOKENS.canvas);
+    const darkBodyContrast = calculateContrastRatio(neutralColors.inkDark, neutralColors.surfaceDark);
     assert.ok(darkBodyContrast >= 4.5, `Dark mode body contrast ${darkBodyContrast} must be >= 4.5:1`);
   });
 
   it("WCAG 2.1 AA: UI components and badges meet or exceed 3.0:1 ratio", () => {
-    const iconContrast = getContrastRatio(AYURSETU_LIGHT_TOKENS.leaf, AYURSETU_LIGHT_TOKENS.paper);
+    const iconContrast = calculateContrastRatio(brandColors.leaf.DEFAULT, neutralColors.paper);
     assert.ok(iconContrast >= 3.0, `Graphical element contrast ${iconContrast} must be >= 3.0:1`);
 
-    const verifiedContrast = getContrastRatio(AYURSETU_LIGHT_TOKENS.verifiedText, AYURSETU_LIGHT_TOKENS.verifiedBg);
+    const verifiedContrast = calculateContrastRatio(semanticStatusColors.verified.text, semanticStatusColors.verified.background);
     assert.ok(verifiedContrast >= 4.5, `Verified badge contrast ${verifiedContrast} must be >= 4.5:1`);
 
-    const e1Contrast = getContrastRatio(AYURSETU_LIGHT_TOKENS.scheduleE1Text, AYURSETU_LIGHT_TOKENS.scheduleE1Bg);
+    const e1Contrast = calculateContrastRatio(semanticStatusColors.scheduleE1.text, semanticStatusColors.scheduleE1.background);
     assert.ok(e1Contrast >= 4.5, `Schedule E1 warning contrast ${e1Contrast} must be >= 4.5:1`);
   });
 

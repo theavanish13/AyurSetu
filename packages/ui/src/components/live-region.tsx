@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 
 export type LivePoliteness = "polite" | "assertive";
@@ -126,9 +128,19 @@ export function LiveRegionProvider({
  * ```
  */
 export function useAnnounce() {
-  const context = React.useContext(LiveRegionContext);
-  if (!context) {
-    // Graceful fallback if provider is not present in test or isolated tree
+  try {
+    const context = React.useContext(LiveRegionContext);
+    if (!context) {
+      // Graceful fallback if provider is not present in test or isolated tree
+      return {
+        announce: (_message: string, _options?: AnnounceOptions | LivePoliteness) => {},
+        politeMessage: "",
+        assertiveMessage: "",
+        clearAnnouncements: () => {},
+      };
+    }
+    return context;
+  } catch {
     return {
       announce: (_message: string, _options?: AnnounceOptions | LivePoliteness) => {},
       politeMessage: "",
@@ -136,6 +148,5 @@ export function useAnnounce() {
       clearAnnouncements: () => {},
     };
   }
-  return context;
 }
 
