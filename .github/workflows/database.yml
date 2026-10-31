@@ -17,6 +17,9 @@ jobs:
     name: Prisma Schema & Migration Verification
     runs-on: ubuntu-latest
 
+    env:
+      DATABASE_URL: postgresql://ayursetu:ayursetu_test_password@localhost:5432/ayursetu_test_db?schema=public
+
     services:
       postgres:
         image: postgres:16-alpine
@@ -49,31 +52,20 @@ jobs:
         run: npx prisma format --schema=prisma/schema.prisma --check
 
       - name: Validate Prisma Schema Syntax
-        env:
-          DATABASE_URL: postgresql://ayursetu:ayursetu_test_password@localhost:5432/ayursetu_test_db?schema=public
         run: npx prisma validate --schema=prisma/schema.prisma
 
       - name: Generate Prisma Client Artifacts
-        env:
-          DATABASE_URL: postgresql://ayursetu:ayursetu_test_password@localhost:5432/ayursetu_test_db?schema=public
         run: npx prisma generate --schema=prisma/schema.prisma
 
+      - name: Execute Prisma Migration Deployment on CI Database
+        run: npx prisma migrate deploy --schema=prisma/schema.prisma
+
       - name: Check for Schema Migration Drift
-        env:
-          DATABASE_URL: postgresql://ayursetu:ayursetu_test_password@localhost:5432/ayursetu_test_db?schema=public
         run: |
           npx prisma migrate diff \
             --from-schema-datamodel prisma/schema.prisma \
-            --to-migrations prisma/migrations \
+            --to-schema-datasource prisma/schema.prisma \
             --exit-code
 
-      - name: Execute Prisma Migration Deployment on CI Database
-        env:
-          DATABASE_URL: postgresql://ayursetu:ayursetu_test_password@localhost:5432/ayursetu_test_db?schema=public
-        run: npx prisma migrate deploy --schema=prisma/schema.prisma
-
       - name: Verify Idempotent Seed Execution
-        env:
-          DATABASE_URL: postgresql://ayursetu:ayursetu_test_password@localhost:5432/ayursetu_test_db?schema=public
-        run: npx ts-node prisma/seed.ts
-
+        run: npm run db:seed
