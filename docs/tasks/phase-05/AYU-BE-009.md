@@ -2,7 +2,7 @@
 
 **Phase:** Phase 05 – Backend Architecture & API Design  
 **Task ID:** `AYU-BE-009`  
-**Status:** `BACKLOG`  
+**Status:** `COMPLETED`  
 **Priority:** `HIGH`  
 **Lead Workstream:** Backend Engineering Team  
 **Primary Deliverables:** Notification module in apps/api/src/modules/notifications/  
@@ -88,13 +88,13 @@ The following repository files and directories are directly touched or created b
 
 ## 6. Acceptance Criteria Checklist
 
-- [ ] Templated notifications render cleanly on desktop and mobile clients
-- [ ] DLT template registration parameters supported for Indian statutory SMS
-- [ ] `AYU-BE-009-01`: Implement NotificationService interface with multi-provider abstraction fully implemented and verified
-- [ ] `AYU-BE-009-02`: Implement HTML email templating engine for OTP codes, order confirmations, and regulatory status updates fully implemented and verified
-- [ ] `AYU-BE-009-03`: Implement SMS gateway adapter with fallback mechanism for Indian telecom DLT compliance fully implemented and verified
-- [ ] `AYU-BE-009-04`: Implement WhatsApp Cloud API interface for order tracking links and regulatory SLA urgent reminders fully implemented and verified
-- [ ] `AYU-BE-009-05`: Implement user notification preference checks respecting opt-outs for marketing communications fully implemented and verified
+- [x] Templated notifications render cleanly on desktop and mobile clients
+- [x] DLT template registration parameters supported for Indian statutory SMS
+- [x] `AYU-BE-009-01`: Implement NotificationService interface with multi-provider abstraction fully implemented and verified
+- [x] `AYU-BE-009-02`: Implement HTML email templating engine for OTP codes, order confirmations, and regulatory status updates fully implemented and verified
+- [x] `AYU-BE-009-03`: Implement SMS gateway adapter with fallback mechanism for Indian telecom DLT compliance fully implemented and verified
+- [x] `AYU-BE-009-04`: Implement WhatsApp Cloud API interface for order tracking links and regulatory SLA urgent reminders fully implemented and verified
+- [x] `AYU-BE-009-05`: Implement user notification preference checks respecting opt-outs for marketing communications fully implemented and verified
 
 ---
 
