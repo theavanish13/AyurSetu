@@ -9,8 +9,26 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
-    "./styles/*": "./src/styles/*",
-    "./styles/theme.css": "./src/styles/ayursetu-theme.css",
+    "./styles/*": {
+      "style": "./src/styles/*",
+      "import": "./src/styles/*",
+      "default": "./src/styles/*"
+    },
+    "./styles/theme.css": {
+      "style": "./src/styles/ayursetu-theme.css",
+      "import": "./src/styles/ayursetu-theme.css",
+      "default": "./src/styles/ayursetu-theme.css"
+    },
+    "./styles/ayursetu-theme.css": {
+      "style": "./src/styles/ayursetu-theme.css",
+      "import": "./src/styles/ayursetu-theme.css",
+      "default": "./src/styles/ayursetu-theme.css"
+    },
+    "./src/styles/*": {
+      "style": "./src/styles/*",
+      "import": "./src/styles/*",
+      "default": "./src/styles/*"
+    },
     "./package.json": "./package.json"
   },
   "scripts": {

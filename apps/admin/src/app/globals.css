@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@ayursetu/ui/src/styles/ayursetu-theme.css";
+@import "@ayursetu/ui/styles/ayursetu-theme.css";
 
 @layer base {
   :root {
