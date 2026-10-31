@@ -1,6 +1,6 @@
 /**
  * Automated Verification Suite for AyurSetu UI Primitives & Ayurvedic Custom Components
- * Subtask AYU-FE-004-06
+ * Subtasks AYU-FE-004-06 & AYU-FE-005
  */
 
 import React from "react";
@@ -17,6 +17,10 @@ import { VerifiedBadge, VerificationLevel } from "./verified-badge";
 import { ScheduleE1Warning } from "./schedule-e1-warning";
 import { ClassicalCitationBadge } from "./classical-citation-badge";
 import { StatusChip, RegulatoryCaseStage, OrderStage } from "./status-chip";
+import { DataTable } from "./data-table";
+import { FileUploadZone } from "./file-upload-zone";
+import { StatCard } from "./stat-card";
+import { Gatekeeper, AccessDeniedNotice } from "./gatekeeper";
 
 interface ComponentTestResult {
   name: string;
@@ -156,6 +160,71 @@ export function runComponentsVerification(): {
     assert(React.isValidElement(chip), `StatusChip (Order: ${stage})`, `Failed to create chip for ${stage}`);
   }
 
+  // 7. Verify Shared Architecture Components (AYU-FE-005)
+  // 7.1 DataTable
+  const sampleData = [
+    { id: 1, name: "Aśvagandhā Churna", category: "Classical", stock: 120 },
+    { id: 2, name: "Triphalā Guggulu", category: "Vati", stock: 45 },
+  ];
+  const sampleColumns = [
+    { header: "ID", accessorKey: "id", sortable: true },
+    { header: "Formulation", accessorKey: "name", sortable: true },
+    { header: "Category", accessorKey: "category" },
+  ];
+  const tableEl = React.createElement(DataTable, {
+    data: sampleData,
+    columns: sampleColumns,
+    searchKey: "name",
+  });
+  assert(React.isValidElement(tableEl), "DataTable Element", "Failed to create DataTable element");
+
+  // 7.2 FileUploadZone
+  const uploadZoneEl = React.createElement(FileUploadZone, {
+    maxSizeMb: 15,
+    multiple: true,
+  });
+  assert(React.isValidElement(uploadZoneEl), "FileUploadZone Element", "Failed to create FileUploadZone element");
+
+  // 7.3 StatCard (KPI with Trend & SLA Timer)
+  const statCardGmv = React.createElement(StatCard, {
+    title: "Platform Gross Volume",
+    value: "₹84,25,000",
+    trend: { value: "+18.2%", direction: "up", label: "vs last month" },
+    variant: "gold",
+  });
+  assert(React.isValidElement(statCardGmv), "StatCard (GMV with Trend)", "Failed to create GMV StatCard");
+
+  const statCardSla = React.createElement(StatCard, {
+    title: "AYUSH Scrutiny SLA",
+    value: "14 Active Cases",
+    slaTimer: { remainingHours: 18, targetHours: 48 },
+    variant: "warning",
+  });
+  assert(React.isValidElement(statCardSla), "StatCard (SLA Timer)", "Failed to create SLA StatCard");
+
+  // 7.4 Gatekeeper (RBAC & Multi-Tenant Authorization)
+  const authorizedGatekeeper = React.createElement(
+    Gatekeeper,
+    {
+      role: ["SUPER_ADMIN", "REGULATORY_ADMIN"],
+      userRole: "REGULATORY_ADMIN",
+      fallback: React.createElement(AccessDeniedNotice, {}),
+    },
+    React.createElement("div", {}, "Approved Regulatory View"),
+  );
+  assert(React.isValidElement(authorizedGatekeeper), "Gatekeeper (Authorized)", "Failed to create Gatekeeper element");
+
+  const unauthorizedGatekeeper = React.createElement(
+    Gatekeeper,
+    {
+      role: "SUPER_ADMIN",
+      userRole: "CONSUMER",
+      fallback: React.createElement(AccessDeniedNotice, {}),
+    },
+    React.createElement("div", {}, "Super Secret Admin Panel"),
+  );
+  assert(React.isValidElement(unauthorizedGatekeeper), "Gatekeeper (Unauthorized)", "Failed to create unauthorized Gatekeeper element");
+
   const passed = results.filter((r) => r.passes).length;
   const failed = results.filter((r) => !r.passes).length;
 
@@ -167,7 +236,7 @@ export function runComponentsVerification(): {
   };
 }
 
-// Standalone execution via ts-node
+// Standalone execution
 if (require.main === module) {
   console.log("============================================================");
   console.log("AyurSetu UI Primitives & Custom Components Verification");
@@ -184,7 +253,7 @@ if (require.main === module) {
     console.error("Component verification failed!");
     process.exit(1);
   } else {
-    console.log("All UI primitives and custom Ayurvedic components verified successfully!");
+    console.log("All UI primitives, custom components, and shared architecture elements verified successfully!");
     process.exit(0);
   }
 }

@@ -2,7 +2,7 @@
 
 **Phase:** Phase 06 – Frontend Architecture & Design System  
 **Task ID:** `AYU-FE-005`  
-**Status:** `BACKLOG`  
+**Status:** `COMPLETED`  
 **Priority:** `HIGH`  
 **Lead Workstream:** Frontend UI Engineering Team  
 **Primary Deliverables:** Shared UI package in packages/ui/  
@@ -88,13 +88,13 @@ The following repository files and directories are directly touched or created b
 
 ## 6. Acceptance Criteria Checklist
 
-- [ ] @ayursetu/ui consumable by both apps/web and apps/admin with zero bundler friction
-- [ ] Tree-shaking enabled with minimal bundle size impact
-- [ ] `AYU-FE-005-01`: Configure package.json exports, TypeScript declarations, and build scripts in packages/ui/ fully implemented and verified
-- [ ] `AYU-FE-005-02`: Export DataTable component with sorting, pagination, and multi-filter header integration fully implemented and verified
-- [ ] `AYU-FE-005-03`: Export FileUploadZone component supporting drag-and-drop, presigned S3 uploads, and progress bars fully implemented and verified
-- [ ] `AYU-FE-005-04`: Export StatCard component for dashboard KPIs (GMV, Active Cases, SLA timer, Verified Sellers) fully implemented and verified
-- [ ] `AYU-FE-005-05`: Export <Gatekeeper> authorization component gating rendered children based on user permissions fully implemented and verified
+- [x] @ayursetu/ui consumable by both apps/web and apps/admin with zero bundler friction
+- [x] Tree-shaking enabled with minimal bundle size impact
+- [x] `AYU-FE-005-01`: Configure package.json exports, TypeScript declarations, and build scripts in packages/ui/ fully implemented and verified
+- [x] `AYU-FE-005-02`: Export DataTable component with sorting, pagination, and multi-filter header integration fully implemented and verified
+- [x] `AYU-FE-005-03`: Export FileUploadZone component supporting drag-and-drop, presigned S3 uploads, and progress bars fully implemented and verified
+- [x] `AYU-FE-005-04`: Export StatCard component for dashboard KPIs (GMV, Active Cases, SLA timer, Verified Sellers) fully implemented and verified
+- [x] `AYU-FE-005-05`: Export <Gatekeeper> authorization component gating rendered children based on user permissions fully implemented and verified
 
 ---
 

@@ -20,5 +20,11 @@ export * from "./components/classical-citation-badge";
 export * from "./components/status-chip";
 export * from "./components/component-showcase";
 
+// Shared Architecture Components (AYU-FE-005)
+export * from "./components/data-table";
+export * from "./components/file-upload-zone";
+export * from "./components/stat-card";
+export * from "./components/gatekeeper";
+
 // Design Tokens & Utilities
 export * from "./styles/tokens";
