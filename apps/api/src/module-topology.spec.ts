@@ -29,6 +29,7 @@ import { NotificationsController } from './modules/notifications';
 import { SupportController } from './modules/support';
 import { AdminController } from './modules/admin';
 import { StorageController, StorageService } from './modules/storage';
+import { QueuesService } from './queues';
 
 // Services
 import { PaymentsService } from './modules/payments';
@@ -113,6 +114,7 @@ describe('AyurSetu NestJS Modular Monolith Topology (AYU-BE-001)', () => {
       expect(appModule.get(OrdersService)).toBeDefined();
       expect(appModule.get(ProductsService)).toBeDefined();
       expect(appModule.get(StorageService)).toBeDefined();
+      expect(appModule.get(QueuesService)).toBeDefined();
     });
   });
 

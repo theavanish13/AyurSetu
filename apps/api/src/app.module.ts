@@ -45,11 +45,15 @@ import { NotificationsModule } from './modules/notifications';
 import { SupportModule } from './modules/support';
 import { AdminModule } from './modules/admin';
 
+// Background Job Queues & Worker Service (BullMQ)
+import { QueuesModule } from './queues';
+
 @Module({
   imports: [
     // Global Configuration & Database Persistence
     AppConfigModule,
     PrismaModule,
+    QueuesModule,
 
     // Core System & Audit
     HealthModule,
