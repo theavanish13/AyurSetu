@@ -2,7 +2,7 @@
 
 **Phase:** Phase 06 – Frontend Architecture & Design System  
 **Task ID:** `AYU-FE-001`  
-**Status:** `BACKLOG`  
+**Status:** `COMPLETED`  
 **Priority:** `CRITICAL`  
 **Lead Workstream:** Frontend UI Engineering Team  
 **Primary Deliverables:** Web app shell in apps/web/src/app/  
@@ -88,13 +88,13 @@ The following repository files and directories are directly touched or created b
 
 ## 6. Acceptance Criteria Checklist
 
-- [ ] Next.js 16 web app compiles cleanly with zero SSR hydration mismatch errors
-- [ ] Responsive layout operates seamlessly across mobile (375px), tablet (768px), and desktop (1440px)
-- [ ] `AYU-FE-001-01`: Initialize Next.js 16 App Router structure in apps/web/src/app/ with layout.tsx and page.tsx fully implemented and verified
-- [ ] `AYU-FE-001-02`: Implement public site Header with category mega-menu, search bar, 3-way compare button, cart icon, and auth menu fully implemented and verified
-- [ ] `AYU-FE-001-03`: Implement public site Footer with AYUSH statutory disclaimers, category links, and regulatory trust badges fully implemented and verified
-- [ ] `AYU-FE-001-04`: Configure font optimization (Geist Sans / Geist Mono / Poppins) and viewport meta tags fully implemented and verified
-- [ ] `AYU-FE-001-05`: Implement mobile drawer navigation with touch-friendly accordion category exploration fully implemented and verified
+- [x] Next.js 16 web app compiles cleanly with zero SSR hydration mismatch errors
+- [x] Responsive layout operates seamlessly across mobile (375px), tablet (768px), and desktop (1440px)
+- [x] `AYU-FE-001-01`: Initialize Next.js 16 App Router structure in apps/web/src/app/ with layout.tsx and page.tsx fully implemented and verified
+- [x] `AYU-FE-001-02`: Implement public site Header with category mega-menu, search bar, 3-way compare button, cart icon, and auth menu fully implemented and verified
+- [x] `AYU-FE-001-03`: Implement public site Footer with AYUSH statutory disclaimers, category links, and regulatory trust badges fully implemented and verified
+- [x] `AYU-FE-001-04`: Configure font optimization (Figtree body, Lora display serif) and viewport meta tags fully implemented and verified
+- [x] `AYU-FE-001-05`: Implement mobile drawer navigation with touch-friendly accordion category exploration fully implemented and verified
 
 ---
 

@@ -1,0 +1,430 @@
+"use client";
+
+import React, { useState, useEffect, useRef } from "react";
+import Link from "next/link";
+import { Icon } from "@/components/shared/icons-sprite";
+import { useAppStore } from "@/stores/app-store";
+import { PRODUCTS, SERVICES, ARTICLES } from "@/lib/prototype-data";
+
+export function Header() {
+  const {
+    cart,
+    wishlist,
+    setDrawerOpen,
+    isMenuOpen,
+    setMenuOpen,
+    isAnnounceDismissed,
+    dismissAnnounce,
+    isLoggedIn,
+  } = useAppStore();
+
+  const [mounted, setMounted] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [suggestOpen, setSuggestOpen] = useState(false);
+  const searchContainerRef = useRef<HTMLFormElement>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Total cart count
+  const cartCount = mounted
+    ? Object.values(cart).reduce((total, qty) => total + qty, 0)
+    : 0;
+
+  const wishCount = mounted ? wishlist.length : 0;
+
+  // Search filtering
+  const q = searchQuery.trim().toLowerCase();
+  const matchedProducts = q.length >= 2
+    ? PRODUCTS.filter((p) =>
+        (p.name + " " + p.brand + " " + p.cat).toLowerCase().includes(q)
+      ).slice(0, 5)
+    : [];
+  const matchedServices = q.length >= 2
+    ? SERVICES.filter((s) => (s.t + " " + s.s).toLowerCase().includes(q)).slice(0, 3)
+    : [];
+  const matchedArticles = q.length >= 2
+    ? ARTICLES.filter((a) => (a.t + " " + a.d + " " + a.c).toLowerCase().includes(q)).slice(0, 2)
+    : [];
+
+  const hasSuggestions =
+    matchedProducts.length > 0 ||
+    matchedServices.length > 0 ||
+    matchedArticles.length > 0;
+
+  // Click outside to close suggestions
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (
+        searchContainerRef.current &&
+        !searchContainerRef.current.contains(event.target as Node)
+      ) {
+        setSuggestOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  return (
+    <>
+      {/* Top Announcement Bar */}
+      {!isAnnounceDismissed && (
+        <div className="announce" id="announce">
+          <div className="wrap">
+            <span>
+              <b>Free 20-min consultation</b> for first-time manufacturers ·{" "}
+              <a href="#services">Book now</a>
+            </span>
+            <span>Free delivery above ₹499</span>
+            <span>
+              Use <b>AYUR10</b> for 10% off
+            </span>
+          </div>
+          <button
+            className="ax"
+            id="annClose"
+            aria-label="Dismiss announcement"
+            onClick={dismissAnnounce}
+          >
+            <Icon name="x" style={{ width: "16px", height: "16px" }} />
+          </button>
+        </div>
+      )}
+
+      {/* Main Sticky Header */}
+      <header className="site-header">
+        <div className="wrap head-main">
+          {/* Brand Logo */}
+          <Link className="brand" href="/" aria-label="AyurSetu home">
+            <svg>
+              <use href="#logo" />
+            </svg>
+            <div>
+              <b>
+                Ayur<em>Setu</em>
+              </b>
+              <small>COMPLIANCE &nbsp;|&nbsp; CARE &nbsp;|&nbsp; COMMERCE</small>
+            </div>
+          </Link>
+
+          {/* Search Bar with Autocomplete Suggestions */}
+          <form
+            className="h-search"
+            id="hSearch"
+            role="search"
+            ref={searchContainerRef}
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (searchQuery.trim()) {
+                window.location.hash = `#shop`;
+                setSuggestOpen(false);
+              }
+            }}
+          >
+            <input
+              id="hSearchIn"
+              autoComplete="off"
+              placeholder="Search Ayurvedic products, brands or services..."
+              aria-label="Search"
+              value={searchQuery}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setSuggestOpen(e.target.value.trim().length >= 2);
+              }}
+              onFocus={() => {
+                if (searchQuery.trim().length >= 2) setSuggestOpen(true);
+              }}
+            />
+            <button aria-label="Search" type="submit">
+              <Icon name="search" />
+            </button>
+
+            {suggestOpen && (
+              <div className="suggest" id="suggest">
+                {!hasSuggestions ? (
+                  <div className="sg-empty">
+                    No results for &quot;{searchQuery}&quot;
+                  </div>
+                ) : (
+                  <>
+                    {matchedProducts.length > 0 && (
+                      <>
+                        <div className="sg-h">Products</div>
+                        {matchedProducts.map((p) => (
+                          <Link
+                            key={p.id}
+                            className="sg-i"
+                            href={`#product-${p.id}`}
+                            onClick={() => setSuggestOpen(false)}
+                          >
+                            <span>
+                              <b>{p.name}</b>
+                              <small>{p.brand} · {p.cat}</small>
+                            </span>
+                            <em>₹{p.price}</em>
+                          </Link>
+                        ))}
+                      </>
+                    )}
+
+                    {matchedServices.length > 0 && (
+                      <>
+                        <div className="sg-h">Regulatory Services</div>
+                        {matchedServices.map((s) => (
+                          <Link
+                            key={s.id}
+                            className="sg-i"
+                            href={`#service-${s.id}`}
+                            onClick={() => setSuggestOpen(false)}
+                          >
+                            <span>
+                              <b>{s.t}</b>
+                              <small>Starting from ₹{s.price.toLocaleString("en-IN")} · {s.time}</small>
+                            </span>
+                          </Link>
+                        ))}
+                      </>
+                    )}
+
+                    {matchedArticles.length > 0 && (
+                      <>
+                        <div className="sg-h">Knowledge Hub</div>
+                        {matchedArticles.map((a) => (
+                          <Link
+                            key={a.id}
+                            className="sg-i"
+                            href={`#article-${a.id}`}
+                            onClick={() => setSuggestOpen(false)}
+                          >
+                            <span>
+                              <b>{a.t}</b>
+                              <small>{a.c} · {a.m} min read</small>
+                            </span>
+                          </Link>
+                        ))}
+                      </>
+                    )}
+
+                    <Link
+                      className="sg-all"
+                      href="#shop"
+                      onClick={() => setSuggestOpen(false)}
+                    >
+                      See all results for &quot;{searchQuery}&quot; <Icon name="arrow" />
+                    </Link>
+                  </>
+                )}
+              </div>
+            )}
+          </form>
+
+          {/* Right Controls & Utilities */}
+          <div className="h-right">
+            <div className="h-phone">
+              <Icon name="phone" />
+              <div>
+                +91 98765 43210
+                <small>Mon – Sat, 9 AM – 6 PM</small>
+              </div>
+            </div>
+
+            <Link className="h-login" href={isLoggedIn ? "#account" : "#login"}>
+              <Icon name="user" />
+              <span>{isLoggedIn ? "My Account" : "Login"}</span>
+            </Link>
+
+            {!isLoggedIn && (
+              <Link className="btn btn-primary btn-sm" href="#login" data-reg>
+                Register
+              </Link>
+            )}
+
+            <Link
+              className="h-cart"
+              href="#account-wishlist"
+              aria-label="Wishlist"
+            >
+              <Icon name="heart" />
+              <span className="count" id="wishCount" hidden={wishCount === 0}>
+                {wishCount}
+              </span>
+            </Link>
+
+            <Link className="h-cart m-search" href="#search" aria-label="Search">
+              <Icon name="search" />
+            </Link>
+
+            <button
+              className="h-cart"
+              id="cartBtn"
+              aria-label="Open cart"
+              onClick={() => setDrawerOpen(true)}
+            >
+              <Icon name="cart" />
+              <span className="count" id="cartCount">
+                {cartCount}
+              </span>
+            </button>
+
+            <button
+              className="menu-btn"
+              id="menuBtn"
+              aria-label="Toggle navigation menu"
+              onClick={() => setMenuOpen(!isMenuOpen)}
+            >
+              <Icon name="menu" />
+            </button>
+          </div>
+        </div>
+
+        {/* Primary Navigation Bar */}
+        <div className="wrap">
+          <nav className={`nav ${isMenuOpen ? "open" : ""}`} id="nav">
+            <div>
+              <Link
+                href="#home"
+                data-r="home"
+                onClick={() => setMenuOpen(false)}
+              >
+                Home
+              </Link>
+            </div>
+            <div>
+              <Link
+                href="#services"
+                data-r="services service"
+                onClick={() => setMenuOpen(false)}
+              >
+                AYUSH Services <Icon name="down" />
+              </Link>
+              <div className="drop">
+                <Link href="#service-mfg" onClick={() => setMenuOpen(false)}>
+                  Manufacturing Licence
+                </Link>
+                <Link href="#service-loan" onClick={() => setMenuOpen(false)}>
+                  Loan Licence Support
+                </Link>
+                <Link href="#service-class" onClick={() => setMenuOpen(false)}>
+                  Product Classification
+                </Link>
+                <Link href="#service-label" onClick={() => setMenuOpen(false)}>
+                  Label &amp; Claims Review
+                </Link>
+                <Link href="#service-gmp" onClick={() => setMenuOpen(false)}>
+                  GMP &amp; Compliance
+                </Link>
+                <Link href="#service-export" onClick={() => setMenuOpen(false)}>
+                  Export Documentation
+                </Link>
+                <Link href="#classify" onClick={() => setMenuOpen(false)}>
+                  Classification Checker
+                </Link>
+                <Link href="#track" onClick={() => setMenuOpen(false)}>
+                  Track Your Application
+                </Link>
+              </div>
+            </div>
+            <div>
+              <Link
+                href="#shop"
+                data-r="shop product cart"
+                onClick={() => setMenuOpen(false)}
+              >
+                Shop Products
+              </Link>
+            </div>
+            <div>
+              <Link
+                href="#seller"
+                data-r="seller"
+                onClick={() => setMenuOpen(false)}
+              >
+                For Manufacturers <Icon name="down" />
+              </Link>
+              <div className="drop">
+                <Link href="#seller" onClick={() => setMenuOpen(false)}>
+                  Become a Seller
+                </Link>
+                <Link href="#seller-apply" onClick={() => setMenuOpen(false)}>
+                  Start Registration
+                </Link>
+                <Link href="#services" onClick={() => setMenuOpen(false)}>
+                  Regulatory Assistance
+                </Link>
+                <Link href="#track" onClick={() => setMenuOpen(false)}>
+                  Application Tracking
+                </Link>
+              </div>
+            </div>
+            <div>
+              <Link
+                href="#distributors"
+                data-r="distributors"
+                onClick={() => setMenuOpen(false)}
+              >
+                Distributors <Icon name="down" />
+              </Link>
+              <div className="drop">
+                <Link href="#distributors" onClick={() => setMenuOpen(false)}>
+                  Join Network
+                </Link>
+                <Link
+                  href="#distributors-catalogue"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  Wholesale Catalogue
+                </Link>
+                <Link
+                  href="#distributors-quote"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  Request a Quote
+                </Link>
+              </div>
+            </div>
+            <div>
+              <Link
+                href="#knowledge"
+                data-r="knowledge article"
+                onClick={() => setMenuOpen(false)}
+              >
+                Knowledge Hub <Icon name="down" />
+              </Link>
+              <div className="drop">
+                <Link href="#knowledge" onClick={() => setMenuOpen(false)}>
+                  Guides &amp; Articles
+                </Link>
+                <Link href="#article-classify" onClick={() => setMenuOpen(false)}>
+                  Drug, Supplement or Cosmetic?
+                </Link>
+                <Link href="#article-checklist" onClick={() => setMenuOpen(false)}>
+                  Licence Document Checklist
+                </Link>
+              </div>
+            </div>
+            <div>
+              <Link
+                href="#about"
+                data-r="about"
+                onClick={() => setMenuOpen(false)}
+              >
+                About Us
+              </Link>
+            </div>
+            <div>
+              <Link
+                href="#contact"
+                data-r="contact"
+                onClick={() => setMenuOpen(false)}
+              >
+                Contact Us
+              </Link>
+            </div>
+          </nav>
+        </div>
+      </header>
+    </>
+  );
+}
