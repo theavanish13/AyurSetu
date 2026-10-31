@@ -2,7 +2,7 @@
 
 **Phase:** Phase 06 – Frontend Architecture & Design System  
 **Task ID:** `AYU-FE-006`  
-**Status:** `BACKLOG`  
+**Status:** `COMPLETED`  
 **Priority:** `CRITICAL`  
 **Lead Workstream:** Frontend UI Engineering Team  
 **Primary Deliverables:** API client in packages/utils/src/api-client.ts  
@@ -89,13 +89,13 @@ The following repository files and directories are directly touched or created b
 
 ## 6. Acceptance Criteria Checklist
 
-- [ ] API client automatically attaches credentials and active tenant ID to requests
-- [ ] Expired sessions refresh silently without disrupting user interaction
-- [ ] `AYU-FE-006-01`: Implement createApiClient factory configuring base URL, timeout (10s), and default headers fully implemented and verified
-- [ ] `AYU-FE-006-02`: Implement request interceptor injecting Bearer JWT token and X-Organization-Id header from auth store fully implemented and verified
-- [ ] `AYU-FE-006-03`: Implement response interceptor handling 401 Unauthorized with silent token refresh and queued request replay fully implemented and verified
-- [ ] `AYU-FE-006-04`: Implement response error interceptor transforming API error envelopes into user-friendly toast notifications fully implemented and verified
-- [ ] `AYU-FE-006-05`: Write automated unit tests verifying interceptor queuing and silent token refresh mechanics fully implemented and verified
+- [x] API client automatically attaches credentials and active tenant ID to requests
+- [x] Expired sessions refresh silently without disrupting user interaction
+- [x] `AYU-FE-006-01`: Implement createApiClient factory configuring base URL, timeout (10s), and default headers fully implemented and verified
+- [x] `AYU-FE-006-02`: Implement request interceptor injecting Bearer JWT token and X-Organization-Id header from auth store fully implemented and verified
+- [x] `AYU-FE-006-03`: Implement response interceptor handling 401 Unauthorized with silent token refresh and queued request replay fully implemented and verified
+- [x] `AYU-FE-006-04`: Implement response error interceptor transforming API error envelopes into user-friendly toast notifications fully implemented and verified
+- [x] `AYU-FE-006-05`: Write automated unit tests verifying interceptor queuing and silent token refresh mechanics fully implemented and verified
 
 ---
 
