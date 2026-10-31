@@ -30,6 +30,7 @@ export interface ApiResponse<T = unknown> {
   success: boolean;
   message?: string;
   data?: T;
+  meta?: PaginationMeta | Record<string, unknown>;
   error?: ApiErrorEnvelope;
   timestamp: string;
   correlationId?: string;

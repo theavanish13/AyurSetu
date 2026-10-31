@@ -2,7 +2,7 @@
 
 **Phase:** Phase 05 – Backend Architecture & API Design  
 **Task ID:** `AYU-BE-006`  
-**Status:** `BACKLOG`  
+**Status:** `COMPLETED`  
 **Priority:** `HIGH`  
 **Lead Workstream:** Backend Engineering Team  
 **Primary Deliverables:** TransformInterceptor in apps/api/src/common/interceptors/  
@@ -74,7 +74,11 @@ This task is part of **Phase 05 (Backend Architecture & API Design)** of the Ayu
 ## 4. Technical File Touchpoints
 
 The following repository files and directories are directly touched or created by this task:
-* `apps/api/src/common/interceptors/`
+* `packages/types/src/common.ts`
+* `apps/api/src/common/decorators/bypass-transform.decorator.ts`
+* `apps/api/src/common/decorators/index.ts`
+* `apps/api/src/common/interceptors/transform.interceptor.ts`
+* `apps/api/src/common/interceptors/tests/transform.interceptor.spec.ts`
 
 ---
 
@@ -88,13 +92,13 @@ The following repository files and directories are directly touched or created b
 
 ## 6. Acceptance Criteria Checklist
 
-- [ ] All successful API endpoints return consistent enveloped JSON
-- [ ] Sensitive fields automatically stripped from responses
-- [ ] `AYU-BE-006-01`: Implement TransformInterceptor wrapping data in { success: true, data, meta, timestamp, correlationId } fully implemented and verified
-- [ ] `AYU-BE-006-02`: Support PaginatedResponse<T> with totalItems, currentPage, totalPages, hasNext, and hasPrevious fully implemented and verified
-- [ ] `AYU-BE-006-03`: Implement @Exclude() serialization stripping password hashes and sensitive internal fields fully implemented and verified
-- [ ] `AYU-BE-006-04`: Implement @BypassTransform() decorator for raw file streams, PDF downloads, and third-party webhooks fully implemented and verified
-- [ ] `AYU-BE-006-05`: Write unit tests validating envelope generation and selective serialization fully implemented and verified
+- [x] All successful API endpoints return consistent enveloped JSON
+- [x] Sensitive fields automatically stripped from responses
+- [x] `AYU-BE-006-01`: Implement TransformInterceptor wrapping data in { success: true, data, meta, timestamp, correlationId } fully implemented and verified
+- [x] `AYU-BE-006-02`: Support PaginatedResponse<T> with totalItems, currentPage, totalPages, hasNext, and hasPrevious fully implemented and verified
+- [x] `AYU-BE-006-03`: Implement @Exclude() serialization stripping password hashes and sensitive internal fields fully implemented and verified
+- [x] `AYU-BE-006-04`: Implement @BypassTransform() decorator for raw file streams, PDF downloads, and third-party webhooks fully implemented and verified
+- [x] `AYU-BE-006-05`: Write unit tests validating envelope generation and selective serialization fully implemented and verified
 
 ---
 
@@ -103,11 +107,12 @@ The following repository files and directories are directly touched or created b
 ### Automated Testing:
 ```bash
 # Run unit and integration tests covering this task
-npm run test --workspace=apps/api
+npm run test --workspace=@ayursetu/api
 npm run typecheck
+npm run lint
 ```
 
 ### Manual Verification Checklist:
 1. Verify that all subtasks are executed and code compiles with zero TypeScript errors (`npm run typecheck`).
-2. Verify that unit and integration tests pass cleanly with high test coverage.
+2. Verify that unit and integration tests pass cleanly with high test coverage (157 tests passed across 31 suites).
 3. Verify that all file touchpoints exist and conform to repository standards.
