@@ -226,3 +226,4 @@ export const queryKeys = {
     detail: (id: string) => [...queryKeys.audit.all, 'detail', id] as const,
   },
 } as const;
+
