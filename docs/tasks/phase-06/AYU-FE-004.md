@@ -2,7 +2,7 @@
 
 **Phase:** Phase 06 – Frontend Architecture & Design System  
 **Task ID:** `AYU-FE-004`  
-**Status:** `BACKLOG`  
+**Status:** `COMPLETED`  
 **Priority:** `HIGH`  
 **Lead Workstream:** Frontend UI Engineering Team  
 **Primary Deliverables:** Component library in packages/ui/src/components/  
@@ -95,14 +95,14 @@ The following repository files and directories are directly touched or created b
 
 ## 6. Acceptance Criteria Checklist
 
-- [ ] All shadcn/ui primitives render with AyurSetu design tokens
-- [ ] Custom statutory badges and status chips display cleanly across both apps
-- [ ] `AYU-FE-004-01`: Install base shadcn/ui primitives: Button, Input, Select, Checkbox, Dialog, DropdownMenu, Tabs, Sheet, Tooltip fully implemented and verified
-- [ ] `AYU-FE-004-02`: Create custom VerifiedBadge component with Level 1-4 indicator pills and inspection tooltip fully implemented and verified
-- [ ] `AYU-FE-004-03`: Create custom ScheduleE1Warning pill for prominent statutory poison disclosures fully implemented and verified
-- [ ] `AYU-FE-004-04`: Create custom ClassicalCitationBadge rendering classical Samhita references with expandable citations fully implemented and verified
-- [ ] `AYU-FE-004-05`: Create custom StatusChip component supporting all 10 regulatory case stages and 5 order stages fully implemented and verified
-- [ ] `AYU-FE-004-06`: Write Storybook stories or visual test fixtures documenting all custom components fully implemented and verified
+- [x] All shadcn/ui primitives render with AyurSetu design tokens
+- [x] Custom statutory badges and status chips display cleanly across both apps
+- [x] `AYU-FE-004-01`: Install base shadcn/ui primitives: Button, Input, Select, Checkbox, Dialog, DropdownMenu, Tabs, Sheet, Tooltip fully implemented and verified
+- [x] `AYU-FE-004-02`: Create custom VerifiedBadge component with Level 1-4 indicator pills and inspection tooltip fully implemented and verified
+- [x] `AYU-FE-004-03`: Create custom ScheduleE1Warning pill for prominent statutory poison disclosures fully implemented and verified
+- [x] `AYU-FE-004-04`: Create custom ClassicalCitationBadge rendering classical Samhita references with expandable citations fully implemented and verified
+- [x] `AYU-FE-004-05`: Create custom StatusChip component supporting all 10 regulatory case stages and 5 order stages fully implemented and verified
+- [x] `AYU-FE-004-06`: Write Storybook stories or visual test fixtures documenting all custom components fully implemented and verified
 
 ---
 
