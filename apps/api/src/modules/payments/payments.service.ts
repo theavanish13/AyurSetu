@@ -11,3 +11,4 @@ export class PaymentsService {
     return 'This action returns all payments, escrow holds, and payout settlements';
   }
 }
+

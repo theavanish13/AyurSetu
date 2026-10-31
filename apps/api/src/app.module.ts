@@ -2,8 +2,7 @@
 // Standard: Zero-circular dependency topology across all 6 core business domains.
 
 import { Module } from '@nestjs/common';
-import { ConfigModule } from '@nestjs/config';
-import configuration from './config/configuration';
+import { AppConfigModule } from './config';
 import { PrismaModule } from './database/prisma.module';
 
 // Core Infrastructure & System Modules
@@ -48,10 +47,7 @@ import { AdminModule } from './modules/admin';
 @Module({
   imports: [
     // Global Configuration & Database Persistence
-    ConfigModule.forRoot({
-      isGlobal: true,
-      load: [configuration],
-    }),
+    AppConfigModule,
     PrismaModule,
 
     // Core System & Audit

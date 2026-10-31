@@ -29,3 +29,4 @@ describe('PaymentsController', () => {
     expect(controller.findAll()).toContain('payments, escrow holds, and payout settlements');
   });
 });
+

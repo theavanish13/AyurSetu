@@ -4,6 +4,7 @@ import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import helmet from 'helmet';
 import * as cookieParser from 'cookie-parser';
 import { AppModule } from './app.module';
+import { AppConfigService } from './config';
 import { AllExceptionsFilter } from './common/filters/http-exception.filter';
 import { TransformInterceptor } from './common/interceptors/transform.interceptor';
 
@@ -12,6 +13,9 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
     bufferLogs: true,
   });
+
+  const configService = app.get(AppConfigService);
+  const appConfig = configService.app;
 
   // Enable NestJS lifecycle shutdown hooks (SIGTERM, SIGINT)
   app.enableShutdownHooks();
@@ -22,18 +26,19 @@ async function bootstrap() {
 
   // CORS configuration
   app.enableCors({
-    origin: [
-      'http://localhost:3000', // Web portal
-      'http://localhost:3001', // Admin portal
-    ],
+    origin: appConfig.corsOrigin,
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'X-Organization-Id'],
+    allowedHeaders: [
+      'Content-Type',
+      'Authorization',
+      'X-Requested-With',
+      'X-Organization-Id',
+    ],
   });
 
   // Global API Prefix
-  const API_PREFIX = 'api/v1';
-  app.setGlobalPrefix(API_PREFIX);
+  app.setGlobalPrefix(appConfig.apiPrefix);
 
   // Global Validation & Exception Handling
   app.useGlobalPipes(
@@ -44,15 +49,17 @@ async function bootstrap() {
       transformOptions: {
         enableImplicitConversion: true,
       },
-    })
+    }),
   );
   app.useGlobalFilters(new AllExceptionsFilter());
   app.useGlobalInterceptors(new TransformInterceptor());
 
   // Swagger Documentation Setup
   const config = new DocumentBuilder()
-    .setTitle('AyurSetu API')
-    .setDescription('AYUSH Regulatory Consultancy & Marketplace Backend Modular Monolith REST API')
+    .setTitle(appConfig.appName)
+    .setDescription(
+      'AYUSH Regulatory Consultancy & Marketplace Backend Modular Monolith REST API',
+    )
     .setVersion('1.0')
     .addTag('Health', 'System and database health monitoring')
     .addTag('Auth', 'Identity, registration, and dual-token session management')
@@ -63,7 +70,7 @@ async function bootstrap() {
 
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('docs', app, document, {
-    customSiteTitle: 'AyurSetu API Documentation',
+    customSiteTitle: `${appConfig.appName} Documentation`,
   });
 
   // Process-level error handling
@@ -72,13 +79,20 @@ async function bootstrap() {
   });
 
   process.on('uncaughtException', (error: Error) => {
-    logger.error('Uncaught Exception encountered:', error.stack || error.message);
+    logger.error(
+      'Uncaught Exception encountered:',
+      error.stack || error.message,
+    );
   });
 
-  const port = process.env.PORT || 4000;
+  const port = appConfig.port;
   await app.listen(port);
-  logger.log(`🚀 AyurSetu API running on http://localhost:${port}/${API_PREFIX}`);
-  logger.log(`📖 Interactive API Documentation available at http://localhost:${port}/docs`);
+  logger.log(
+    `🚀 ${appConfig.appName} running on http://localhost:${port}/${appConfig.apiPrefix}`,
+  );
+  logger.log(
+    `📖 Interactive API Documentation available at http://localhost:${port}/docs`,
+  );
 }
 
 bootstrap();

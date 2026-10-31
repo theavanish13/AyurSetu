@@ -29,3 +29,4 @@ describe('AuditController', () => {
     expect(controller.findAll()).toContain('hash-chained forensic audit logs');
   });
 });
+
