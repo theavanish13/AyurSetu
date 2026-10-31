@@ -198,3 +198,4 @@ export const VerifiedBadge = React.forwardRef<HTMLDivElement, VerifiedBadgeProps
   },
 );
 VerifiedBadge.displayName = "VerifiedBadge";
+
