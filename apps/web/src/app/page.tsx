@@ -12,6 +12,12 @@ import {
   Product,
 } from "@/lib/prototype-data";
 
+const toSlug = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+
 export default function HomePage() {
   const {
     addToCart,
@@ -59,7 +65,7 @@ export default function HomePage() {
               <Link className="btn btn-primary" href="#services">
                 Get AYUSH Licensing Support <Icon name="arrow" />
               </Link>
-              <Link className="btn btn-outline" href="#shop">
+              <Link className="btn btn-outline" href="/shop">
                 <Icon name="cart" /> Shop Ayurvedic Products
               </Link>
             </div>
@@ -168,7 +174,7 @@ export default function HomePage() {
                   Retail &amp; Wholesale Options
                 </li>
               </ul>
-              <Link className="btn btn-gold" href="#shop">
+              <Link className="btn btn-gold" href="/shop">
                 Explore Products <Icon name="arrow" />
               </Link>
             </div>
@@ -181,7 +187,7 @@ export default function HomePage() {
         <div className="wrap">
           <div className="sec-head">
             <h2>Shop by Category</h2>
-            <Link className="link" href="#shop">
+            <Link className="link" href="/shop">
               View All Categories <Icon name="arrow" />
             </Link>
           </div>
@@ -189,7 +195,7 @@ export default function HomePage() {
             {CATS.map(([categoryName, imgKey]) => (
               <Link
                 className="cat"
-                href="#shop"
+                href={`/shop/${toSlug(categoryName)}`}
                 key={categoryName}
                 data-cat={categoryName}
               >
@@ -208,7 +214,7 @@ export default function HomePage() {
         <div className="wrap">
           <div className="sec-head">
             <h2>Featured Ayurvedic Products</h2>
-            <Link className="link" href="#shop">
+            <Link className="link" href="/shop">
               View All Products <Icon name="arrow" />
             </Link>
           </div>
@@ -225,6 +231,7 @@ export default function HomePage() {
                 const discount = p.mrp > 0 ? Math.round((1 - p.price / p.mrp) * 100) : 0;
                 const isWished = wishlist.includes(p.id);
                 const isCompared = compare.includes(p.id);
+                const pUrl = `/shop/${toSlug(p.cat)}/${toSlug(p.name)}`;
 
                 return (
                   <article className="pcard" key={p.id}>
@@ -244,7 +251,7 @@ export default function HomePage() {
                     </button>
 
                     <div className="pimg-wrap">
-                      <Link className="pimg" href={`#product-${p.id}`}>
+                      <Link className="pimg" href={pUrl}>
                         {IMG[p.img] && (
                           <img src={IMG[p.img]} alt={p.name} loading="lazy" />
                         )}
@@ -257,7 +264,7 @@ export default function HomePage() {
                       </button>
                     </div>
 
-                    <Link className="pname" href={`#product-${p.id}`}>
+                    <Link className="pname" href={pUrl}>
                       {p.name}
                     </Link>
                     <div className="pbrand">{p.brand}</div>
@@ -444,7 +451,7 @@ export default function HomePage() {
               <p>
                 Authentic products from verified sellers, delivered across India.
               </p>
-              <Link className="link" href="#shop" style={{ marginTop: "auto" }}>
+              <Link className="link" href="/shop" style={{ marginTop: "auto" }}>
                 Start shopping <Icon name="arrow" />
               </Link>
             </div>

@@ -2,11 +2,19 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Icon } from "@/components/shared/icons-sprite";
 import { useAppStore } from "@/stores/app-store";
-import { PRODUCTS, SERVICES, ARTICLES } from "@/lib/prototype-data";
+import { PRODUCTS, SERVICES, ARTICLES, CATS } from "@/lib/prototype-data";
+
+const toSlug = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
 
 export function Header() {
+  const router = useRouter();
   const {
     cart,
     wishlist,
@@ -118,7 +126,7 @@ export function Header() {
             onSubmit={(e) => {
               e.preventDefault();
               if (searchQuery.trim()) {
-                window.location.hash = `#shop`;
+                router.push(`/shop?q=${encodeURIComponent(searchQuery.trim())}`);
                 setSuggestOpen(false);
               }
             }}
@@ -152,20 +160,24 @@ export function Header() {
                     {matchedProducts.length > 0 && (
                       <>
                         <div className="sg-h">Products</div>
-                        {matchedProducts.map((p) => (
-                          <Link
-                            key={p.id}
-                            className="sg-i"
-                            href={`#product-${p.id}`}
-                            onClick={() => setSuggestOpen(false)}
-                          >
-                            <span>
-                              <b>{p.name}</b>
-                              <small>{p.brand} · {p.cat}</small>
-                            </span>
-                            <em>₹{p.price}</em>
-                          </Link>
-                        ))}
+                        {matchedProducts.map((p) => {
+                          const catSlug = toSlug(p.cat);
+                          const prodSlug = toSlug(p.name);
+                          return (
+                            <Link
+                              key={p.id}
+                              className="sg-i"
+                              href={`/shop/${catSlug}/${prodSlug}`}
+                              onClick={() => setSuggestOpen(false)}
+                            >
+                              <span>
+                                <b>{p.name}</b>
+                                <small>{p.brand} · {p.cat}</small>
+                              </span>
+                              <em>₹{p.price}</em>
+                            </Link>
+                          );
+                        })}
                       </>
                     )}
 
@@ -209,7 +221,7 @@ export function Header() {
 
                     <Link
                       className="sg-all"
-                      href="#shop"
+                      href={`/shop?q=${encodeURIComponent(searchQuery.trim())}`}
                       onClick={() => setSuggestOpen(false)}
                     >
                       See all results for &quot;{searchQuery}&quot; <Icon name="arrow" />
@@ -284,7 +296,7 @@ export function Header() {
           <nav className={`nav ${isMenuOpen ? "open" : ""}`} id="nav">
             <div>
               <Link
-                href="#home"
+                href="/"
                 data-r="home"
                 onClick={() => setMenuOpen(false)}
               >
@@ -328,12 +340,29 @@ export function Header() {
             </div>
             <div>
               <Link
-                href="#shop"
+                href="/shop"
                 data-r="shop product cart"
                 onClick={() => setMenuOpen(false)}
               >
-                Shop Products
+                Shop Products <Icon name="down" />
               </Link>
+              <div className="drop">
+                <Link href="/shop" onClick={() => setMenuOpen(false)}>
+                  All Formulations
+                </Link>
+                {CATS.map(([title, _]) => {
+                  const catSlug = toSlug(title);
+                  return (
+                    <Link
+                      key={catSlug}
+                      href={`/shop/${catSlug}`}
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      {title}
+                    </Link>
+                  );
+                })}
+              </div>
             </div>
             <div>
               <Link

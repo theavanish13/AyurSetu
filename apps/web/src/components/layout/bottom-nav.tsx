@@ -32,7 +32,7 @@ export function BottomNav() {
   return (
     <nav className="bnav" aria-label="Quick navigation">
       <Link
-        href="#home"
+        href="/"
         data-b="home"
         className={activeTab === "home" ? "on" : ""}
       >
@@ -41,7 +41,7 @@ export function BottomNav() {
       </Link>
 
       <Link
-        href="#shop"
+        href="/shop"
         data-b="shop product search"
         className={activeTab === "shop" ? "on" : ""}
       >

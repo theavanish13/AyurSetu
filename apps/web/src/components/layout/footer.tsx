@@ -55,7 +55,7 @@ export function Footer() {
           {/* Marketplace Column */}
           <div>
             <h5>Marketplace</h5>
-            <Link href="#shop">Shop Products</Link>
+            <Link href="/shop">Shop Products</Link>
             <Link href="#seller">Become a Seller</Link>
             <Link href="#distributors">Distributors</Link>
             <Link href="#cart">Your Cart</Link>
