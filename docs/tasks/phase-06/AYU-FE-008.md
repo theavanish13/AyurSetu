@@ -2,7 +2,7 @@
 
 **Phase:** Phase 06 – Frontend Architecture & Design System  
 **Task ID:** `AYU-FE-008`  
-**Status:** `BACKLOG`  
+**Status:** `COMPLETED`  
 **Priority:** `HIGH`  
 **Lead Workstream:** Frontend UI Engineering Team  
 **Primary Deliverables:** Zustand stores in apps/web/src/stores/  
@@ -74,7 +74,13 @@ This task is part of **Phase 06 (Frontend Architecture & Design System)** of the
 ## 4. Technical File Touchpoints
 
 The following repository files and directories are directly touched or created by this task:
-* `apps/web/src/stores/`
+* `apps/web/src/stores/auth-store.ts`
+* `apps/web/src/stores/cart-store.ts`
+* `apps/web/src/stores/compare-store.ts`
+* `apps/web/src/stores/quote-store.ts`
+* `apps/web/src/stores/index.ts`
+* `apps/web/src/stores/stores.test.ts`
+* `apps/web/src/stores/app-store.ts`
 
 ---
 
@@ -88,13 +94,13 @@ The following repository files and directories are directly touched or created b
 
 ## 6. Acceptance Criteria Checklist
 
-- [ ] Zustand stores provide reactive state with zero unnecessary component re-renders
-- [ ] Cart, compare, and quote items persist across page refreshes
-- [ ] `AYU-FE-008-01`: Implement useAuthStore managing user profile, active tenant ID, permissions list, and login/logout methods fully implemented and verified
-- [ ] `AYU-FE-008-02`: Implement useCartStore managing cart items, quantities, 15-minute reservation timer, and drawer open/close fully implemented and verified
-- [ ] `AYU-FE-008-03`: Implement useCompareStore managing up to 3 selected products for side-by-side comparison modal fully implemented and verified
-- [ ] `AYU-FE-008-04`: Implement useQuoteStore (st.quote) managing multi-item B2B RFQ tray with custom quantities and target rates fully implemented and verified
-- [ ] `AYU-FE-008-05`: Configure localStorage persistence middleware for cart, compare, and quote stores fully implemented and verified
+- [x] Zustand stores provide reactive state with zero unnecessary component re-renders
+- [x] Cart, compare, and quote items persist across page refreshes
+- [x] `AYU-FE-008-01`: Implement useAuthStore managing user profile, active tenant ID, permissions list, and login/logout methods fully implemented and verified
+- [x] `AYU-FE-008-02`: Implement useCartStore managing cart items, quantities, 15-minute reservation timer, and drawer open/close fully implemented and verified
+- [x] `AYU-FE-008-03`: Implement useCompareStore managing up to 3 selected products for side-by-side comparison modal fully implemented and verified
+- [x] `AYU-FE-008-04`: Implement useQuoteStore (st.quote) managing multi-item B2B RFQ tray with custom quantities and target rates fully implemented and verified
+- [x] `AYU-FE-008-05`: Configure localStorage persistence middleware for cart, compare, and quote stores fully implemented and verified
 
 ---
 

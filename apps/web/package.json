@@ -8,7 +8,7 @@
     "start": "next start -p 3000",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "tsx src/lib/react-query.test.ts"
+    "test": "tsx src/lib/react-query.test.ts && tsx src/stores/stores.test.ts"
   },
   "dependencies": {
     "@ayursetu/types": "*",

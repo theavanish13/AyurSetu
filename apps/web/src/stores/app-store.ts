@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { Product, PRODUCTS } from "@/lib/prototype-data";
+import { Product, PRODUCTS } from "../lib/prototype-data";
 
 interface AppState {
   // Cart
