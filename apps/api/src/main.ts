@@ -9,7 +9,12 @@ import { TransformInterceptor } from './common/interceptors/transform.intercepto
 
 async function bootstrap() {
   const logger = new Logger('Bootstrap');
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create(AppModule, {
+    bufferLogs: true,
+  });
+
+  // Enable NestJS lifecycle shutdown hooks (SIGTERM, SIGINT)
+  app.enableShutdownHooks();
 
   // Security headers & cookie parsing
   app.use(helmet());
@@ -23,7 +28,7 @@ async function bootstrap() {
     ],
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'X-Organization-Id'],
   });
 
   // Global API Prefix
@@ -47,9 +52,13 @@ async function bootstrap() {
   // Swagger Documentation Setup
   const config = new DocumentBuilder()
     .setTitle('AyurSetu API')
-    .setDescription('AYUSH Regulatory Consultancy & Marketplace Backend REST API')
+    .setDescription('AYUSH Regulatory Consultancy & Marketplace Backend Modular Monolith REST API')
     .setVersion('1.0')
     .addTag('Health', 'System and database health monitoring')
+    .addTag('Auth', 'Identity, registration, and dual-token session management')
+    .addTag('Payments & Escrow', 'Razorpay orders, T+3 seller escrow, and payouts')
+    .addTag('Audit & Compliance', 'Forensic hash-chained audit ledger')
+    .addBearerAuth()
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
@@ -57,10 +66,19 @@ async function bootstrap() {
     customSiteTitle: 'AyurSetu API Documentation',
   });
 
+  // Process-level error handling
+  process.on('unhandledRejection', (reason: unknown) => {
+    logger.error('Unhandled Promise Rejection encountered:', reason);
+  });
+
+  process.on('uncaughtException', (error: Error) => {
+    logger.error('Uncaught Exception encountered:', error.stack || error.message);
+  });
+
   const port = process.env.PORT || 4000;
   await app.listen(port);
-  logger.log(`AyurSetu API running on http://localhost:${port}/${API_PREFIX}`);
-  logger.log(`Interactive API Documentation available at http://localhost:${port}/docs`);
+  logger.log(`🚀 AyurSetu API running on http://localhost:${port}/${API_PREFIX}`);
+  logger.log(`📖 Interactive API Documentation available at http://localhost:${port}/docs`);
 }
 
 bootstrap();

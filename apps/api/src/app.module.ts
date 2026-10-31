@@ -1,41 +1,64 @@
+// AyurSetu Modular Monolith Root Application Module
+// Standard: Zero-circular dependency topology across all 6 core business domains.
+
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import configuration from './config/configuration';
 import { PrismaModule } from './database/prisma.module';
-import { HealthModule } from './modules/health/health.module';
 
-// Domain Modules
-import { AuthModule } from './modules/auth/auth.module';
-import { UsersModule } from './modules/users/users.module';
-import { RolesModule } from './modules/roles/roles.module';
-import { PermissionsModule } from './modules/permissions/permissions.module';
-import { OrganizationsModule } from './modules/organizations/organizations.module';
-import { ManufacturersModule } from './modules/manufacturers/manufacturers.module';
-import { DistributorsModule } from './modules/distributors/distributors.module';
-import { ProductsModule } from './modules/products/products.module';
-import { CategoriesModule } from './modules/categories/categories.module';
-import { InventoryModule } from './modules/inventory/inventory.module';
-import { OrdersModule } from './modules/orders/orders.module';
-import { RegulatoryModule } from './modules/regulatory/regulatory.module';
-import { ServiceApplicationsModule } from './modules/service-applications/service-applications.module';
-import { CasesModule } from './modules/cases/cases.module';
-import { QuotationsModule } from './modules/quotations/quotations.module';
-import { DocumentsModule } from './modules/documents/documents.module';
-import { RfqModule } from './modules/rfq/rfq.module';
-import { NotificationsModule } from './modules/notifications/notifications.module';
-import { SupportModule } from './modules/support/support.module';
-import { AdminModule } from './modules/admin/admin.module';
+// Core Infrastructure & System Modules
+import { HealthModule } from './modules/health';
+import { AuditModule } from './modules/audit';
+
+// Domain 1: Identity, Authentication & Tenancy
+import { AuthModule } from './modules/auth';
+import { UsersModule } from './modules/users';
+import { RolesModule } from './modules/roles';
+import { PermissionsModule } from './modules/permissions';
+import { OrganizationsModule } from './modules/organizations';
+import { ManufacturersModule } from './modules/manufacturers';
+import { DistributorsModule } from './modules/distributors';
+
+// Domain 2: Regulatory Legal & Compliance
+import { RegulatoryModule } from './modules/regulatory';
+import { ServiceApplicationsModule } from './modules/service-applications';
+import { CasesModule } from './modules/cases';
+import { QuotationsModule } from './modules/quotations';
+
+// Domain 3: Document Vault & Verification
+import { DocumentsModule } from './modules/documents';
+
+// Domain 4: Product Catalogue & Warehouse Inventory
+import { CategoriesModule } from './modules/categories';
+import { ProductsModule } from './modules/products';
+import { InventoryModule } from './modules/inventory';
+
+// Domain 5: B2B Wholesale Procurement & Multi-Item RFQ
+import { RfqModule } from './modules/rfq';
+
+// Domain 6: Commerce, Fulfillment, Escrow & Payments
+import { OrdersModule } from './modules/orders';
+import { PaymentsModule } from './modules/payments';
+
+// Communication, Operations & Admin Control
+import { NotificationsModule } from './modules/notifications';
+import { SupportModule } from './modules/support';
+import { AdminModule } from './modules/admin';
 
 @Module({
   imports: [
+    // Global Configuration & Database Persistence
     ConfigModule.forRoot({
       isGlobal: true,
       load: [configuration],
     }),
     PrismaModule,
-    HealthModule,
 
-    // Core Domain Registrations
+    // Core System & Audit
+    HealthModule,
+    AuditModule,
+
+    // Domain 1: Identity, Auth & Tenancy
     AuthModule,
     UsersModule,
     RolesModule,
@@ -43,16 +66,29 @@ import { AdminModule } from './modules/admin/admin.module';
     OrganizationsModule,
     ManufacturersModule,
     DistributorsModule,
-    ProductsModule,
-    CategoriesModule,
-    InventoryModule,
-    OrdersModule,
+
+    // Domain 2: Regulatory Legal & Compliance
     RegulatoryModule,
     ServiceApplicationsModule,
     CasesModule,
     QuotationsModule,
+
+    // Domain 3: Document Vault & Verification
     DocumentsModule,
+
+    // Domain 4: Product Catalogue & Warehouse Inventory
+    CategoriesModule,
+    ProductsModule,
+    InventoryModule,
+
+    // Domain 5: B2B Wholesale Procurement & Multi-Item RFQ
     RfqModule,
+
+    // Domain 6: Commerce, Fulfillment, Escrow & Payments
+    OrdersModule,
+    PaymentsModule,
+
+    // Communication, Operations & Admin Control
     NotificationsModule,
     SupportModule,
     AdminModule,

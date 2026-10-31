@@ -39,4 +39,10 @@ export default [
       ],
     },
   },
+  {
+    files: ["**/*.spec.ts", "**/*.test.ts"],
+    rules: {
+      "no-restricted-imports": "off",
+    },
+  },
 ];
