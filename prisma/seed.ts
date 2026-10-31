@@ -102,6 +102,79 @@ async function main() {
       iconUrl: '/icons/categories/cosmetics.svg',
       isActive: true,
     },
+    // Commercial Prototype Marketplace Categories
+    {
+      id: 'ayurvedic-medicines',
+      slug: 'ayurvedic-medicines',
+      title: 'Ayurvedic Medicines',
+      description: 'Classical and proprietary Ayurvedic medicines licensed under Drugs & Cosmetics Rules.',
+      displayOrder: 9,
+      iconUrl: '/icons/categories/medicines.svg',
+      isActive: true,
+    },
+    {
+      id: 'herbal-supplements',
+      slug: 'herbal-supplements',
+      title: 'Herbal Supplements',
+      description: 'Standardized herbal dietary supplements and botanical vitality boosters.',
+      displayOrder: 10,
+      iconUrl: '/icons/categories/supplements.svg',
+      isActive: true,
+    },
+    {
+      id: 'ayurvedic-oils',
+      slug: 'ayurvedic-oils',
+      title: 'Ayurvedic Oils',
+      description: 'Authentic tailas, thailams and medicated herbal hair and body oils.',
+      displayOrder: 11,
+      iconUrl: '/icons/categories/oils.svg',
+      isActive: true,
+    },
+    {
+      id: 'personal-care-cosmetics',
+      slug: 'personal-care-cosmetics',
+      title: 'Personal Care & Cosmetics',
+      description: 'Pure Ayurvedic skin care, ubtans, botanical face washes and herbal creams.',
+      displayOrder: 12,
+      iconUrl: '/icons/categories/personal-care.svg',
+      isActive: true,
+    },
+    {
+      id: 'pain-relief-products',
+      slug: 'pain-relief-products',
+      title: 'Pain Relief Products',
+      description: 'Classical liniments, joint pain relief balms and herbal analgesic oils.',
+      displayOrder: 13,
+      iconUrl: '/icons/categories/pain-relief.svg',
+      isActive: true,
+    },
+    {
+      id: 'oral-care',
+      slug: 'oral-care',
+      title: 'Oral Care',
+      description: 'Ayurvedic toothpastes, tooth powders, and botanical gum astringents.',
+      displayOrder: 14,
+      iconUrl: '/icons/categories/oral-care.svg',
+      isActive: true,
+    },
+    {
+      id: 'womens-wellness',
+      slug: 'womens-wellness',
+      title: "Women's Wellness",
+      description: 'Hormonal balance, post-natal rasayanas and classical Ayurvedic female tonic formulations.',
+      displayOrder: 15,
+      iconUrl: '/icons/categories/womens-wellness.svg',
+      isActive: true,
+    },
+    {
+      id: 'health-wellness',
+      slug: 'health-wellness',
+      title: 'Health & Wellness',
+      description: 'Immunity kits, daily wellness formulations, and seasonal rasayanas.',
+      displayOrder: 16,
+      iconUrl: '/icons/categories/wellness.svg',
+      isActive: true,
+    },
   ];
 
   for (const cat of categoriesData) {
@@ -297,6 +370,33 @@ async function main() {
       isActive: true,
     },
   });
+
+  // ==========================================================================
+  // 3b. SEED VERIFIED & UNVERIFIED BRANDS
+  // ==========================================================================
+  console.log('🏷️ Seeding Verified & Marketplace Brands...');
+  const brandsData = [
+    { name: 'Himalaya Wellness', slug: 'himalaya-wellness', isVerified: true, organizationId: orgKerala.id },
+    { name: 'Kerala Ayurveda', slug: 'kerala-ayurveda', isVerified: true, organizationId: orgKerala.id },
+    { name: 'Biotique', slug: 'biotique', isVerified: true, organizationId: orgDhanvantari.id },
+    { name: 'Patanjali', slug: 'patanjali', isVerified: true, organizationId: orgDhanvantari.id },
+    { name: 'Dabur', slug: 'dabur', isVerified: true, organizationId: orgKerala.id },
+    { name: 'Zandu', slug: 'zandu', isVerified: true, organizationId: orgKerala.id },
+    { name: 'Sahyadri Herbals', slug: 'sahyadri-herbals', isVerified: false, organizationId: orgDhanvantari.id },
+    { name: 'Nirmal Ayur', slug: 'nirmal-ayur', isVerified: false, organizationId: orgDhanvantari.id },
+    { name: 'Vanaushadhi Labs', slug: 'vanaushadhi-labs', isVerified: true, organizationId: orgKerala.id },
+    { name: 'Ganga Botanicals', slug: 'ganga-botanicals', isVerified: true, organizationId: orgKerala.id },
+  ];
+
+  const brandRecords: Record<string, any> = {};
+  for (const b of brandsData) {
+    const brand = await prisma.brand.upsert({
+      where: { slug: b.slug },
+      update: { name: b.name, isVerified: b.isVerified, organizationId: b.organizationId },
+      create: { name: b.name, slug: b.slug, isVerified: b.isVerified, organizationId: b.organizationId },
+    });
+    brandRecords[b.name] = brand;
+  }
 
   // ==========================================================================
   // 4. SEED TEST PERSONAS
@@ -788,10 +888,325 @@ async function main() {
         { sku: 'AS-SDG-50G', packagingSize: '50 g Glass Pot', retailMrp: 650.00, sellingPrice: 575.00, baseMoq: 6, bulk5xDiscountPct: 8.00, stock: 280 },
       ],
     },
+
+    // ------------------------------------------------------------------------
+    // PROTOTYPE SHOP FORMULATIONS (14 Authentic Products matching prototype P)
+    // ------------------------------------------------------------------------
+    {
+      slug: 'ashwagandha-capsules',
+      title: 'Ashwagandha Capsules',
+      ayurvedicName: 'अश्वगंधा कैप्सूल',
+      brandName: 'Himalaya Wellness',
+      categoryId: 'herbal-supplements',
+      dosageForm: 'Capsule',
+      formulationType: FormulationType.PATENT_PROPRIETARY,
+      containsScheduleE1: false,
+      verificationLevel: 4,
+      popularity: 9,
+      rating: 4.5,
+      reviewCount: 124,
+      images: ['/images/products/p1.webp'],
+      latinBinomials: ['Withania somnifera'],
+      variants: [
+        { sku: 'HW-ASH-60C', packagingSize: '60 capsules', retailMrp: 450.00, sellingPrice: 350.00, baseMoq: 50, bulk5xDiscountPct: 23.4, stock: 800 },
+      ],
+    },
+    {
+      slug: 'brahmi-oil',
+      title: 'Brahmi Oil',
+      ayurvedicName: 'ब्राह्मी तैलम्',
+      brandName: 'Kerala Ayurveda',
+      categoryId: 'ayurvedic-oils',
+      dosageForm: 'Oil',
+      formulationType: FormulationType.CLASSICAL,
+      containsScheduleE1: false,
+      verificationLevel: 4,
+      popularity: 7,
+      rating: 4.4,
+      reviewCount: 98,
+      images: ['/images/products/p2.webp'],
+      latinBinomials: ['Bacopa monnieri', 'Sesamum indicum'],
+      variants: [
+        { sku: 'KA-BRH-100ML', packagingSize: '100 ml', retailMrp: 299.00, sellingPrice: 250.00, baseMoq: 40, bulk5xDiscountPct: 23.2, stock: 650 },
+      ],
+    },
+    {
+      slug: 'neem-face-wash',
+      title: 'Neem Face Wash',
+      ayurvedicName: 'निम्बा मुख प्रक्षालन जेल',
+      brandName: 'Biotique',
+      categoryId: 'personal-care-cosmetics',
+      dosageForm: 'Gel',
+      formulationType: FormulationType.COSMETIC,
+      containsScheduleE1: false,
+      verificationLevel: 4,
+      popularity: 8,
+      rating: 4.3,
+      reviewCount: 210,
+      images: ['/images/products/p3.webp'],
+      latinBinomials: ['Azadirachta indica'],
+      variants: [
+        { sku: 'BT-NFW-150ML', packagingSize: '150 ml', retailMrp: 180.00, sellingPrice: 180.00, baseMoq: 60, bulk5xDiscountPct: 24.4, stock: 900 },
+      ],
+    },
+    {
+      slug: 'triphala-tablets',
+      title: 'Triphala Tablets',
+      ayurvedicName: 'त्रिफला वटी',
+      brandName: 'Patanjali',
+      categoryId: 'ayurvedic-medicines',
+      dosageForm: 'Tablet',
+      formulationType: FormulationType.CLASSICAL,
+      containsScheduleE1: false,
+      verificationLevel: 4,
+      popularity: 10,
+      rating: 4.5,
+      reviewCount: 310,
+      images: ['/images/products/p4.webp'],
+      latinBinomials: ['Terminalia chebula', 'Terminalia bellirica', 'Phyllanthus emblica'],
+      variants: [
+        { sku: 'PJ-TPH-60T', packagingSize: '60 tablets', retailMrp: 260.00, sellingPrice: 220.00, baseMoq: 50, bulk5xDiscountPct: 23.6, stock: 1200 },
+      ],
+    },
+    {
+      slug: 'ayurvedic-toothpaste',
+      title: 'Ayurvedic Toothpaste',
+      ayurvedicName: 'दंत कान्ति हर्बल पेस्ट',
+      brandName: 'Dabur',
+      categoryId: 'oral-care',
+      dosageForm: 'Paste',
+      formulationType: FormulationType.COSMETIC,
+      containsScheduleE1: false,
+      verificationLevel: 4,
+      popularity: 11,
+      rating: 4.6,
+      reviewCount: 450,
+      images: ['/images/products/p5.webp'],
+      latinBinomials: ['Syzygium aromaticum', 'Acacia arabica'],
+      variants: [
+        { sku: 'DB-ATP-150G', packagingSize: '150 g', retailMrp: 99.00, sellingPrice: 99.00, baseMoq: 100, bulk5xDiscountPct: 25.2, stock: 1500 },
+      ],
+    },
+    {
+      slug: 'pain-relief-balm',
+      title: 'Pain Relief Balm',
+      ayurvedicName: 'वेदना शामक बाम',
+      brandName: 'Zandu',
+      categoryId: 'pain-relief-products',
+      dosageForm: 'Balm',
+      formulationType: FormulationType.CLASSICAL,
+      containsScheduleE1: false,
+      verificationLevel: 4,
+      popularity: 6,
+      rating: 4.4,
+      reviewCount: 175,
+      images: ['/images/products/p6.webp'],
+      latinBinomials: ['Gaultheria fragrantissima', 'Mentha arvensis'],
+      variants: [
+        { sku: 'ZD-PRB-25ML', packagingSize: '25 ml', retailMrp: 190.00, sellingPrice: 160.00, baseMoq: 80, bulk5xDiscountPct: 24.3, stock: 950 },
+      ],
+    },
+    {
+      slug: 'kumkumadi-face-cream',
+      title: 'Kumkumadi Face Cream',
+      ayurvedicName: 'कुंकुमादि मुख लेप',
+      brandName: 'Sahyadri Herbals',
+      categoryId: 'personal-care-cosmetics',
+      dosageForm: 'Cream',
+      formulationType: FormulationType.COSMETIC,
+      containsScheduleE1: false,
+      verificationLevel: 2,
+      popularity: 4,
+      rating: 4.2,
+      reviewCount: 64,
+      images: ['/images/products/cat4.webp'],
+      latinBinomials: ['Crocus sativus', 'Santalum album'],
+      variants: [
+        { sku: 'SH-KFC-50G', packagingSize: '50 g', retailMrp: 499.00, sellingPrice: 420.00, baseMoq: 30, bulk5xDiscountPct: 22.6, stock: 400 },
+      ],
+    },
+    {
+      slug: 'mahanarayan-oil',
+      title: 'Mahanarayan Oil',
+      ayurvedicName: 'महानारायण तैलम्',
+      brandName: 'Nirmal Ayur',
+      categoryId: 'ayurvedic-oils',
+      dosageForm: 'Oil',
+      formulationType: FormulationType.CLASSICAL,
+      containsScheduleE1: false,
+      verificationLevel: 2,
+      popularity: 3,
+      rating: 4.3,
+      reviewCount: 52,
+      images: ['/images/products/cat3.webp'],
+      latinBinomials: ['Asparagus racemosus', 'Aegle marmelos', 'Tribulus terrestris'],
+      variants: [
+        { sku: 'NA-MNO-200ML', packagingSize: '200 ml', retailMrp: 285.00, sellingPrice: 285.00, baseMoq: 40, bulk5xDiscountPct: 22.4, stock: 380 },
+      ],
+    },
+    {
+      slug: 'shatavari-granules',
+      title: 'Shatavari Granules',
+      ayurvedicName: 'शतावरी ग्रेन्यूल्स',
+      brandName: 'Vanaushadhi Labs',
+      categoryId: 'womens-wellness',
+      dosageForm: 'Granules',
+      formulationType: FormulationType.CLASSICAL,
+      containsScheduleE1: false,
+      verificationLevel: 4,
+      popularity: 5,
+      rating: 4.4,
+      reviewCount: 88,
+      images: ['/images/products/cat7.webp'],
+      latinBinomials: ['Asparagus racemosus'],
+      variants: [
+        { sku: 'VL-STG-200G', packagingSize: '200 g', retailMrp: 390.00, sellingPrice: 340.00, baseMoq: 40, bulk5xDiscountPct: 22.9, stock: 520 },
+      ],
+    },
+    {
+      slug: 'moringa-leaf-powder',
+      title: 'Moringa Leaf Powder',
+      ayurvedicName: 'शिग्रु पत्र चूर्ण',
+      brandName: 'Ganga Botanicals',
+      categoryId: 'herbal-supplements',
+      dosageForm: 'Powder',
+      formulationType: FormulationType.FOOD_SUPPLEMENT,
+      containsScheduleE1: false,
+      verificationLevel: 4,
+      popularity: 2,
+      rating: 4.1,
+      reviewCount: 41,
+      images: ['/images/products/cat2.webp'],
+      latinBinomials: ['Moringa oleifera'],
+      variants: [
+        { sku: 'GB-MLP-100G', packagingSize: '100 g', retailMrp: 199.00, sellingPrice: 199.00, baseMoq: 60, bulk5xDiscountPct: 25.6, stock: 610 },
+      ],
+    },
+    {
+      slug: 'dashmool-kwath',
+      title: 'Dashmool Kwath',
+      ayurvedicName: 'दशमूल क्वाथ चूर्ण',
+      brandName: 'Vanaushadhi Labs',
+      categoryId: 'ayurvedic-medicines',
+      dosageForm: 'Powder',
+      formulationType: FormulationType.CLASSICAL,
+      containsScheduleE1: false,
+      verificationLevel: 4,
+      popularity: 1,
+      rating: 4.2,
+      reviewCount: 37,
+      images: ['/images/products/cat1.webp'],
+      latinBinomials: ['Aegle marmelos', 'Gmelina arborea'],
+      variants: [
+        { sku: 'VL-DMK-250G', packagingSize: '250 g', retailMrp: 210.00, sellingPrice: 175.00, baseMoq: 50, bulk5xDiscountPct: 25.1, stock: 480 },
+      ],
+    },
+    {
+      slug: 'joint-care-oil',
+      title: 'Joint Care Oil',
+      ayurvedicName: 'संधि शूल हर तैल',
+      brandName: 'Sahyadri Herbals',
+      categoryId: 'pain-relief-products',
+      dosageForm: 'Oil',
+      formulationType: FormulationType.CLASSICAL,
+      containsScheduleE1: false,
+      verificationLevel: 2,
+      popularity: 2,
+      rating: 4.3,
+      reviewCount: 59,
+      images: ['/images/products/cat5.webp'],
+      latinBinomials: ['Ricinus communis', 'Eucalyptus globulus'],
+      variants: [
+        { sku: 'SH-JCO-100ML', packagingSize: '100 ml', retailMrp: 360.00, sellingPrice: 310.00, baseMoq: 40, bulk5xDiscountPct: 23.2, stock: 370 },
+      ],
+    },
+    {
+      slug: 'herbal-tooth-powder',
+      title: 'Herbal Tooth Powder',
+      ayurvedicName: 'हर्बल दंत मंजन',
+      brandName: 'Nirmal Ayur',
+      categoryId: 'oral-care',
+      dosageForm: 'Powder',
+      formulationType: FormulationType.COSMETIC,
+      containsScheduleE1: false,
+      verificationLevel: 4,
+      popularity: 3,
+      rating: 4.0,
+      reviewCount: 73,
+      images: ['/images/products/cat6.webp'],
+      latinBinomials: ['Bambusa bambos', 'Piper nigrum'],
+      variants: [
+        { sku: 'NA-HTP-100G', packagingSize: '100 g', retailMrp: 85.00, sellingPrice: 85.00, baseMoq: 120, bulk5xDiscountPct: 27.0, stock: 850 },
+      ],
+    },
+    {
+      slug: 'tulsi-wellness-kit',
+      title: 'Tulsi Wellness Kit',
+      ayurvedicName: 'तुलसी आरोग्य किट',
+      brandName: 'Ganga Botanicals',
+      categoryId: 'health-wellness',
+      dosageForm: 'Kit',
+      formulationType: FormulationType.FOOD_SUPPLEMENT,
+      containsScheduleE1: false,
+      verificationLevel: 4,
+      popularity: 4,
+      rating: 4.5,
+      reviewCount: 29,
+      images: ['/images/products/cat8.webp'],
+      latinBinomials: ['Ocimum sanctum', 'Ocimum gratissimum'],
+      variants: [
+        { sku: 'GB-TWK-3PC', packagingSize: '3 items', retailMrp: 650.00, sellingPrice: 549.00, baseMoq: 20, bulk5xDiscountPct: 23.5, stock: 320 },
+      ],
+    },
+    // Admin Demo: Under Review
+    {
+      slug: 'brahmi-memory-nectar-under-review',
+      title: 'Brahmi Memory Nectar Syrup',
+      ayurvedicName: 'ब्राह्मी मेध्य सिरप',
+      brandName: 'Sahyadri Herbals',
+      categoryId: 'herbal-supplements',
+      dosageForm: 'Liquid',
+      formulationType: FormulationType.PATENT_PROPRIETARY,
+      containsScheduleE1: false,
+      verificationLevel: 2,
+      popularity: 0,
+      rating: 0,
+      reviewCount: 0,
+      images: ['/images/products/p2.webp'],
+      status: ProductStatus.UNDER_REVIEW,
+      latinBinomials: ['Bacopa monnieri', 'Convolvulus pluricaulis'],
+      variants: [
+        { sku: 'SH-BMN-200ML', packagingSize: '200 ml', retailMrp: 350.00, sellingPrice: 299.00, baseMoq: 30, bulk5xDiscountPct: 20.0, stock: 150 },
+      ],
+    },
+    // Admin Demo: Rejected
+    {
+      slug: 'herbal-eczema-cure-rejected',
+      title: 'Herbal Eczema Cure Relief Ointment',
+      ayurvedicName: 'कुष्ठ हर लेप',
+      brandName: 'Nirmal Ayur',
+      categoryId: 'ayush-cosmetics-topicals',
+      dosageForm: 'Cream',
+      formulationType: FormulationType.COSMETIC,
+      containsScheduleE1: false,
+      verificationLevel: 1,
+      popularity: 0,
+      rating: 0,
+      reviewCount: 0,
+      images: ['/images/products/cat4.webp'],
+      status: ProductStatus.REJECTED,
+      rejectionReason: 'Violates Rule 106 and DMR Act: contains unverified permanent cure claims for eczema.',
+      latinBinomials: ['Curcuma longa', 'Azadirachta indica'],
+      variants: [
+        { sku: 'NA-HEC-50G', packagingSize: '50 g', retailMrp: 600.00, sellingPrice: 499.00, baseMoq: 20, bulk5xDiscountPct: 20.0, stock: 100 },
+      ],
+    },
   ];
 
-  for (const p of productsSeedData) {
-    const dosageForm = p.title.includes('Tablets') || p.title.includes('Pills') ? 'Vati (Tablets)' 
+  for (const p of productsSeedData as any[]) {
+    const dosageForm = p.dosageForm
+      ? p.dosageForm
+      : p.title.includes('Tablets') || p.title.includes('Pills') ? 'Vati (Tablets)' 
       : p.title.includes('Powder') ? 'Churna (Powder)' 
       : p.title.includes('Oil') ? 'Taila (Medicated Oil)' 
       : p.title.includes('Ghee') ? 'Ghruta (Medicated Ghee)'
@@ -799,10 +1214,19 @@ async function main() {
       : p.title.includes('Extract') ? 'Ghan Satva (Extract)'
       : 'Asava / Arishta (Liquid)';
 
+    const brandId = p.brandName ? brandRecords[p.brandName]?.id : undefined;
+    const organizationId = p.brandName ? (brandRecords[p.brandName]?.organizationId || orgKerala.id) : orgKerala.id;
+    const productStatus = p.status || ProductStatus.PUBLISHED;
+    const popularity = p.popularity || 0;
+    const averageRating = p.rating || 0.00;
+    const totalReviews = p.reviewCount || 0;
+    const images = p.images || [`/images/products/${p.slug}.webp`];
+
     const product = await prisma.product.upsert({
       where: { slug: p.slug },
       update: {
         title: p.title,
+        brandId,
         ayurvedicName: p.ayurvedicName,
         shortDescription: `${p.title} - Classical formulation referenced in ${p.classicalReference || 'API'}.`,
         fullDescription: `Authentic Ayurvedic formulation prepared strictly in accordance with statutory guidelines and Schedule T Good Manufacturing Practices. Latin Actives: ${p.latinBinomials.join(', ')}.`,
@@ -814,14 +1238,19 @@ async function main() {
         indications: ['Digestive balance', 'Vata-Pitta equilibrium', 'Tissue rejuvenation'],
         contraindications: p.containsScheduleE1 ? ['To be consumed strictly under prescription of registered Ayurvedic Medical Practitioner'] : [],
         ayushLicenseNo: 'AYU-KL-MFG-2021-049',
-        images: [`/images/products/${p.slug}.webp`],
+        images,
         containsScheduleE1: p.containsScheduleE1,
         scheduleE1Notes: p.scheduleE1Notes,
         verificationLevel: p.verificationLevel,
-        status: ProductStatus.PUBLISHED,
+        status: productStatus,
+        popularity,
+        averageRating,
+        totalReviews,
+        rejectionReason: p.rejectionReason || null,
       },
       create: {
-        organizationId: orgKerala.id,
+        organizationId,
+        brandId,
         slug: p.slug,
         title: p.title,
         ayurvedicName: p.ayurvedicName,
@@ -835,11 +1264,15 @@ async function main() {
         indications: ['Digestive balance', 'Vata-Pitta equilibrium', 'Tissue rejuvenation'],
         contraindications: p.containsScheduleE1 ? ['To be consumed strictly under prescription of registered Ayurvedic Medical Practitioner'] : [],
         ayushLicenseNo: 'AYU-KL-MFG-2021-049',
-        images: [`/images/products/${p.slug}.webp`],
+        images,
         containsScheduleE1: p.containsScheduleE1,
         scheduleE1Notes: p.scheduleE1Notes,
         verificationLevel: p.verificationLevel,
-        status: ProductStatus.PUBLISHED,
+        status: productStatus,
+        popularity,
+        averageRating,
+        totalReviews,
+        rejectionReason: p.rejectionReason || null,
       },
     });
 

@@ -1,4 +1,4 @@
-﻿-- ==============================================================================
+-- ==============================================================================
 -- AYURSETU ENTERPRISE DATABASE MIGRATION
 -- Migration: 20261030000000_init_database
 -- Statutory Compliance: Drugs & Cosmetics Act (Rule 158B, Rule 161, Schedule T GMP, Schedule E1)

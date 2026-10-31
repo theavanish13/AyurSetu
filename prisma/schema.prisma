@@ -644,6 +644,9 @@ model Product {
   images             String[]        @default([])
   status             ProductStatus   @default(DRAFT)
   rejectionReason    String?         @map("rejection_reason")
+  popularity         Int             @default(0)
+  averageRating      Decimal         @default(0.00) @map("average_rating") @db.Decimal(3, 2)
+  totalReviews       Int             @default(0) @map("total_reviews")
   createdAt          DateTime        @default(now()) @map("created_at") @db.Timestamptz
   updatedAt          DateTime        @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
 
@@ -657,6 +660,7 @@ model Product {
   @@index([organizationId, status])
   @@index([categoryId, status, verificationLevel])
   @@index([slug])
+  @@index([popularity(sort: Desc)])
   @@map("products")
 }
 

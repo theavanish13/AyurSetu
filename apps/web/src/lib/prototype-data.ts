@@ -98,3 +98,6 @@ export const ARTICLES: Article[] = [
 ];
 
 export const STATUS_LIST: [string, string][] = [['New enquiry','Initial request received'],['Classification review','Pathway under review'],['Documents pending','Waiting on client files'],['Assessment completed','Scope identified'],['Quotation sent','Fees and deliverables shared'],['Payment pending','Awaiting agreed payment'],['In progress','Consultant preparing case'],['Submitted','Acknowledgement recorded'],['Query received','Authority requested info'],['Completed','Service delivered']];
+
+export const P = PRODUCTS;
+

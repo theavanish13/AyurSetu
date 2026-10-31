@@ -348,6 +348,20 @@ export async function apiPut<T, B = unknown>(
   return data as T;
 }
 
+export async function apiPatch<T, B = unknown>(
+  client: AxiosInstance,
+  url: string,
+  body?: B,
+  config?: AxiosRequestConfig,
+): Promise<T> {
+  const response = await client.patch<ApiResponseEnvelope<T> | T>(url, body, config);
+  const data = response.data;
+  if (data && typeof data === "object" && "data" in data) {
+    return (data as ApiResponseEnvelope<T>).data;
+  }
+  return data as T;
+}
+
 export async function apiDelete<T>(
   client: AxiosInstance,
   url: string,
