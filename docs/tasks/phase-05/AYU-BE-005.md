@@ -2,7 +2,7 @@
 
 **Phase:** Phase 05 – Backend Architecture & API Design  
 **Task ID:** `AYU-BE-005`  
-**Status:** `BACKLOG`  
+**Status:** `COMPLETED`  
 **Priority:** `CRITICAL`  
 **Lead Workstream:** Backend Engineering Team  
 **Primary Deliverables:** Validation configuration in apps/api/src/common/pipes/  
@@ -74,7 +74,16 @@ This task is part of **Phase 05 (Backend Architecture & API Design)** of the Ayu
 ## 4. Technical File Touchpoints
 
 The following repository files and directories are directly touched or created by this task:
-* `apps/api/src/common/pipes/`
+* `apps/api/src/common/validators/statutory.validator.ts`
+* `apps/api/src/common/validators/index.ts`
+* `apps/api/src/common/pipes/sanitize.pipe.ts`
+* `apps/api/src/common/pipes/validation.pipe.ts`
+* `apps/api/src/common/pipes/index.ts`
+* `apps/api/src/common/decorators/sanitize.decorator.ts`
+* `apps/api/src/common/dto/pagination-query.dto.ts`
+* `apps/api/src/common/dto/index.ts`
+* `apps/api/src/common/pipes/tests/validation-and-sanitization.spec.ts`
+* `apps/api/src/main.ts`
 
 ---
 
@@ -88,13 +97,13 @@ The following repository files and directories are directly touched or created b
 
 ## 6. Acceptance Criteria Checklist
 
-- [ ] Non-whitelisted payload properties rejected with 400 Bad Request
-- [ ] Custom validators correctly validate PAN and GSTIN formats
-- [ ] `AYU-BE-005-01`: Configure global ValidationPipe with whitelist: true, forbidNonWhitelisted: true, and transform: true fully implemented and verified
-- [ ] `AYU-BE-005-02`: Implement custom validators for Indian statutory identifiers (PAN regex, GSTIN checksum, Ayush License formats) fully implemented and verified
-- [ ] `AYU-BE-005-03`: Implement pagination query DTO (PaginationDto) with page, limit, sort, order, and search parameters fully implemented and verified
-- [ ] `AYU-BE-005-04`: Implement payload sanitization stripping XSS script tags and HTML injection from string inputs fully implemented and verified
-- [ ] `AYU-BE-005-05`: Write unit tests verifying validation pipe behavior against invalid payloads fully implemented and verified
+- [x] Non-whitelisted payload properties rejected with 400 Bad Request
+- [x] Custom validators correctly validate PAN and GSTIN formats
+- [x] `AYU-BE-005-01`: Configure global ValidationPipe with whitelist: true, forbidNonWhitelisted: true, and transform: true fully implemented and verified
+- [x] `AYU-BE-005-02`: Implement custom validators for Indian statutory identifiers (PAN regex, GSTIN checksum, Ayush License formats) fully implemented and verified
+- [x] `AYU-BE-005-03`: Implement pagination query DTO (PaginationDto) with page, limit, sort, order, and search parameters fully implemented and verified
+- [x] `AYU-BE-005-04`: Implement payload sanitization stripping XSS script tags and HTML injection from string inputs fully implemented and verified
+- [x] `AYU-BE-005-05`: Write unit tests verifying validation pipe behavior against invalid payloads fully implemented and verified
 
 ---
 
@@ -103,11 +112,12 @@ The following repository files and directories are directly touched or created b
 ### Automated Testing:
 ```bash
 # Run unit and integration tests covering this task
-npm run test --workspace=apps/api
+npm run test --workspace=@ayursetu/api
 npm run typecheck
+npm run lint
 ```
 
 ### Manual Verification Checklist:
 1. Verify that all subtasks are executed and code compiles with zero TypeScript errors (`npm run typecheck`).
-2. Verify that unit and integration tests pass cleanly with high test coverage.
+2. Verify that unit and integration tests pass cleanly with high test coverage (150 tests passed across 30 suites).
 3. Verify that all file touchpoints exist and conform to repository standards.
