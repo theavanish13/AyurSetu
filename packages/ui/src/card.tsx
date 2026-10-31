@@ -3,12 +3,13 @@ import { cn } from "@ayursetu/utils";
 
 export const Card = React.forwardRef<
   HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
->(({ className, ...props }, ref) => (
+  React.HTMLAttributes<HTMLDivElement> & { hoverable?: boolean }
+>(({ className, hoverable = false, ...props }, ref) => (
   <div
     ref={ref}
     className={cn(
-      "rounded-xl border border-gray-200 bg-white text-gray-950 shadow-sm",
+      "rounded-[14px] border border-[#e2e9df] bg-white text-[#0f2a1e] shadow-[0_1px_2px_rgba(13,61,41,0.05),0_8px_24px_-12px_rgba(13,61,41,0.18)] transition-all duration-200",
+      hoverable && "hover:-translate-y-1 hover:border-[#cfdcc9] hover:shadow-[0_8px_20px_-4px_rgba(13,61,41,0.12)]",
       className,
     )}
     {...props}
@@ -35,7 +36,7 @@ export const CardTitle = React.forwardRef<
   <h3
     ref={ref}
     className={cn(
-      "font-semibold leading-none tracking-tight text-lg text-emerald-950",
+      "font-['Lora',Georgia,serif] font-semibold leading-none tracking-tight text-lg text-[#0d3d29]",
       className,
     )}
     {...props}
@@ -47,7 +48,7 @@ export const CardDescription = React.forwardRef<
   HTMLParagraphElement,
   React.HTMLAttributes<HTMLParagraphElement>
 >(({ className, ...props }, ref) => (
-  <p ref={ref} className={cn("text-sm text-gray-500", className)} {...props} />
+  <p ref={ref} className={cn("text-sm text-[#5a6a60]", className)} {...props} />
 ));
 CardDescription.displayName = "CardDescription";
 

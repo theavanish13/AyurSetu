@@ -1,0 +1,299 @@
+/**
+ * AyurSetu Authentic Ayurvedic Theme & Tailwind CSS 4 Design Tokens
+ * 
+ * Complies with:
+ * - AyurSetu Prototype (AyurSetu-Website (2).html)
+ * - AYUSH Regulatory Framework (Schedule T GMP, Rule 161, Schedule E1 Poison Warnings)
+ * - WCAG 2.1 AA Contrast Ratios (Minimum 4.5:1 text, 3.0:1 UI components)
+ */
+
+@theme {
+  /* AYU-FE-003-01: Primary Brand Colors */
+  --color-forest: #0d3d29;
+  --color-forest-dark: #0c3b27;
+  --color-forest-2: #145537;
+  --color-leaf: #297148;
+  --color-leaf-light: #3a8a5b;
+  --color-sage: #dae8c3;
+  --color-sage-light: #eef5e7;
+  --color-gold: #8b5a09;
+  --color-gold-2: #b27a1d;
+  --color-amber: #d99a1e;
+  --color-sand: #f6ecd9;
+
+  /* Neutral Apothecary Grounds & Inks */
+  --color-cream: #faf6ef;
+  --color-mist: #eff5e9;
+  --color-paper: #ffffff;
+  --color-line: #e2e9df;
+  --color-line-subtle: #edf2eb;
+  --color-ink: #0f2a1e;
+  --color-mute: #5a6a60;
+
+  /* Dark Mode Surfaces & Inks */
+  --color-surface-dark: #0a1a12;
+  --color-card-dark: #11251c;
+  --color-border-dark: #1e3e30;
+  --color-ink-dark: #eaf2ec;
+  --color-mute-dark: #9cb5a5;
+
+  /* AYU-FE-003-02: Semantic Status Colors */
+  --color-status-verified: #2f7d3e;
+  --color-status-verified-tw: #15803d;
+  --color-status-verified-bg: #eff5e9;
+  --color-status-verified-border: #c8e6c9;
+  --color-status-verified-text: #14532d;
+
+  --color-status-pending: #a86b00;
+  --color-status-pending-tw: #b45309;
+  --color-status-pending-bg: #fff2d9;
+  --color-status-pending-border: #f0dfae;
+  --color-status-pending-text: #78350f;
+
+  --color-status-deficient: #a33a2b;
+  --color-status-deficient-tw: #b91c1c;
+  --color-status-deficient-bg: #fbe8e4;
+  --color-status-deficient-border: #f5c6cb;
+  --color-status-deficient-text: #7f1d1d;
+
+  --color-status-info: #1f55a3;
+  --color-status-info-tw: #1d4ed8;
+  --color-status-info-bg: #e6eefa;
+  --color-status-info-border: #bcd0ed;
+  --color-status-info-text: #1e3a8a;
+
+  --color-status-e1: #991b1b;
+  --color-status-e1-bg: #fef2f2;
+  --color-status-e1-border: #f87171;
+  --color-status-e1-text: #7f1d1d;
+
+  /* AYU-FE-003-03: Typography Tokens */
+  --font-display: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-body: 'Figtree', 'Helvetica Neue', Arial, sans-serif;
+  --font-sanskrit: 'Noto Serif Devanagari', 'Lora', Georgia, serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* AYU-FE-003-04: Shadows & Radii */
+  --shadow-botanical: 0 1px 2px rgba(13,61,41,0.05), 0 8px 24px -12px rgba(13,61,41,0.18);
+  --shadow-soft: 0 2px 8px -2px rgba(13,61,41,0.08), 0 1px 4px -1px rgba(13,61,41,0.04);
+  --shadow-elevated: 0 8px 20px -4px rgba(13,61,41,0.12), 0 4px 8px -2px rgba(13,61,41,0.06);
+  --shadow-modal: 0 20px 32px -8px rgba(13,61,41,0.22), 0 8px 16px -4px rgba(13,61,41,0.12);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-card: 14px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 9999px;
+}
+
+/* ==========================================================================
+   CSS Custom Properties for Runtime Theme Context
+   ========================================================================== */
+
+:root {
+  --forest: #0d3d29;
+  --forest-2: #145537;
+  --forest-dark: #0c3b27;
+  --leaf: #297148;
+  --sage: #dae8c3;
+  --gold: #8b5a09;
+  --gold-2: #b27a1d;
+  --amber: #d99a1e;
+  --sand: #f6ecd9;
+
+  --cream: #faf6ef;
+  --mist: #eff5e9;
+  --paper: #ffffff;
+  --line: #e2e9df;
+  --ink: #0f2a1e;
+  --mute: #5a6a60;
+
+  --ok: #2f7d3e;
+  --warn: #a86b00;
+  --bad: #a33a2b;
+  --info: #1f55a3;
+
+  --f-display: 'Lora', Georgia, 'Times New Roman', serif;
+  --f-body: 'Figtree', 'Helvetica Neue', Arial, sans-serif;
+  --f-sanskrit: 'Noto Serif Devanagari', 'Lora', Georgia, serif;
+
+  --r: 10px;
+  --r-card: 14px;
+  --r-lg: 16px;
+  --r-pill: 9999px;
+
+  --shadow: 0 1px 2px rgba(13,61,41,.05), 0 8px 24px -12px rgba(13,61,41,.18);
+  --shadow-lg: 0 8px 20px -4px rgba(13,61,41,0.12), 0 4px 8px -2px rgba(13,61,41,0.06);
+
+  color-scheme: light;
+}
+
+.dark {
+  --forest: #1f6d4d;
+  --forest-2: #27835c;
+  --forest-dark: #164f37;
+  --leaf: #34d399;
+  --sage: #1a3426;
+  --gold: #fbbf24;
+  --gold-2: #f59e0b;
+  --amber: #fbbf24;
+  --sand: #292419;
+
+  --cream: #141f18;
+  --mist: #0f2319;
+  --paper: #0a1a12;
+  --line: #1e3e30;
+  --ink: #eaf2ec;
+  --mute: #9cb5a5;
+
+  --ok: #4ade80;
+  --warn: #fcd34d;
+  --bad: #f87171;
+  --info: #60a5fa;
+
+  --shadow: 0 4px 20px -4px rgba(0,0,0,0.45);
+  --shadow-lg: 0 12px 28px -6px rgba(0,0,0,0.6);
+
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   Classical Sanskrit & Ayurvedic Typography Utilities (AYU-FE-003-03)
+   ========================================================================== */
+
+.font-sanskrit {
+  font-family: var(--f-sanskrit);
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.sanskrit-term {
+  font-family: var(--f-sanskrit);
+  font-style: italic;
+  letter-spacing: 0.01em;
+}
+
+.formulation-title {
+  font-family: var(--f-display);
+  color: var(--forest);
+  text-wrap: balance;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+}
+
+.schedule-e1-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background-color: #fef2f2;
+  border: 1px solid #f87171;
+  color: #7f1d1d;
+  border-radius: var(--r);
+  padding: 14px 16px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.badge-schedule-e1 {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #7f1d1d;
+  color: #ffffff;
+  border: 1px solid #991b1b;
+  border-radius: var(--r-pill);
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Badge Pill & Chip Utilities (AYU-FE-003-04)
+   ========================================================================== */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: var(--r-pill);
+  background: var(--mist);
+  color: var(--forest-2);
+  line-height: 1.2;
+}
+
+.chip.gold {
+  background: var(--sand);
+  color: var(--gold);
+}
+
+.chip.blue {
+  background: #e6eefa;
+  color: var(--info);
+}
+
+.chip.red {
+  background: #fbe8e4;
+  color: var(--bad);
+}
+
+.chip.amber {
+  background: #fff2d9;
+  color: var(--warn);
+}
+
+.chip.grey {
+  background: #eef0ee;
+  color: #4d5a52;
+}
+
+.chip.leaf {
+  background: #e8f5ec;
+  color: var(--leaf);
+}
+
+.chip.forest {
+  background: #eef5e7;
+  color: var(--forest);
+}
+
+.badge-verified {
+  background-color: #eff5e9;
+  color: #14532d;
+  border: 1px solid #c8e6c9;
+}
+
+.badge-pending {
+  background-color: #fff2d9;
+  color: #78350f;
+  border: 1px solid #f0dfae;
+}
+
+.badge-deficient {
+  background-color: #fbe8e4;
+  color: #7f1d1d;
+  border: 1px solid #f5c6cb;
+}
+
+.badge-info {
+  background-color: #e6eefa;
+  color: #1e3a8a;
+  border: 1px solid #bcd0ed;
+}
+
+/* Botanical Elevation */
+.elevation-botanical {
+  box-shadow: var(--shadow);
+}
+
+.elevation-soft {
+  box-shadow: 0 2px 8px -2px rgba(13,61,41,0.08), 0 1px 4px -1px rgba(13,61,41,0.04);
+}
+
+.elevation-modal {
+  box-shadow: 0 20px 32px -8px rgba(13,61,41,0.22), 0 8px 16px -4px rgba(13,61,41,0.12);
+}

@@ -3,23 +3,32 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@ayursetu/utils";
 
 export const buttonVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center whitespace-nowrap rounded-[7px] text-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#297148] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        default: "bg-emerald-700 text-white shadow hover:bg-emerald-800",
-        destructive: "bg-red-600 text-white shadow-sm hover:bg-red-700",
+        default:
+          "bg-gradient-to-r from-[#0c3b27] to-[#1d663e] text-white shadow-sm hover:brightness-110 hover:-translate-y-0.5",
+        primary:
+          "bg-gradient-to-r from-[#0c3b27] to-[#1d663e] text-white shadow-sm hover:brightness-110 hover:-translate-y-0.5",
+        gold:
+          "bg-gradient-to-r from-[#7d4f06] to-[#a8721a] text-white shadow-sm hover:brightness-110 hover:-translate-y-0.5",
+        destructive:
+          "bg-[#a33a2b] text-white shadow-sm hover:bg-[#8f3123] hover:-translate-y-0.5",
         outline:
-          "border border-gray-300 bg-white shadow-sm hover:bg-gray-50 text-gray-800",
-        secondary: "bg-amber-100 text-amber-900 shadow-sm hover:bg-amber-200",
-        ghost: "hover:bg-gray-100 text-gray-700",
-        link: "text-emerald-700 underline-offset-4 hover:underline",
+          "border border-[#c9d6c6] bg-white shadow-sm hover:border-[#0d3d29] text-[#0d3d29]",
+        secondary:
+          "bg-[#dae8c3] text-[#183d24] shadow-sm hover:bg-[#cde0b4]",
+        ghost:
+          "hover:bg-[#eff5e9] text-[#0d3d29]",
+        link:
+          "text-[#145537] underline-offset-4 hover:underline",
       },
       size: {
-        default: "h-9 px-4 py-2",
-        sm: "h-8 rounded-md px-3 text-xs",
-        lg: "h-10 rounded-md px-8 text-base",
-        icon: "h-9 w-9",
+        default: "h-12 px-6 text-[15px]",
+        sm: "h-[38px] px-4 text-sm rounded-[6px]",
+        lg: "h-14 px-8 text-base rounded-[8px]",
+        icon: "h-10 w-10 p-0",
       },
     },
     defaultVariants: {

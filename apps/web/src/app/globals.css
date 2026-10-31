@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@ayursetu/ui/src/styles/ayursetu-theme.css";
 
 /* AyurSetu Complete Prototype CSS Design Tokens & Rules */
 /* Layout concept: a calm apothecary storefront — ivory and sage grounds, deep forest ink, one warm gold for commerce; 1240px column, generous photography, serif headings. */

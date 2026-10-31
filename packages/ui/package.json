@@ -7,7 +7,8 @@
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src/ --ext .ts,.tsx"
+    "lint": "eslint src/ --ext .ts,.tsx",
+    "test": "ts-node src/styles/contrast.test.ts"
   },
   "dependencies": {
     "@ayursetu/utils": "*",
