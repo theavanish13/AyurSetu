@@ -35,7 +35,13 @@ async function bootstrap() {
       'Authorization',
       'X-Requested-With',
       'X-Organization-Id',
+      // Sent on every request by @ayursetu/utils createApiClient
+      'X-Client-Platform',
+      'X-Client-Version',
+      'X-Correlation-Id',
+      'X-User-Id',
     ],
+    exposedHeaders: ['X-Correlation-Id'],
   });
 
   // Global API Prefix

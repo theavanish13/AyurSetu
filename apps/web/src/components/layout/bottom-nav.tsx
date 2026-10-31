@@ -75,7 +75,7 @@ export function BottomNav() {
       </a>
 
       <Link
-        href="#account"
+        href="/account"
         data-b="account login ordertrack"
         className={activeTab === "account" ? "on" : ""}
       >

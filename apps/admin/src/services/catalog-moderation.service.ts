@@ -1,11 +1,21 @@
 import { createApiClient, apiGet, apiPatch, apiPost } from "@ayursetu/utils";
-
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000/api/v1";
+import {
+  ADMIN_CLIENT_HEADERS,
+  API_BASE,
+  redirectToLogin,
+  refreshAdminSession,
+  useAdminAuth,
+} from "@/lib/admin-auth";
 
 export const adminApiClient = createApiClient({
   baseURL: API_BASE,
   timeout: 8000,
   enableCorrelationIds: true,
+  withCredentials: true,
+  defaultHeaders: ADMIN_CLIENT_HEADERS,
+  getAccessToken: () => useAdminAuth.getState().accessToken,
+  onRefreshToken: refreshAdminSession,
+  onAuthFailure: redirectToLogin,
 });
 
 export interface ModerationCatalogItem {

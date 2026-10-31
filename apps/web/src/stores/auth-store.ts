@@ -4,11 +4,17 @@ import { persist, createJSONStorage } from "zustand/middleware";
 export interface UserProfile {
   id: string;
   name: string;
+  firstName?: string;
+  lastName?: string;
   email: string;
+  phone?: string | null;
   phoneNumber?: string;
   role: string;
+  status?: string;
+  emailVerified?: boolean;
+  phoneVerified?: boolean;
   organizationId?: string | null;
-  organizationName?: string;
+  organizationName?: string | null;
   avatarUrl?: string;
   isVerified?: boolean;
   isAyushOfficer?: boolean;
@@ -126,7 +132,11 @@ export const useAuthStore = create<AuthState>()(
     }),
     {
       name: "ayursetu_auth_session",
-      version: 1,
+      version: 2,
+      migrate: (persisted) => {
+        const { accessToken: _a, refreshToken: _r, ...rest } = (persisted || {}) as Record<string, unknown>;
+        return rest as unknown as AuthState;
+      },
       storage: createJSONStorage(() =>
         typeof window !== "undefined"
           ? window.localStorage
@@ -136,10 +146,10 @@ export const useAuthStore = create<AuthState>()(
               removeItem: () => {},
             },
       ),
+      // Tokens stay in memory only: the access token is re-issued from the httpOnly refresh cookie
+      // after a reload, so nothing usable by an XSS payload is written to localStorage.
       partialize: (state) => ({
         user: state.user,
-        accessToken: state.accessToken,
-        refreshToken: state.refreshToken,
         activeTenantId: state.activeTenantId,
         permissions: state.permissions,
         isAuthenticated: state.isAuthenticated,

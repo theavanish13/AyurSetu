@@ -400,7 +400,7 @@ export default function HomePage() {
               </p>
               <Link
                 className="link"
-                href="#seller"
+                href="/manufacturers"
                 style={{ marginTop: "auto" }}
               >
                 Become a seller <Icon name="arrow" />
@@ -513,7 +513,7 @@ export default function HomePage() {
               and AYUSH compliance.
             </p>
             <div className="btns">
-              <Link className="btn btn-light" href="#seller">
+              <Link className="btn btn-light" href="/manufacturers/register">
                 Register as Manufacturer <Icon name="arrow" />
               </Link>
               <Link className="btn btn-ghost-light" href="#distributors">

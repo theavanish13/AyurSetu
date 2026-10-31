@@ -538,3 +538,4 @@ export const SAMPLE_TRACKING_CASES: Record<string, TrackingCaseDetail> = {
     },
   },
 };
+

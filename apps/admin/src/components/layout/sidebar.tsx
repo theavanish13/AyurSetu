@@ -15,6 +15,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Sparkles,
+  Inbox,
 } from "lucide-react";
 import { PlatformRole } from "@ayursetu/types";
 import { useAdminStore } from "@/stores/admin-store";
@@ -83,6 +84,18 @@ const NAV_ITEMS: NavItem[] = [
       PlatformRole.SENIOR_CONSULTANT,
       PlatformRole.VAIDYA,
       PlatformRole.MANUFACTURER_ADMIN,
+    ],
+  },
+  {
+    name: "Enquiries",
+    href: "/enquiries",
+    icon: Inbox,
+    roles: [
+      PlatformRole.SUPER_ADMIN,
+      PlatformRole.REGULATORY_ADMIN,
+      PlatformRole.MARKETPLACE_ADMIN,
+      PlatformRole.COMPLIANCE_OFFICER,
+      PlatformRole.SENIOR_CONSULTANT,
     ],
   },
   {

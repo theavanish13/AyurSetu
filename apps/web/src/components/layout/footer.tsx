@@ -56,20 +56,20 @@ export function Footer() {
           <div>
             <h5>Marketplace</h5>
             <Link href="/shop">Shop Products</Link>
-            <Link href="#seller">Become a Seller</Link>
+            <Link href="/manufacturers">Become a Seller</Link>
             <Link href="#distributors">Distributors</Link>
             <Link href="#cart">Your Cart</Link>
             <Link href="#ordertrack">Track Order</Link>
-            <Link href="#account">My Account</Link>
+            <Link href="/account">My Account</Link>
           </div>
 
           {/* Company Column */}
           <div>
             <h5>Company</h5>
-            <Link href="#about">About Us</Link>
+            <Link href="/about">About Us</Link>
             <Link href="#knowledge">Knowledge Hub</Link>
-            <Link href="#contact">Contact</Link>
-            <Link href="#login">Login / Register</Link>
+            <Link href="/contact">Contact</Link>
+            <Link href="/login">Login / Register</Link>
           </div>
 
           {/* Policies Column */}

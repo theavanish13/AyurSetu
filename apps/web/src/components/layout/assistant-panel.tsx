@@ -9,9 +9,9 @@ const BOT_PATTERNS: [RegExp, string, [string, string][]][] = [
     /licen[cs]e|mfg|loan|fssai/i,
     "We assist with manufacturing, loan licences, product classification and FSSAI supplement clearance.",
     [
-      ["Licensing services", "#services"],
+      ["Licensing services", "/services"],
       ["Check your classification", "#classify"],
-      ["Book a consultation", "#services"],
+      ["Book a consultation", "/contact"],
     ],
   ],
   [
@@ -19,15 +19,16 @@ const BOT_PATTERNS: [RegExp, string, [string, string][]][] = [
     "You can track your retail order or regulatory application online.",
     [
       ["Track order", "#ordertrack"],
-      ["Track licence application", "#track"],
+      ["Track licence application", "/services/track"],
     ],
   ],
   [
     /seller|manufacturer|list product|sell/i,
     "Verified AYUSH manufacturers can list products on our marketplace.",
     [
-      ["Seller overview", "#seller"],
-      ["Apply as seller", "#seller-apply"],
+      ["Seller overview", "/manufacturers"],
+      ["Apply as seller", "/manufacturers/register"],
+      ["Track seller application", "/manufacturers/track"],
     ],
   ],
   [
@@ -51,7 +52,7 @@ const BOT_PATTERNS: [RegExp, string, [string, string][]][] = [
     "Unopened products can be returned within 7 days of delivery. Statutory medicines may have restrictions.",
     [
       ["Returns policy", "#legal-shipping"],
-      ["Contact support", "#contact"],
+      ["Contact support", "/contact"],
     ],
   ],
 ];
@@ -94,7 +95,7 @@ export function AssistantPanel() {
             me: false,
             text: "I couldn't match that exact query. Try one of these options, or contact our team for assistance.",
             links: [
-              ["Licensing", "#services"],
+              ["Licensing", "/services"],
               ["Orders", "#ordertrack"],
               ["Wholesale", "#distributors"],
             ] as [string, string][],

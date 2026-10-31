@@ -21,17 +21,20 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // 2. Extract authentication credentials from cookies or headers
-  const _token =
-    request.cookies.get("ayursetu_admin_token")?.value ||
-    request.headers.get("authorization");
+  // 2. Signed-out visitors go to /login. The marker cookie is a UX hint only:
+  //    every API call is authorised by the bearer token, which this middleware never sees.
+  if (!request.cookies.get("ayursetu_admin_session")?.value) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/login";
+    url.search = `?next=${encodeURIComponent(pathname + request.nextUrl.search)}`;
+    return NextResponse.redirect(url);
+  }
 
   const userRole =
     request.cookies.get("ayursetu_admin_role")?.value ||
     PlatformRole.SUPER_ADMIN;
 
-  // 3. For local development, if no token is present, we allow or redirect to /login
-  // If the user attempts to access /settings but does not possess SUPER_ADMIN role
+  // 3. If the user attempts to access /settings but does not possess SUPER_ADMIN role
   if (
     SUPER_ADMIN_ONLY_ROUTES.some((route) => pathname.startsWith(route)) &&
     userRole !== PlatformRole.SUPER_ADMIN

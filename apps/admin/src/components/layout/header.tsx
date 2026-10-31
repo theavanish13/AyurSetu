@@ -19,6 +19,7 @@ import {
 import { PlatformRole } from "@ayursetu/types";
 import { useAdminStore, DEMO_ORGANIZATIONS } from "@/stores/admin-store";
 import { Breadcrumbs } from "./breadcrumbs";
+import { adminLogout } from "@/lib/admin-auth";
 
 const ROLE_OPTIONS: { label: string; role: PlatformRole }[] = [
   { label: "Super Admin", role: PlatformRole.SUPER_ADMIN },
@@ -228,7 +229,12 @@ export function AdminHeader() {
             className="flex items-center gap-2 pl-2 pr-1 py-1 rounded-lg hover:bg-slate-100 transition-colors"
           >
             <div className="h-7 w-7 rounded-full bg-emerald-800 text-white flex items-center justify-center font-bold text-xs">
-              AV
+              {user.name
+                .split(/\s+/)
+                .filter((w) => w && !/^dr\.?$/i.test(w))
+                .slice(0, 2)
+                .map((w) => w[0]!.toUpperCase())
+                .join("") || "AS"}
             </div>
             <div className="hidden sm:block text-left text-xs">
               <div className="font-semibold text-slate-900 leading-tight">
@@ -263,13 +269,17 @@ export function AdminHeader() {
               </div>
 
               <div className="pt-1 border-t border-slate-100">
-                <Link
-                  href="/login"
-                  className="flex items-center gap-2 px-3 py-2 rounded-md text-red-600 hover:bg-red-50 text-xs font-medium"
+                <button
+                  type="button"
+                  onClick={async () => {
+                    await adminLogout();
+                    window.location.href = "/login";
+                  }}
+                  className="w-full flex items-center gap-2 px-3 py-2 rounded-md text-red-600 hover:bg-red-50 text-xs font-medium"
                 >
                   <LogOut className="h-3.5 w-3.5" />
                   Sign Out
-                </Link>
+                </button>
               </div>
             </div>
           )}

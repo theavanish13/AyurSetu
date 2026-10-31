@@ -189,6 +189,65 @@ enum OtpPurpose {
   PASSWORD_RESET
 }
 
+enum SellerRegistrationRole {
+  MANUFACTURER
+  BRAND_OWNER
+  DISTRIBUTOR
+}
+
+enum SellerPlan {
+  STARTER
+  GROWTH
+  ENTERPRISE
+}
+
+enum ManufacturerLicenceType {
+  ASU_DRUG_MANUFACTURING
+  LOAN_LICENCE
+  FSSAI
+  COSMETIC_MANUFACTURING
+  NOT_LICENSED
+}
+
+enum ManufacturerApplicationStatus {
+  SUBMITTED
+  UNDER_REVIEW
+  CORRECTIONS_REQUESTED
+  APPROVED
+  REJECTED
+  WITHDRAWN
+}
+
+enum OnboardingDocumentType {
+  PAN_CARD
+  GST_CERTIFICATE
+  MANUFACTURING_LICENCE
+  LOAN_LICENCE
+  FACILITY_ADDRESS_PROOF
+  GMP_CERTIFICATE
+  OTHER
+}
+
+enum EnquiryTopic {
+  REGULATORY
+  MARKETPLACE
+  DISTRIBUTOR
+  OTHER
+}
+
+enum EnquiryStatus {
+  NEW
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+enum OnboardingDocumentStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
 // ============================================================================
 // DOMAIN 1: IDENTITY, AUTHENTICATION & TENANCY
 // ============================================================================
@@ -212,13 +271,13 @@ model User {
   // Relations
   memberships            OrganizationMember[]
   sessions               UserSession[]
-  assignedCases          RegulatoryCase[]         @relation("AssignedConsultant")
+  assignedCases          RegulatoryCase[]               @relation("AssignedConsultant")
   caseActivities         CaseActivity[]
-  applications           RegulatoryApplication[]  @relation("Applicant")
-  uploadedDocuments      Document[]               @relation("UploadedBy")
-  verifiedDocuments      Document[]               @relation("VerifiedBy")
-  reviewedSubmissions    VerificationSubmission[] @relation("ReviewedBy")
-  submittedVerifications VerificationSubmission[] @relation("SubmittedBy")
+  applications           RegulatoryApplication[]        @relation("Applicant")
+  uploadedDocuments      Document[]                     @relation("UploadedBy")
+  verifiedDocuments      Document[]                     @relation("VerifiedBy")
+  reviewedSubmissions    VerificationSubmission[]       @relation("ReviewedBy")
+  submittedVerifications VerificationSubmission[]       @relation("SubmittedBy")
   documentAudits         DocumentAudit[]
   moderationLogs         ProductModerationLog[]
   reviews                Review[]
@@ -226,6 +285,10 @@ model User {
   cart                   Cart?
   orders                 Order[]
   auditLogs              AuditLog[]
+  manufacturerApps       ManufacturerApplication[]      @relation("ManufacturerApplicant")
+  reviewedMfrApps        ManufacturerApplication[]      @relation("ManufacturerReviewer")
+  manufacturerAppEvents  ManufacturerApplicationEvent[]
+  contactEnquiries       ContactEnquiry[]               @relation("EnquiryAssignee")
 
   @@index([email])
   @@index([phone])
@@ -255,22 +318,23 @@ model Organization {
   updatedAt         DateTime             @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
 
   // Relations
-  members                 OrganizationMember[]
-  regulatoryCases         RegulatoryCase[]
-  applications            RegulatoryApplication[]
-  documents               Document[]
-  verificationSubmissions VerificationSubmission[]
-  brands                  Brand[]
-  products                Product[]
-  buyerRfqs               RFQ[]                    @relation("BuyerOrg")
-  supplierQuotes          SupplierQuote[]          @relation("SupplierOrg")
-  buyerPOs                PurchaseOrder[]          @relation("BuyerPO")
-  supplierPOs             PurchaseOrder[]          @relation("SupplierPO")
-  b2bOrders               Order[]                  @relation("B2BOrg")
-  escrowHolds             EscrowHold[]
-  payoutSettlements       PayoutSettlement[]
-  warehouses              Warehouse[]
-  auditLogs               AuditLog[]
+  members                  OrganizationMember[]
+  regulatoryCases          RegulatoryCase[]
+  applications             RegulatoryApplication[]
+  documents                Document[]
+  verificationSubmissions  VerificationSubmission[]
+  brands                   Brand[]
+  products                 Product[]
+  buyerRfqs                RFQ[]                     @relation("BuyerOrg")
+  supplierQuotes           SupplierQuote[]           @relation("SupplierOrg")
+  buyerPOs                 PurchaseOrder[]           @relation("BuyerPO")
+  supplierPOs              PurchaseOrder[]           @relation("SupplierPO")
+  b2bOrders                Order[]                   @relation("B2BOrg")
+  escrowHolds              EscrowHold[]
+  payoutSettlements        PayoutSettlement[]
+  warehouses               Warehouse[]
+  auditLogs                AuditLog[]
+  manufacturerApplications ManufacturerApplication[]
 
   @@index([panNumber])
   @@index([status])
@@ -582,6 +646,152 @@ model VerificationSubmission {
 
   @@index([organizationId, status])
   @@map("verification_submissions")
+}
+
+// ============================================================================
+// DOMAIN 3B: MANUFACTURER & SELLER ONBOARDING
+// ============================================================================
+
+model ManufacturerApplication {
+  id                String                        @id @default(uuid()) @db.Uuid
+  referenceNumber   String                        @unique @map("reference_number") @db.VarChar(30)
+  registrationRole  SellerRegistrationRole        @default(MANUFACTURER) @map("registration_role")
+  sellerPlan        SellerPlan                    @default(STARTER) @map("seller_plan")
+  status            ManufacturerApplicationStatus @default(SUBMITTED)
+  verificationLevel Int                           @default(1) @map("verification_level") @db.SmallInt
+  applicantUserId   String?                       @map("applicant_user_id") @db.Uuid
+  organizationId    String?                       @map("organization_id") @db.Uuid
+
+  // Step 1: Account
+  fullName String @map("full_name") @db.VarChar(150)
+  email    String @db.VarChar(255)
+  mobile   String @db.VarChar(20)
+
+  // Step 2: Business information
+  legalName                String               @map("legal_name") @db.VarChar(255)
+  tradeName                String?              @map("trade_name") @db.VarChar(255)
+  constitution             BusinessConstitution @default(PVT_LTD)
+  panNumber                String               @map("pan_number") @db.VarChar(10)
+  gstin                    String?              @db.VarChar(15)
+  registeredAddress        String               @map("registered_address")
+  city                     String?              @db.VarChar(100)
+  state                    String               @db.VarChar(100)
+  postalCode               String?              @map("postal_code") @db.VarChar(20)
+  contactPerson            String               @map("contact_person") @db.VarChar(150)
+  authorisedRepresentative String               @map("authorised_representative") @db.VarChar(150)
+
+  // Step 3: Facility & licences
+  facilityAddress       String                  @map("facility_address")
+  licenceType           ManufacturerLicenceType @default(NOT_LICENSED) @map("licence_type")
+  licenceNumber         String?                 @map("licence_number") @db.VarChar(100)
+  issuingAuthority      String?                 @map("issuing_authority") @db.VarChar(150)
+  licenceValidUntil     DateTime?               @map("licence_valid_until") @db.Date
+  certifications        String[]                @default([])
+  productCategories     String[]                @default([]) @map("product_categories")
+  needsLicensingSupport Boolean                 @default(false) @map("needs_licensing_support")
+
+  // Review outcome
+  reviewerNotes        String?   @map("reviewer_notes")
+  correctionsRequested String?   @map("corrections_requested")
+  rejectionReason      String?   @map("rejection_reason")
+  reviewedById         String?   @map("reviewed_by_id") @db.Uuid
+  reviewedAt           DateTime? @map("reviewed_at") @db.Timestamptz
+  consentAcceptedAt    DateTime  @default(now()) @map("consent_accepted_at") @db.Timestamptz
+  submittedAt          DateTime  @default(now()) @map("submitted_at") @db.Timestamptz
+  createdAt            DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt            DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  applicant    User?                             @relation("ManufacturerApplicant", fields: [applicantUserId], references: [id], onDelete: SetNull)
+  reviewedBy   User?                             @relation("ManufacturerReviewer", fields: [reviewedById], references: [id])
+  organization Organization?                     @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  documents    ManufacturerApplicationDocument[]
+  events       ManufacturerApplicationEvent[]
+
+  @@index([status, submittedAt])
+  @@index([email])
+  @@index([panNumber])
+  @@index([organizationId])
+  @@map("manufacturer_applications")
+}
+
+model ManufacturerApplicationDocument {
+  id              String                   @id @default(uuid()) @db.Uuid
+  applicationId   String                   @map("application_id") @db.Uuid
+  documentType    OnboardingDocumentType   @map("document_type")
+  fileName        String                   @map("file_name") @db.VarChar(255)
+  mimeType        String                   @map("mime_type") @db.VarChar(100)
+  fileSizeBytes   Int                      @map("file_size_bytes")
+  sha256Checksum  String?                  @map("sha256_checksum") @db.VarChar(64)
+  s3Key           String?                  @map("s3_key")
+  version         Int                      @default(1)
+  status          OnboardingDocumentStatus @default(PENDING)
+  rejectionReason String?                  @map("rejection_reason")
+  reviewedAt      DateTime?                @map("reviewed_at") @db.Timestamptz
+  uploadedAt      DateTime                 @default(now()) @map("uploaded_at") @db.Timestamptz
+
+  application ManufacturerApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@index([applicationId, documentType])
+  @@map("manufacturer_application_documents")
+}
+
+model ManufacturerApplicationEvent {
+  id            String                         @id @default(uuid()) @db.Uuid
+  applicationId String                         @map("application_id") @db.Uuid
+  action        String                         @db.VarChar(60)
+  fromStatus    ManufacturerApplicationStatus? @map("from_status")
+  toStatus      ManufacturerApplicationStatus? @map("to_status")
+  note          String?
+  actorId       String?                        @map("actor_id") @db.Uuid
+  actorLabel    String?                        @map("actor_label") @db.VarChar(100)
+  isPublic      Boolean                        @default(true) @map("is_public")
+  createdAt     DateTime                       @default(now()) @map("created_at") @db.Timestamptz
+
+  application ManufacturerApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  actor       User?                   @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([applicationId, createdAt])
+  @@map("manufacturer_application_events")
+}
+
+model LoginThrottle {
+  identifier     String    @id @db.VarChar(255)
+  failedAttempts Int       @default(0) @map("failed_attempts") @db.SmallInt
+  lockedUntil    DateTime? @map("locked_until") @db.Timestamptz
+  lastFailedAt   DateTime  @default(now()) @map("last_failed_at") @db.Timestamptz
+
+  @@map("login_throttles")
+}
+
+// ============================================================================
+// DOMAIN 3C: CONTACT & SUPPORT ENQUIRIES
+// ============================================================================
+
+model ContactEnquiry {
+  id                    String        @id @default(uuid()) @db.Uuid
+  referenceNumber       String        @unique @map("reference_number") @db.VarChar(30)
+  topic                 EnquiryTopic  @default(OTHER)
+  status                EnquiryStatus @default(NEW)
+  fullName              String        @map("full_name") @db.VarChar(150)
+  email                 String        @db.VarChar(255)
+  mobile                String        @db.VarChar(20)
+  companyName           String?       @map("company_name") @db.VarChar(255)
+  serviceSlug           String?       @map("service_slug") @db.VarChar(100)
+  preferredCallbackDate DateTime?     @map("preferred_callback_date") @db.Date
+  message               String
+  attachments           Json?
+  assignedToId          String?       @map("assigned_to_id") @db.Uuid
+  internalNotes         String?       @map("internal_notes")
+  resolvedAt            DateTime?     @map("resolved_at") @db.Timestamptz
+  createdAt             DateTime      @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt             DateTime      @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  assignedTo User? @relation("EnquiryAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([topic])
+  @@index([email])
+  @@map("contact_enquiries")
 }
 
 // ============================================================================

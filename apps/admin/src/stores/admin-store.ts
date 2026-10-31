@@ -58,6 +58,7 @@ interface AdminState {
     email: string;
     avatarUrl?: string;
   };
+  setUser: (user: AdminState["user"]) => void;
 }
 
 export const useAdminStore = create<AdminState>((set) => ({
@@ -127,9 +128,10 @@ export const useAdminStore = create<AdminState>((set) => ({
     set((state) => ({ theme: state.theme === "light" ? "dark" : "light" })),
 
   user: {
-    id: "usr_admin_001",
-    name: "Dr. Arvind Varma",
-    email: "arvind.varma@ayursetu.gov.in",
+    id: "",
+    name: "",
+    email: "",
   },
+  setUser: (user) => set({ user }),
 }));
 

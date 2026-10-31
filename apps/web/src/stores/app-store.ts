@@ -133,9 +133,9 @@ export const useAppStore = create<AppState>((set, get) => ({
       me: false,
       text: "Namaste! I can help with AYUSH licences, tracking orders or selling on AyurSetu.",
       links: [
-        ["Licensing support", "#services"],
+        ["Licensing support", "/services"],
         ["Order tracking", "#ordertrack"],
-        ["Become a seller", "#seller"],
+        ["Become a seller", "/manufacturers"],
       ],
     },
   ],

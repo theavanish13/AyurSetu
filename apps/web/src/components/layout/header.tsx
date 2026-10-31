@@ -3,8 +3,18 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import {
+  Phone,
+  User,
+  UserPlus,
+  Heart,
+  ShoppingCart,
+  Search,
+  Menu,
+} from "lucide-react";
 import { Icon } from "@/components/shared/icons-sprite";
 import { useAppStore } from "@/stores/app-store";
+import { useAuthStore } from "@/stores/auth-store";
 import { PRODUCTS, SERVICES, ARTICLES, CATS } from "@/lib/prototype-data";
 
 const toSlug = (text: string) =>
@@ -23,8 +33,8 @@ export function Header() {
     setMenuOpen,
     isAnnounceDismissed,
     dismissAnnounce,
-    isLoggedIn,
   } = useAppStore();
+  const authUser = useAuthStore((s) => s.user);
 
   const [mounted, setMounted] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -41,6 +51,8 @@ export function Header() {
     : 0;
 
   const wishCount = mounted ? wishlist.length : 0;
+  // Persisted auth only exists in the browser; gate on mount to avoid a hydration mismatch.
+  const isLoggedIn = mounted && Boolean(authUser);
 
   // Search filtering
   const q = searchQuery.trim().toLowerCase();
@@ -83,7 +95,7 @@ export function Header() {
           <div className="wrap">
             <span>
               <b>Free 20-min consultation</b> for first-time manufacturers ·{" "}
-              <a href="#services">Book now</a>
+              <Link href="/contact">Book now</Link>
             </span>
             <span>Free delivery above ₹499</span>
             <span>
@@ -245,59 +257,74 @@ export function Header() {
 
           {/* Right Controls & Utilities */}
           <div className="h-right">
+            {/* Phone Support */}
             <div className="h-phone">
-              <Icon name="phone" />
-              <div>
-                +91 98765 43210
+              <div className="h-phone-pill">
+                <Phone className="h-phone-icon" strokeWidth={2} aria-hidden="true" />
+              </div>
+              <div className="h-phone-text">
+                <b>+91 98765 43210</b>
                 <small>Mon – Sat, 9 AM – 6 PM</small>
               </div>
             </div>
 
-            <Link className="h-login" href={isLoggedIn ? "#account" : "#login"}>
-              <Icon name="user" />
-              <span>{isLoggedIn ? "My Account" : "Login"}</span>
+            {/* Vertical Divider */}
+            <div className="h-divider" aria-hidden="true" />
+
+            {/* Login Button */}
+            <Link className="h-login-btn" href={isLoggedIn ? "/account" : "/login"}>
+              <User className="h-btn-icon" strokeWidth={2} />
+              <span>{isLoggedIn ? authUser?.firstName || "My Account" : "Login"}</span>
             </Link>
 
+            {/* Register Button */}
             {!isLoggedIn && (
-              <Link className="btn btn-primary btn-sm" href="#login" data-reg>
-                Register
+              <Link className="h-register-btn" href="/register" data-reg>
+                <UserPlus className="h-btn-icon" strokeWidth={2} />
+                <span>Register</span>
               </Link>
             )}
 
+            {/* Wishlist Button */}
             <Link
-              className="h-cart"
+              className="h-circle-btn"
               href="#account-wishlist"
               aria-label="Wishlist"
             >
-              <Icon name="heart" />
-              <span className="count" id="wishCount" hidden={wishCount === 0}>
-                {wishCount}
-              </span>
+              <Heart className="h-circle-icon" strokeWidth={2} />
+              {wishCount > 0 && (
+                <span className="h-circle-badge" id="wishCount">
+                  {wishCount}
+                </span>
+              )}
             </Link>
 
-            <Link className="h-cart m-search" href="#search" aria-label="Search">
-              <Icon name="search" />
+            {/* Mobile Search Button (visible only on mobile) */}
+            <Link className="h-circle-btn m-search" href="#search" aria-label="Search">
+              <Search className="h-circle-icon" strokeWidth={2} />
             </Link>
 
+            {/* Cart Button */}
             <button
-              className="h-cart"
+              className="h-circle-btn"
               id="cartBtn"
               aria-label="Open cart"
               onClick={() => setDrawerOpen(true)}
             >
-              <Icon name="cart" />
-              <span className="count" id="cartCount">
+              <ShoppingCart className="h-circle-icon" strokeWidth={2} />
+              <span className="h-circle-badge" id="cartCount">
                 {cartCount}
               </span>
             </button>
 
+            {/* Mobile Menu Toggle Button */}
             <button
               className="menu-btn"
               id="menuBtn"
               aria-label="Toggle navigation menu"
               onClick={() => setMenuOpen(!isMenuOpen)}
             >
-              <Icon name="menu" />
+              <Menu className="w-5 h-5" strokeWidth={2} />
             </button>
           </div>
         </div>
@@ -377,23 +404,23 @@ export function Header() {
             </div>
             <div>
               <Link
-                href="#seller"
+                href="/manufacturers"
                 data-r="seller"
                 onClick={() => setMenuOpen(false)}
               >
                 For Manufacturers <Icon name="down" />
               </Link>
               <div className="drop">
-                <Link href="#seller" onClick={() => setMenuOpen(false)}>
+                <Link href="/manufacturers" onClick={() => setMenuOpen(false)}>
                   Become a Seller
                 </Link>
-                <Link href="#seller-apply" onClick={() => setMenuOpen(false)}>
+                <Link href="/manufacturers/register" onClick={() => setMenuOpen(false)}>
                   Start Registration
                 </Link>
-                <Link href="#services" onClick={() => setMenuOpen(false)}>
+                <Link href="/manufacturers/regulatory-assistance" onClick={() => setMenuOpen(false)}>
                   Regulatory Assistance
                 </Link>
-                <Link href="#track" onClick={() => setMenuOpen(false)}>
+                <Link href="/manufacturers/track" onClick={() => setMenuOpen(false)}>
                   Application Tracking
                 </Link>
               </div>
@@ -446,7 +473,7 @@ export function Header() {
             </div>
             <div>
               <Link
-                href="#about"
+                href="/about"
                 data-r="about"
                 onClick={() => setMenuOpen(false)}
               >
@@ -455,7 +482,7 @@ export function Header() {
             </div>
             <div>
               <Link
-                href="#contact"
+                href="/contact"
                 data-r="contact"
                 onClick={() => setMenuOpen(false)}
               >
