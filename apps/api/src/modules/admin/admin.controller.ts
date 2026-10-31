@@ -1,5 +1,5 @@
-﻿import { Controller, Get } from "@nestjs/common";
-import { ApiTags, ApiOperation } from "@nestjs/swagger";
+import { Controller, Get } from "@nestjs/common";
+import { ApiTags, ApiOperation, ApiResponse } from "@nestjs/swagger";
 import { AdminService } from "./admin.service";
 
 @ApiTags("Admin")
@@ -9,6 +9,7 @@ export class AdminController {
 
   @Get()
   @ApiOperation({ summary: "Get all admin records" })
+  @ApiResponse({ status: 200, description: "Admin records retrieved successfully" })
   findAll(): string {
     return this.Service.findAll();
   }

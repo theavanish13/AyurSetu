@@ -1,6 +1,5 @@
 import { NestFactory } from '@nestjs/core';
 import { Logger } from '@nestjs/common';
-import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import helmet from 'helmet';
 import * as cookieParser from 'cookie-parser';
 import { AppModule } from './app.module';
@@ -8,6 +7,7 @@ import { AppConfigService } from './config';
 import { AllExceptionsFilter } from './common/filters/http-exception.filter';
 import { TransformInterceptor } from './common/interceptors/transform.interceptor';
 import { createGlobalValidationPipe } from './common/pipes';
+import { setupSwagger } from './swagger';
 
 async function bootstrap() {
   const logger = new Logger('Bootstrap');
@@ -46,23 +46,10 @@ async function bootstrap() {
   app.useGlobalFilters(new AllExceptionsFilter());
   app.useGlobalInterceptors(new TransformInterceptor());
 
-  // Swagger Documentation Setup
-  const config = new DocumentBuilder()
-    .setTitle(appConfig.appName)
-    .setDescription(
-      'AYUSH Regulatory Consultancy & Marketplace Backend Modular Monolith REST API',
-    )
-    .setVersion('1.0')
-    .addTag('Health', 'System and database health monitoring')
-    .addTag('Auth', 'Identity, registration, and dual-token session management')
-    .addTag('Payments & Escrow', 'Razorpay orders, T+3 seller escrow, and payouts')
-    .addTag('Audit & Compliance', 'Forensic hash-chained audit ledger')
-    .addBearerAuth()
-    .build();
-
-  const document = SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('docs', app, document, {
-    customSiteTitle: `${appConfig.appName} Documentation`,
+  // Setup OpenAPI Swagger Documentation & Endpoints (AYU-BE-011)
+  setupSwagger(app, {
+    docsPath: 'api/docs',
+    appName: appConfig.appName,
   });
 
   // Process-level error handling
@@ -83,7 +70,7 @@ async function bootstrap() {
     `🚀 ${appConfig.appName} running on http://localhost:${port}/${appConfig.apiPrefix}`,
   );
   logger.log(
-    `📖 Interactive API Documentation available at http://localhost:${port}/docs`,
+    `📖 Interactive API Documentation available at http://localhost:${port}/api/docs (raw spec at /api/docs-json)`,
   );
 }
 

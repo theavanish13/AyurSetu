@@ -2,7 +2,7 @@
 
 **Phase:** Phase 05 – Backend Architecture & API Design  
 **Task ID:** `AYU-BE-011`  
-**Status:** `BACKLOG`  
+**Status:** `COMPLETED`  
 **Priority:** `MEDIUM`  
 **Lead Workstream:** Backend Engineering Team  
 **Primary Deliverables:** Swagger configuration in apps/api/src/swagger.ts  
@@ -89,13 +89,13 @@ The following repository files and directories are directly touched or created b
 
 ## 6. Acceptance Criteria Checklist
 
-- [ ] Swagger UI accessible at /api/docs documenting all 20 domain API modules
-- [ ] openapi.json exported and validated against OpenAPI 3.0 specification
-- [ ] `AYU-BE-0011-01`: Configure DocumentBuilder in main.ts with title, description, version, and JWT Bearer security scheme fully implemented and verified
-- [ ] `AYU-BE-0011-02`: Add @ApiTags(), @ApiOperation(), and @ApiResponse() decorators to all domain controllers fully implemented and verified
-- [ ] `AYU-BE-0011-03`: Add @ApiProperty() annotations to all request DTOs and response entities fully implemented and verified
-- [ ] `AYU-BE-0011-04`: Host Swagger UI at /api/docs with dark mode and try-it-out capabilities fully implemented and verified
-- [ ] `AYU-BE-0011-05`: Export openapi.json file during build for frontend SDK and contract generation fully implemented and verified
+- [x] Swagger UI accessible at /api/docs documenting all 20 domain API modules
+- [x] openapi.json exported and validated against OpenAPI 3.0 specification
+- [x] `AYU-BE-0011-01`: Configure DocumentBuilder in main.ts with title, description, version, and JWT Bearer security scheme fully implemented and verified
+- [x] `AYU-BE-0011-02`: Add @ApiTags(), @ApiOperation(), and @ApiResponse() decorators to all domain controllers fully implemented and verified
+- [x] `AYU-BE-0011-03`: Add @ApiProperty() annotations to all request DTOs and response entities fully implemented and verified
+- [x] `AYU-BE-0011-04`: Host Swagger UI at /api/docs with dark mode and try-it-out capabilities fully implemented and verified
+- [x] `AYU-BE-0011-05`: Export openapi.json file during build for frontend SDK and contract generation fully implemented and verified
 
 ---
 

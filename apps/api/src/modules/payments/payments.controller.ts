@@ -1,5 +1,5 @@
 import { Controller, Get } from '@nestjs/common';
-import { ApiTags, ApiOperation } from '@nestjs/swagger';
+import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { PaymentsService } from './payments.service';
 
 @ApiTags('Payments & Escrow')
@@ -9,6 +9,7 @@ export class PaymentsController {
 
   @Get()
   @ApiOperation({ summary: 'Get all payment and escrow records' })
+  @ApiResponse({ status: 200, description: 'Payments and escrow records retrieved successfully' })
   findAll(): string {
     return this.paymentsService.findAll();
   }

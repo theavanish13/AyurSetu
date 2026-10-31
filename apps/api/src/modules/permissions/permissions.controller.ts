@@ -1,5 +1,5 @@
-﻿import { Controller, Get } from "@nestjs/common";
-import { ApiTags, ApiOperation } from "@nestjs/swagger";
+import { Controller, Get } from "@nestjs/common";
+import { ApiTags, ApiOperation, ApiResponse } from "@nestjs/swagger";
 import { PermissionsService } from "./permissions.service";
 
 @ApiTags("Permissions")
@@ -9,6 +9,7 @@ export class PermissionsController {
 
   @Get()
   @ApiOperation({ summary: "Get all permissions records" })
+  @ApiResponse({ status: 200, description: "Permissions retrieved successfully" })
   findAll(): string {
     return this.Service.findAll();
   }

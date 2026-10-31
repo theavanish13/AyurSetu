@@ -1,5 +1,5 @@
-﻿import { Controller, Get } from "@nestjs/common";
-import { ApiTags, ApiOperation } from "@nestjs/swagger";
+import { Controller, Get } from "@nestjs/common";
+import { ApiTags, ApiOperation, ApiResponse } from "@nestjs/swagger";
 import { RfqService } from "./rfq.service";
 
 @ApiTags("Rfq")
@@ -9,6 +9,7 @@ export class RfqController {
 
   @Get()
   @ApiOperation({ summary: "Get all rfq records" })
+  @ApiResponse({ status: 200, description: "RFQ records retrieved successfully" })
   findAll(): string {
     return this.Service.findAll();
   }

@@ -1,5 +1,5 @@
-﻿import { Controller, Get } from "@nestjs/common";
-import { ApiTags, ApiOperation } from "@nestjs/swagger";
+import { Controller, Get } from "@nestjs/common";
+import { ApiTags, ApiOperation, ApiResponse } from "@nestjs/swagger";
 import { SupportService } from "./support.service";
 
 @ApiTags("Support")
@@ -9,6 +9,7 @@ export class SupportController {
 
   @Get()
   @ApiOperation({ summary: "Get all support records" })
+  @ApiResponse({ status: 200, description: "Support records retrieved successfully" })
   findAll(): string {
     return this.Service.findAll();
   }

@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "build": "nest build",
+    "export:openapi": "ts-node src/scripts/export-openapi.ts",
     "start": "nest start",
     "dev": "nest start --watch",
     "lint": "eslint \"{src,test}/**/*.ts\"",

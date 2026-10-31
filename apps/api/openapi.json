@@ -1,0 +1,1193 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "HealthController_getHealth",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "System health status successfully retrieved"
+          }
+        },
+        "summary": "Application and infrastructure health check",
+        "tags": [
+          "Health"
+        ]
+      }
+    },
+    "/audit": {
+      "get": {
+        "operationId": "AuditController_findLogs",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page index (1-based)",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Number of items per page (maximum 100)",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sortBy",
+            "required": false,
+            "in": "query",
+            "description": "Field name to sort results by",
+            "schema": {
+              "default": "createdAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortOrder",
+            "required": false,
+            "in": "query",
+            "description": "Sort ordering direction",
+            "schema": {
+              "default": "desc",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Free-text search query string",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "resourceType",
+            "required": false,
+            "in": "query",
+            "description": "Filter by target resource type",
+            "schema": {
+              "example": "ORGANIZATION",
+              "type": "string"
+            }
+          },
+          {
+            "name": "resourceId",
+            "required": false,
+            "in": "query",
+            "description": "Filter by resource ID",
+            "schema": {
+              "example": "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
+              "type": "string"
+            }
+          },
+          {
+            "name": "action",
+            "required": false,
+            "in": "query",
+            "description": "Filter by action name",
+            "schema": {
+              "example": "ORGANIZATION_STATUS_UPDATE",
+              "type": "string"
+            }
+          },
+          {
+            "name": "actorId",
+            "required": false,
+            "in": "query",
+            "description": "Filter by actor UUID",
+            "schema": {
+              "example": "b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a22",
+              "type": "string"
+            }
+          },
+          {
+            "name": "startDate",
+            "required": false,
+            "in": "query",
+            "description": "Start date filter",
+            "schema": {
+              "example": "2026-10-01T00:00:00.000Z",
+              "type": "string"
+            }
+          },
+          {
+            "name": "endDate",
+            "required": false,
+            "in": "query",
+            "description": "End date filter",
+            "schema": {
+              "example": "2026-10-31T23:59:59.999Z",
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-organization-id",
+            "required": false,
+            "in": "header",
+            "description": "Tenant scope",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns paginated audit records"
+          }
+        },
+        "summary": "Query paginated forensic audit logs with multi-tenant scoping",
+        "tags": [
+          "Audit & Compliance"
+        ]
+      }
+    },
+    "/audit/verify-chain": {
+      "get": {
+        "operationId": "AuditController_verifyChain",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verification report of audit ledger integrity"
+          }
+        },
+        "summary": "Cryptographically verify append-only SHA-256 hash chain integrity",
+        "tags": [
+          "Audit & Compliance"
+        ]
+      }
+    },
+    "/audit/{id}": {
+      "get": {
+        "operationId": "AuditController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Audit log UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-organization-id",
+            "required": false,
+            "in": "header",
+            "description": "Tenant scope",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Fetch a single audit log entry by UUID",
+        "tags": [
+          "Audit & Compliance"
+        ]
+      }
+    },
+    "/auth": {
+      "get": {
+        "operationId": "AuthController_findAll",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Auth records retrieved successfully"
+          }
+        },
+        "summary": "Get all auth records",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/users": {
+      "get": {
+        "operationId": "UsersController_findAll",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Users retrieved successfully"
+          }
+        },
+        "summary": "Get all users records",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/roles": {
+      "get": {
+        "operationId": "RolesController_findAll",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Roles retrieved successfully"
+          }
+        },
+        "summary": "Get all roles records",
+        "tags": [
+          "Roles"
+        ]
+      }
+    },
+    "/permissions": {
+      "get": {
+        "operationId": "PermissionsController_findAll",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Permissions retrieved successfully"
+          }
+        },
+        "summary": "Get all permissions records",
+        "tags": [
+          "Permissions"
+        ]
+      }
+    },
+    "/organizations": {
+      "get": {
+        "operationId": "OrganizationsController_findAll",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Organizations retrieved successfully"
+          }
+        },
+        "summary": "Get all organizations records",
+        "tags": [
+          "Organizations"
+        ]
+      }
+    },
+    "/manufacturers": {
+      "get": {
+        "operationId": "ManufacturersController_findAll",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Manufacturers retrieved successfully"
+          }
+        },
+        "summary": "Get all manufacturers records",
+        "tags": [
+          "Manufacturers"
+        ]
+      }
+    },
+    "/distributors": {
+      "get": {
+        "operationId": "DistributorsController_findAll",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Distributors retrieved successfully"
+          }
+        },
+        "summary": "Get all distributors records",
+        "tags": [
+          "Distributors"
+        ]
+      }
+    },
+    "/regulatory": {
+      "get": {
+        "operationId": "RegulatoryController_findAll",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Regulatory records retrieved successfully"
+          }
+        },
+        "summary": "Get all regulatory records",
+        "tags": [
+          "Regulatory"
+        ]
+      }
+    },
+    "/service-applications": {
+      "get": {
+        "operationId": "ServiceApplicationsController_findAll",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Service applications retrieved successfully"
+          }
+        },
+        "summary": "Get all service-applications records",
+        "tags": [
+          "ServiceApplications"
+        ]
+      }
+    },
+    "/cases": {
+      "get": {
+        "operationId": "CasesController_findAll",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Cases records retrieved successfully"
+          }
+        },
+        "summary": "Get all cases records",
+        "tags": [
+          "Cases"
+        ]
+      }
+    },
+    "/quotations": {
+      "get": {
+        "operationId": "QuotationsController_findAll",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Quotations retrieved successfully"
+          }
+        },
+        "summary": "Get all quotations records",
+        "tags": [
+          "Quotations"
+        ]
+      }
+    },
+    "/documents": {
+      "get": {
+        "operationId": "DocumentsController_findAll",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Documents retrieved successfully"
+          }
+        },
+        "summary": "Get all documents records",
+        "tags": [
+          "Documents"
+        ]
+      }
+    },
+    "/storage/presigned-upload": {
+      "post": {
+        "description": "Generates a time-limited presigned PUT URL allowing clients to stream files directly to cloud storage without backend buffering.",
+        "operationId": "StorageController_getPresignedUpload",
+        "parameters": [
+          {
+            "name": "x-organization-id",
+            "required": true,
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-user-id",
+            "required": true,
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PresignedUploadDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Presigned upload URL generated successfully"
+          }
+        },
+        "summary": "Request direct presigned S3/R2 upload URL",
+        "tags": [
+          "Storage & Document Gateway"
+        ]
+      }
+    },
+    "/storage/presigned-download/{documentId}": {
+      "get": {
+        "description": "Validates tenant authorization and generates a time-limited GET URL for secure regulatory document inspection.",
+        "operationId": "StorageController_getPresignedDownload",
+        "parameters": [
+          {
+            "name": "documentId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-organization-id",
+            "required": true,
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "expiresIn",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Presigned download URL generated successfully"
+          }
+        },
+        "summary": "Request 15-minute presigned download URL for a document",
+        "tags": [
+          "Storage & Document Gateway"
+        ]
+      }
+    },
+    "/storage/confirm-upload": {
+      "post": {
+        "description": "Records S3 key, SHA-256 checksum, and file size in the database ledger with initial QUARANTINE status.",
+        "operationId": "StorageController_confirmUpload",
+        "parameters": [
+          {
+            "name": "x-user-id",
+            "required": true,
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfirmUploadDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Document registered successfully in QUARANTINE"
+          }
+        },
+        "summary": "Confirm completed file upload and register Document record",
+        "tags": [
+          "Storage & Document Gateway"
+        ]
+      }
+    },
+    "/categories": {
+      "get": {
+        "operationId": "CategoriesController_findAll",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Categories retrieved successfully"
+          }
+        },
+        "summary": "Get all categories records",
+        "tags": [
+          "Categories"
+        ]
+      }
+    },
+    "/products": {
+      "get": {
+        "operationId": "ProductsController_findAll",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Products retrieved successfully"
+          }
+        },
+        "summary": "Get all products records",
+        "tags": [
+          "Products"
+        ]
+      }
+    },
+    "/inventory": {
+      "get": {
+        "operationId": "InventoryController_findAll",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Inventory records retrieved successfully"
+          }
+        },
+        "summary": "Get all inventory records",
+        "tags": [
+          "Inventory"
+        ]
+      }
+    },
+    "/rfq": {
+      "get": {
+        "operationId": "RfqController_findAll",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "RFQ records retrieved successfully"
+          }
+        },
+        "summary": "Get all rfq records",
+        "tags": [
+          "Rfq"
+        ]
+      }
+    },
+    "/orders": {
+      "get": {
+        "operationId": "OrdersController_findAll",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Orders retrieved successfully"
+          }
+        },
+        "summary": "Get all orders records",
+        "tags": [
+          "Orders"
+        ]
+      }
+    },
+    "/payments": {
+      "get": {
+        "operationId": "PaymentsController_findAll",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Payments and escrow records retrieved successfully"
+          }
+        },
+        "summary": "Get all payment and escrow records",
+        "tags": [
+          "Payments & Escrow"
+        ]
+      }
+    },
+    "/notifications": {
+      "get": {
+        "operationId": "NotificationsController_findAll",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Get all notifications records / health status",
+        "tags": [
+          "Notifications"
+        ]
+      }
+    },
+    "/notifications/email": {
+      "post": {
+        "operationId": "NotificationsController_sendEmail",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendEmailDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Email successfully processed"
+          }
+        },
+        "summary": "Dispatch or enqueue transactional/statutory email",
+        "tags": [
+          "Notifications"
+        ]
+      }
+    },
+    "/notifications/sms": {
+      "post": {
+        "operationId": "NotificationsController_sendSms",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendSmsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "SMS dispatched with DLT registration verification"
+          }
+        },
+        "summary": "Dispatch Indian DLT-compliant SMS",
+        "tags": [
+          "Notifications"
+        ]
+      }
+    },
+    "/notifications/whatsapp": {
+      "post": {
+        "operationId": "NotificationsController_sendWhatsApp",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendWhatsAppDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "WhatsApp message queued/delivered"
+          }
+        },
+        "summary": "Dispatch WhatsApp Cloud API interactive template message",
+        "tags": [
+          "Notifications"
+        ]
+      }
+    },
+    "/notifications/preferences/{userId}": {
+      "get": {
+        "operationId": "NotificationsController_getPreferences",
+        "parameters": [
+          {
+            "name": "userId",
+            "required": true,
+            "in": "path",
+            "description": "Target user UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Fetch user notification and marketing opt-out preferences",
+        "tags": [
+          "Notifications"
+        ]
+      },
+      "put": {
+        "operationId": "NotificationsController_updatePreferences",
+        "parameters": [
+          {
+            "name": "userId",
+            "required": true,
+            "in": "path",
+            "description": "Target user UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateNotificationPreferencesDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Update user notification preferences (transactional remains mandatory)",
+        "tags": [
+          "Notifications"
+        ]
+      }
+    },
+    "/support": {
+      "get": {
+        "operationId": "SupportController_findAll",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Support records retrieved successfully"
+          }
+        },
+        "summary": "Get all support records",
+        "tags": [
+          "Support"
+        ]
+      }
+    },
+    "/admin": {
+      "get": {
+        "operationId": "AdminController_findAll",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Admin records retrieved successfully"
+          }
+        },
+        "summary": "Get all admin records",
+        "tags": [
+          "Admin"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "AyurSetu API – AYUSH Regulatory & Commerce Platform",
+    "description": "\n## Welcome to the AyurSetu Developer API\n\nAyurSetu is India's sovereign digital ecosystem connecting Ayurvedic manufacturers, licensed practitioners (Vaidyas), wholesale distributors, and retail consumers under strict compliance with Ministry of Ayush statutory regulations.\n\n### Core Architecture Capabilities\n* **Statutory Regulatory Compliance:** Automated workflow for AYUSH Form 24D / 25D manufacturing licenses, Schedule T GMP compliance, Rule 158B evidence verification, and Rule 161 classical labeling.\n* **Multi-Tenancy & Isolation:** Rigid organization tenant scoping via `X-Organization-Id` header with role-based and attribute-based access control (RBAC / ABAC).\n* **B2B Wholesale Procurement:** Multi-item RFQ builder, tiered volume pricing with 8% discount thresholds, manufacturer quotation desk, and purchase orders.\n* **Escrow Commerce & Settlements:** Razorpay payment gateway integration with T+3 automated seller escrow release and statutory GST invoicing.\n* **Forensic Audit Ledger:** Append-only SHA-256 hash-chained immutable audit log for tamper-evident regulatory scrutiny and statutory reporting.\n* **Multi-Channel Alerting:** Indian Telecom TRAI DLT-registered SMS, Meta WhatsApp Cloud API templates, and transactional email dispatches.\n\n### Authentication & Headers\n1. **JWT Bearer Authentication:** Click **Authorize** above and supply your Bearer access token: `Bearer <jwt_token>`.\n2. **Multi-Tenancy Header:** Include the optional or required `X-Organization-Id` header with your target organization UUID for tenant-scoped operations.\n    ",
+    "version": "1.0.0",
+    "contact": {
+      "name": "AyurSetu Platform Engineering Team",
+      "url": "https://ayursetu.gov.in",
+      "email": "compliance@ayursetu.gov.in"
+    },
+    "license": {
+      "name": "Proprietary - Ministry of Ayush Compliant Digital Platform",
+      "url": "https://ayursetu.gov.in/license"
+    }
+  },
+  "tags": [
+    {
+      "name": "Health",
+      "description": "System, database, and Redis health probes"
+    },
+    {
+      "name": "Auth",
+      "description": "Identity, registration, dual-token JWT authentication, and OTP verification"
+    },
+    {
+      "name": "Organizations",
+      "description": "Multi-tenant organization accounts, KYC verification, and Form 25D onboarding"
+    },
+    {
+      "name": "Users",
+      "description": "User account management, profiles, and organizational memberships"
+    },
+    {
+      "name": "Regulatory",
+      "description": "AYUSH Form 24D/25D licensing, Schedule T GMP certifications, and SLA monitoring"
+    },
+    {
+      "name": "ServiceApplications",
+      "description": "Regulatory consultancy applications, advisory schemes, and document checklists"
+    },
+    {
+      "name": "Documents",
+      "description": "Statutory document vault, ClamAV antivirus quarantine, and Form 25D uploads"
+    },
+    {
+      "name": "Products",
+      "description": "Ayurvedic classical and proprietary formulation catalog with Latin binomials"
+    },
+    {
+      "name": "Distributors",
+      "description": "Geo-distributed wholesale distribution network and licensing"
+    },
+    {
+      "name": "RFQ",
+      "description": "Wholesale Request for Quotations (tender tray) and supplier RFQ broadcast"
+    },
+    {
+      "name": "Quotations",
+      "description": "Supplier quotation desk, tiered pricing matrices, and purchase orders"
+    },
+    {
+      "name": "Orders",
+      "description": "5-stage order fulfillment state machine and courier logistics"
+    },
+    {
+      "name": "Payments & Escrow",
+      "description": "Razorpay payment gateway, webhook reconciliation, and T+3 seller escrow"
+    },
+    {
+      "name": "Notifications",
+      "description": "Multi-channel alerts via TRAI DLT SMS, Meta WhatsApp Cloud, and Brevo/Resend Email"
+    },
+    {
+      "name": "Audit & Compliance",
+      "description": "Forensic append-only SHA-256 hash-chained immutable audit ledger"
+    },
+    {
+      "name": "Storage & Document Gateway",
+      "description": "Direct S3/MinIO presigned upload/download gateway"
+    },
+    {
+      "name": "Admin",
+      "description": "Executive admin dashboards, platform commission configuration, and compliance review"
+    },
+    {
+      "name": "Support",
+      "description": "Helpdesk ticketing and dispute resolution"
+    },
+    {
+      "name": "Inventory",
+      "description": "Multi-warehouse stock management and batch allocations"
+    },
+    {
+      "name": "Manufacturers",
+      "description": "AYUSH-licensed Ayurvedic drug manufacturing units"
+    },
+    {
+      "name": "Permissions",
+      "description": "Fine-grained system permissions"
+    },
+    {
+      "name": "Roles",
+      "description": "System and organizational roles"
+    },
+    {
+      "name": "Categories",
+      "description": "Ayurvedic product classifications (Classical, Proprietary, Cosmetics)"
+    },
+    {
+      "name": "Cases",
+      "description": "Regulatory advisory and consultation cases"
+    }
+  ],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "JWT-auth": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http",
+        "name": "Authorization",
+        "description": "Provide your JWT bearer token in the format: Bearer <token>",
+        "in": "header"
+      },
+      "X-Organization-Id": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Organization-Id",
+        "description": "Multi-tenant organization context UUID (e.g. a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11)"
+      }
+    },
+    "schemas": {
+      "PresignedUploadDto": {
+        "type": "object",
+        "properties": {
+          "fileName": {
+            "type": "string",
+            "description": "Original file name including extension",
+            "example": "schedule-t-gmp-certificate.pdf"
+          },
+          "mimeType": {
+            "type": "string",
+            "description": "MIME type of the file to be uploaded",
+            "enum": [
+              "application/pdf",
+              "image/jpeg",
+              "image/png",
+              "image/webp",
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+              "application/vnd.ms-excel",
+              "text/csv"
+            ],
+            "example": "application/pdf"
+          },
+          "fileSizeBytes": {
+            "type": "number",
+            "description": "File size in bytes (maximum 25MB = 26,214,400 bytes)",
+            "example": 2048576
+          },
+          "documentType": {
+            "type": "string",
+            "description": "AYUSH statutory document classification",
+            "enum": [
+              "FORM_25D_LICENSE",
+              "SCHEDULE_T_GMP",
+              "NABL_COA_REPORT",
+              "GST_CERTIFICATE",
+              "PAN_CARD",
+              "FORMULATION_MASTER"
+            ],
+            "example": "SCHEDULE_T_GMP"
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Tenant organization UUID",
+            "example": "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11"
+          }
+        },
+        "required": [
+          "fileName",
+          "mimeType",
+          "fileSizeBytes",
+          "documentType"
+        ]
+      },
+      "ConfirmUploadDto": {
+        "type": "object",
+        "properties": {
+          "s3Key": {
+            "type": "string",
+            "description": "S3 object key returned by the presigned upload step",
+            "example": "documents/org-123/2026/gmp-certificate.pdf"
+          },
+          "fileName": {
+            "type": "string",
+            "description": "Original file name",
+            "example": "schedule-t-gmp-certificate.pdf"
+          },
+          "mimeType": {
+            "type": "string",
+            "description": "MIME type of the uploaded file",
+            "example": "application/pdf"
+          },
+          "fileSizeBytes": {
+            "type": "number",
+            "description": "Exact file size in bytes",
+            "example": 2048576
+          },
+          "sha256Checksum": {
+            "type": "string",
+            "description": "SHA-256 cryptographic checksum for forensic tamper evidence (64-character hex)",
+            "example": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "documentType": {
+            "type": "string",
+            "description": "Document type classification",
+            "enum": [
+              "FORM_25D_LICENSE",
+              "SCHEDULE_T_GMP",
+              "NABL_COA_REPORT",
+              "GST_CERTIFICATE",
+              "PAN_CARD",
+              "FORMULATION_MASTER"
+            ],
+            "example": "SCHEDULE_T_GMP"
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Tenant organization UUID owning the document",
+            "example": "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11"
+          }
+        },
+        "required": [
+          "s3Key",
+          "fileName",
+          "mimeType",
+          "fileSizeBytes",
+          "sha256Checksum",
+          "documentType",
+          "organizationId"
+        ]
+      },
+      "SendEmailDto": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string",
+            "example": "vaidya@ayursetu.in"
+          },
+          "subject": {
+            "type": "string",
+            "example": "AYUSH Manufacturing License Expiry Warning"
+          },
+          "html": {
+            "type": "string",
+            "example": "<p>Statutory notice content...</p>"
+          },
+          "text": {
+            "type": "string",
+            "example": "Plain text fallback..."
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "TRANSACTIONAL",
+              "STATUTORY",
+              "MARKETING"
+            ],
+            "default": "TRANSACTIONAL"
+          },
+          "recipientName": {
+            "type": "string",
+            "example": "Dr. Sharma"
+          },
+          "organizationId": {
+            "type": "string",
+            "example": "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11"
+          },
+          "userId": {
+            "type": "string",
+            "example": "usr-123"
+          }
+        },
+        "required": [
+          "to",
+          "subject",
+          "html"
+        ]
+      },
+      "SendSmsDto": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string",
+            "example": "+919876543210",
+            "description": "10-digit Indian mobile number or E.164"
+          },
+          "templateId": {
+            "type": "string",
+            "example": "1407161234567890123",
+            "description": "Registered TRAI DLT Template ID"
+          },
+          "variables": {
+            "type": "object",
+            "example": {
+              "otp": "654321"
+            },
+            "description": "Template placeholder variable dictionary"
+          },
+          "senderId": {
+            "type": "string",
+            "example": "AYURST",
+            "default": "AYURST"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "TRANSACTIONAL",
+              "STATUTORY",
+              "MARKETING"
+            ],
+            "default": "TRANSACTIONAL"
+          },
+          "userId": {
+            "type": "string",
+            "example": "usr-123"
+          }
+        },
+        "required": [
+          "to",
+          "templateId",
+          "variables"
+        ]
+      },
+      "SendWhatsAppDto": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string",
+            "example": "+919876543210"
+          },
+          "templateName": {
+            "type": "string",
+            "example": "ayursetu_order_tracking_v1"
+          },
+          "languageCode": {
+            "type": "string",
+            "example": "en_IN",
+            "default": "en_IN"
+          },
+          "bodyParameters": {
+            "example": [
+              "ORD-9901",
+              "IN_TRANSIT",
+              "Delhivery Express"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "buttonUrlParameter": {
+            "type": "string",
+            "example": "ORD-9901"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "TRANSACTIONAL",
+              "STATUTORY",
+              "MARKETING"
+            ],
+            "default": "TRANSACTIONAL"
+          },
+          "userId": {
+            "type": "string",
+            "example": "usr-123"
+          }
+        },
+        "required": [
+          "to",
+          "templateName",
+          "bodyParameters"
+        ]
+      },
+      "UpdateNotificationPreferencesDto": {
+        "type": "object",
+        "properties": {
+          "emailEnabled": {
+            "type": "boolean",
+            "example": true
+          },
+          "smsEnabled": {
+            "type": "boolean",
+            "example": true
+          },
+          "whatsappEnabled": {
+            "type": "boolean",
+            "example": true
+          },
+          "marketingOptOut": {
+            "type": "boolean",
+            "example": false
+          }
+        }
+      }
+    }
+  }
+}
