@@ -132,3 +132,4 @@ export const useAdminStore = create<AdminState>((set) => ({
     email: "arvind.varma@ayursetu.gov.in",
   },
 }));
+
