@@ -27,6 +27,17 @@ export const SkipToContent = React.forwardRef<HTMLAnchorElement, SkipToContentPr
       <a
         ref={ref}
         href={`#${targetId}`}
+        style={{
+          position: "absolute",
+          width: 1,
+          height: 1,
+          padding: 0,
+          margin: -1,
+          overflow: "hidden",
+          clip: "rect(0, 0, 0, 0)",
+          whiteSpace: "nowrap",
+          border: 0,
+        }}
         className={cn(
           "sr-only transition-all duration-200",
           "focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999]",
