@@ -20,14 +20,18 @@ export interface PaginatedResponse<T> {
   meta: PaginationMeta;
 }
 
+export interface ApiErrorEnvelope {
+  code: string;
+  message: string;
+  details?: unknown;
+}
+
 export interface ApiResponse<T = unknown> {
   success: boolean;
   message?: string;
   data?: T;
-  error?: {
-    code: string;
-    details?: unknown;
-  };
+  error?: ApiErrorEnvelope;
   timestamp: string;
+  correlationId?: string;
+  path?: string;
 }
-

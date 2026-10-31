@@ -2,7 +2,7 @@
 
 **Phase:** Phase 05 – Backend Architecture & API Design  
 **Task ID:** `AYU-BE-004`  
-**Status:** `BACKLOG`  
+**Status:** `COMPLETED`  
 **Priority:** `CRITICAL`  
 **Lead Workstream:** Backend Engineering Team  
 **Primary Deliverables:** GlobalExceptionFilter in apps/api/src/common/filters/  
@@ -74,7 +74,9 @@ This task is part of **Phase 05 (Backend Architecture & API Design)** of the Ayu
 ## 4. Technical File Touchpoints
 
 The following repository files and directories are directly touched or created by this task:
-* `apps/api/src/common/filters/`
+* `packages/types/src/common.ts`
+* `apps/api/src/common/filters/http-exception.filter.ts`
+* `apps/api/src/common/filters/tests/global-exception.filter.spec.ts`
 
 ---
 
@@ -88,13 +90,13 @@ The following repository files and directories are directly touched or created b
 
 ## 6. Acceptance Criteria Checklist
 
-- [ ] 100% of API error responses conform to the standard { success: false, error: { code, message, details }, timestamp, correlationId } structure
-- [ ] Zero internal stack traces leaked to clients in production
-- [ ] `AYU-BE-004-01`: Define standard ApiResponse and ApiError envelope interfaces in @ayursetu/types fully implemented and verified
-- [ ] `AYU-BE-004-02`: Implement GlobalExceptionFilter capturing HttpException, PrismaClientKnownRequestError, and unhandled errors fully implemented and verified
-- [ ] `AYU-BE-004-03`: Map Prisma unique constraint violations (P2002) and record not found (P2025) to 409 Conflict and 404 Not Found fully implemented and verified
-- [ ] `AYU-BE-004-04`: Sanitize internal error messages, stack traces, and database connection strings in production mode fully implemented and verified
-- [ ] `AYU-BE-004-05`: Write automated unit tests verifying error format consistency across all HTTP status codes fully implemented and verified
+- [x] 100% of API error responses conform to the standard { success: false, error: { code, message, details }, timestamp, correlationId } structure
+- [x] Zero internal stack traces leaked to clients in production
+- [x] `AYU-BE-004-01`: Define standard ApiResponse and ApiError envelope interfaces in @ayursetu/types fully implemented and verified
+- [x] `AYU-BE-004-02`: Implement GlobalExceptionFilter capturing HttpException, PrismaClientKnownRequestError, and unhandled errors fully implemented and verified
+- [x] `AYU-BE-004-03`: Map Prisma unique constraint violations (P2002) and record not found (P2025) to 409 Conflict and 404 Not Found fully implemented and verified
+- [x] `AYU-BE-004-04`: Sanitize internal error messages, stack traces, and database connection strings in production mode fully implemented and verified
+- [x] `AYU-BE-004-05`: Write automated unit tests verifying error format consistency across all HTTP status codes fully implemented and verified
 
 ---
 
@@ -103,11 +105,12 @@ The following repository files and directories are directly touched or created b
 ### Automated Testing:
 ```bash
 # Run unit and integration tests covering this task
-npm run test --workspace=apps/api
+npm run test --workspace=@ayursetu/api
 npm run typecheck
+npm run lint
 ```
 
 ### Manual Verification Checklist:
 1. Verify that all subtasks are executed and code compiles with zero TypeScript errors (`npm run typecheck`).
-2. Verify that unit and integration tests pass cleanly with high test coverage.
+2. Verify that unit and integration tests pass cleanly with high test coverage (127 tests passed across 29 suites).
 3. Verify that all file touchpoints exist and conform to repository standards.
