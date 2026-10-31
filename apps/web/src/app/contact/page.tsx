@@ -171,22 +171,22 @@ export default function ContactPage() {
               <div className="form">
                 <div className="field">
                   <label htmlFor="k-name">Full name <i>*</i></label>
-                  <input id="k-name" className="input" autoComplete="name" value={fullName} onChange={(e) => setFullName(e.target.value)} />
+                  <input id="k-name" placeholder="e.g. Ramesh Menon" className="input" autoComplete="name" value={fullName} onChange={(e) => setFullName(e.target.value)} />
                   {err("fullName")}
                 </div>
                 <div className="field">
                   <label htmlFor="k-mobile">Mobile <i>*</i></label>
-                  <input id="k-mobile" className="input" type="tel" autoComplete="tel" value={mobile} onChange={(e) => setMobile(e.target.value)} />
+                  <input id="k-mobile" placeholder="+91 98765 43210" className="input" type="tel" autoComplete="tel" value={mobile} onChange={(e) => setMobile(e.target.value)} />
                   {err("mobile")}
                 </div>
                 <div className="field">
                   <label htmlFor="k-email">Email <i>*</i></label>
-                  <input id="k-email" className="input" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+                  <input id="k-email" placeholder="name@company.com" className="input" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
                   {err("email")}
                 </div>
                 <div className="field">
                   <label htmlFor="k-company">Company</label>
-                  <input id="k-company" className="input" autoComplete="organization" value={company} onChange={(e) => setCompany(e.target.value)} />
+                  <input id="k-company" placeholder="Company or brand name (optional)" className="input" autoComplete="organization" value={company} onChange={(e) => setCompany(e.target.value)} />
                 </div>
                 {topic === "REGULATORY" && (
                   <div className="field">
@@ -210,7 +210,7 @@ export default function ContactPage() {
                   <label htmlFor="k-msg">
                     {topic === "MARKETPLACE" ? "Order number and what went wrong" : "Tell us about your product or question"} <i>*</i>
                   </label>
-                  <textarea id="k-msg" value={message} onChange={(e) => setMessage(e.target.value)} maxLength={4000} />
+                  <textarea id="k-msg" placeholder="Tell us about your product, licence question or order issue…" value={message} onChange={(e) => setMessage(e.target.value)} maxLength={4000} />
                   {err("message")}
                 </div>
               </div>

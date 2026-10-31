@@ -87,15 +87,6 @@ export default function LoginPage({ searchParams }: LoginPageProps) {
   return (
     <AuthShell title="Good to see you again">
       <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "18px" }} noValidate>
-        <div className="seg" role="tablist" aria-label="Account">
-          <button type="button" className="on" role="tab" aria-selected="true">
-            Login
-          </button>
-          <Link href={`/register${params?.next ? `?next=${encodeURIComponent(next)}` : ""}`} role="tab" aria-selected="false" style={{ padding: "9px 18px", fontWeight: 600, fontSize: "14px", color: "var(--mute)" }}>
-            Register
-          </Link>
-        </div>
-
         <div>
           <h1 style={{ fontSize: "28px" }}>Log in</h1>
           <p className="muted" style={{ marginTop: "4px" }}>
@@ -110,7 +101,7 @@ export default function LoginPage({ searchParams }: LoginPageProps) {
           <div className="field">
             <label htmlFor="l-id">Email or mobile number <i>*</i></label>
             <input
-              id="l-id"
+              id="l-id" placeholder="name@example.com or 98765 43210"
               className="input"
               autoComplete="username"
               value={identifier}
@@ -126,7 +117,7 @@ export default function LoginPage({ searchParams }: LoginPageProps) {
             <div className="field">
               <label htmlFor="l-pass">Password <i>*</i></label>
               <input
-                id="l-pass"
+                id="l-pass" placeholder="Enter your password"
                 className="input"
                 type="password"
                 autoComplete="current-password"
@@ -172,7 +163,13 @@ export default function LoginPage({ searchParams }: LoginPageProps) {
           <Icon name={mode === "password" ? "phone" : "lock"} /> {mode === "password" ? "Login with OTP" : "Login with password"}
         </button>
 
-        <p className="muted" style={{ fontSize: "13.5px", textAlign: "center" }}>
+        <p className="muted" style={{ fontSize: "14px", textAlign: "center" }}>
+          New to AyurSetu?{" "}
+          <Link className="link" href={`/register${params?.next ? `?next=${encodeURIComponent(next)}` : ""}`}>
+            Create an account
+          </Link>
+        </p>
+        <p className="muted" style={{ fontSize: "13.5px", textAlign: "center", marginTop: "-10px" }}>
           Manufacturer or brand owner? <Link className="link" href="/manufacturers/register">Register your business</Link>
         </p>
       </form>

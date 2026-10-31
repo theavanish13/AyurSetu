@@ -589,3 +589,6 @@ button.on[data-qadd]{color:var(--ok)}
 /* Contact page: form + sidebar, stacking on tablets */
 .contact-grid{display:grid;grid-template-columns:1fr 380px;gap:32px;align-items:start}
 @media (max-width:960px){.contact-grid{grid-template-columns:1fr}}
+
+/* Form placeholders: readable but clearly lighter than typed text */
+.input::placeholder,.field textarea::placeholder{color:#8a978e;opacity:1}

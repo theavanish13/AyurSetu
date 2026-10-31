@@ -142,13 +142,11 @@ export default function RegisterPage({ searchParams }: RegisterPageProps) {
   return (
     <AuthShell title="Create your account">
       <form onSubmit={handleRegister} style={{ display: "flex", flexDirection: "column", gap: "18px" }} noValidate>
-        <div className="seg" role="tablist" aria-label="Account">
-          <Link href={`/login${params?.next ? `?next=${encodeURIComponent(next)}` : ""}`} role="tab" aria-selected="false" style={{ padding: "9px 18px", fontWeight: 600, fontSize: "14px", color: "var(--mute)" }}>
-            Login
-          </Link>
-          <button type="button" className="on" role="tab" aria-selected="true">
-            Register
-          </button>
+        <div>
+          <h1 style={{ fontSize: "28px" }}>Create an account</h1>
+          <p className="muted" style={{ marginTop: "4px" }}>
+            One account for shopping, wholesale buying and tracking your licensing cases.
+          </p>
         </div>
 
         {error && <FormNotice>{error}</FormNotice>}
@@ -189,12 +187,12 @@ export default function RegisterPage({ searchParams }: RegisterPageProps) {
             <div className="form" style={{ gridTemplateColumns: "1fr" }}>
               <div className="field">
                 <label htmlFor="r-name">Full name <i>*</i></label>
-                <input id="r-name" className="input" autoComplete="name" value={fullName} onChange={(e) => setFullName(e.target.value)} />
+                <input id="r-name" placeholder="e.g. Sunita Chauhan" className="input" autoComplete="name" value={fullName} onChange={(e) => setFullName(e.target.value)} />
                 {errors.fullName && <span className="hint" style={{ color: "var(--bad)" }}>{errors.fullName}</span>}
               </div>
               <div className="field">
                 <label htmlFor="r-email">Email address <i>*</i></label>
-                <input id="r-email" className="input" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+                <input id="r-email" placeholder="name@example.com" className="input" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
                 {errors.email && <span className="hint" style={{ color: "var(--bad)" }}>{errors.email}</span>}
               </div>
               <div className="field">
@@ -204,7 +202,7 @@ export default function RegisterPage({ searchParams }: RegisterPageProps) {
               </div>
               <div className="field">
                 <label htmlFor="r-pass">Password <i>*</i></label>
-                <input id="r-pass" className="input" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+                <input id="r-pass" placeholder="Create a password" className="input" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
                 <span className="hint" style={errors.password ? { color: "var(--bad)" } : undefined}>
                   {errors.password || "At least 8 characters, one uppercase letter and one number."}
                 </span>
@@ -215,6 +213,13 @@ export default function RegisterPage({ searchParams }: RegisterPageProps) {
             </button>
           </>
         )}
+
+        <p className="muted" style={{ fontSize: "14px", textAlign: "center" }}>
+          Already have an account?{" "}
+          <Link className="link" href={`/login${params?.next ? `?next=${encodeURIComponent(next)}` : ""}`}>
+            Log in
+          </Link>
+        </p>
       </form>
     </AuthShell>
   );

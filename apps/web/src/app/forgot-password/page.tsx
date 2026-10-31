@@ -90,7 +90,7 @@ export default function ForgotPasswordPage() {
             <div className="field">
               <label htmlFor="f-id">Email or mobile number</label>
               <input
-                id="f-id"
+                id="f-id" placeholder="name@example.com or 98765 43210"
                 className="input"
                 autoComplete="username"
                 value={identifier}
@@ -109,12 +109,12 @@ export default function ForgotPasswordPage() {
                 <OtpField id="f-otp" value={code} onChange={setCode} resendKey={resendKey} onResend={sendCode} devCode={devCode} />
                 <div className="field">
                   <label htmlFor="f-pass">New password</label>
-                  <input id="f-pass" className="input" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+                  <input id="f-pass" placeholder="Create a new password" className="input" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
                   <span className="hint">At least 8 characters, one uppercase letter and one number.</span>
                 </div>
                 <div className="field">
                   <label htmlFor="f-confirm">Confirm new password</label>
-                  <input id="f-confirm" className="input" type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} />
+                  <input id="f-confirm" placeholder="Re-enter the new password" className="input" type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} />
                 </div>
               </>
             )}

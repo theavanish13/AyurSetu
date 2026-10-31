@@ -295,7 +295,7 @@ export function RegistrationWizard({ initialPlan = "STARTER", initialRole = "MAN
             </div>
             <div className="field">
               <label htmlFor="w-pass">Password <i>*</i></label>
-              <input id="w-pass" className="input" type="password" value={form.password} onChange={(e) => set("password", e.target.value)} autoComplete="new-password" />
+              <input id="w-pass" placeholder="Create a password" className="input" type="password" value={form.password} onChange={(e) => set("password", e.target.value)} autoComplete="new-password" />
               {errors.password ? <FieldError msg={errors.password} /> : <span className="hint">At least 8 characters, one uppercase letter and one number. Already have an account? Use its password.</span>}
             </div>
             <div className="field full">
@@ -343,7 +343,7 @@ export function RegistrationWizard({ initialPlan = "STARTER", initialRole = "MAN
           <div className="form">
             <div className="field">
               <label htmlFor="b-legal">Legal business name <i>*</i></label>
-              <input id="b-legal" className="input" value={form.legalName} onChange={(e) => set("legalName", e.target.value)} autoComplete="organization" />
+              <input id="b-legal" placeholder="As on your registration certificate" className="input" value={form.legalName} onChange={(e) => set("legalName", e.target.value)} autoComplete="organization" />
               <FieldError msg={errors.legalName} />
             </div>
             <div className="field">
@@ -380,21 +380,21 @@ export function RegistrationWizard({ initialPlan = "STARTER", initialRole = "MAN
             </div>
             <div className="field full">
               <label htmlFor="b-addr">Registered address <i>*</i></label>
-              <input id="b-addr" className="input" value={form.registeredAddress} onChange={(e) => set("registeredAddress", e.target.value)} autoComplete="street-address" />
+              <input id="b-addr" placeholder="Building, street, area" className="input" value={form.registeredAddress} onChange={(e) => set("registeredAddress", e.target.value)} autoComplete="street-address" />
               <FieldError msg={errors.registeredAddress} />
             </div>
             <div className="field">
               <label htmlFor="b-city">City</label>
-              <input id="b-city" className="input" value={form.city} onChange={(e) => set("city", e.target.value)} autoComplete="address-level2" />
+              <input id="b-city" placeholder="e.g. Pune" className="input" value={form.city} onChange={(e) => set("city", e.target.value)} autoComplete="address-level2" />
             </div>
             <div className="field">
               <label htmlFor="b-pin">PIN code</label>
-              <input id="b-pin" className="input" inputMode="numeric" maxLength={6} value={form.postalCode} onChange={(e) => set("postalCode", e.target.value)} autoComplete="postal-code" />
+              <input id="b-pin" placeholder="e.g. 411019" className="input" inputMode="numeric" maxLength={6} value={form.postalCode} onChange={(e) => set("postalCode", e.target.value)} autoComplete="postal-code" />
               <FieldError msg={errors.postalCode} />
             </div>
             <div className="field">
               <label htmlFor="b-contact">Contact person <i>*</i></label>
-              <input id="b-contact" className="input" value={form.contactPerson} onChange={(e) => set("contactPerson", e.target.value)} />
+              <input id="b-contact" placeholder="Person we should call" className="input" value={form.contactPerson} onChange={(e) => set("contactPerson", e.target.value)} />
               <FieldError msg={errors.contactPerson} />
             </div>
             <div className="field">
@@ -417,7 +417,7 @@ export function RegistrationWizard({ initialPlan = "STARTER", initialRole = "MAN
                 Same as registered address
               </label>
               {!form.sameAsRegistered && (
-                <input id="c-addr" className="input" value={form.facilityAddress} onChange={(e) => set("facilityAddress", e.target.value)} />
+                <input id="c-addr" placeholder="Building, street, area, city, state" className="input" value={form.facilityAddress} onChange={(e) => set("facilityAddress", e.target.value)} />
               )}
               <FieldError msg={errors.facilityAddress} />
             </div>
