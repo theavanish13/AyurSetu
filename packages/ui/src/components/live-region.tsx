@@ -126,19 +126,9 @@ export function LiveRegionProvider({
  * ```
  */
 export function useAnnounce() {
-  try {
-    const context = React.useContext(LiveRegionContext);
-    if (!context) {
-      // Graceful fallback if provider is not present in test or isolated tree
-      return {
-        announce: (_message: string, _options?: AnnounceOptions | LivePoliteness) => {},
-        politeMessage: "",
-        assertiveMessage: "",
-        clearAnnouncements: () => {},
-      };
-    }
-    return context;
-  } catch {
+  const context = React.useContext(LiveRegionContext);
+  if (!context) {
+    // Graceful fallback if provider is not present in test or isolated tree
     return {
       announce: (_message: string, _options?: AnnounceOptions | LivePoliteness) => {},
       politeMessage: "",
@@ -146,4 +136,6 @@ export function useAnnounce() {
       clearAnnouncements: () => {},
     };
   }
+  return context;
 }
+

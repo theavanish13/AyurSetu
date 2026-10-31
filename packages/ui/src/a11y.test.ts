@@ -7,12 +7,7 @@ import {
   LiveRegionProvider,
   useAnnounce,
 } from "./index";
-import {
-  brandColors,
-  neutralColors,
-  semanticStatusColors,
-  calculateContrastRatio,
-} from "./styles/tokens";
+import { AYURSETU_LIGHT_TOKENS, AYURSETU_DARK_TOKENS, getContrastRatio } from "./styles/tokens";
 
 console.log("=== Running AYU-FE-010 Accessibility & Responsive Suite ===");
 
@@ -87,18 +82,12 @@ async function runTests() {
   });
 
   it("LiveRegion: useAnnounce provides graceful fallback outside provider tree", () => {
-    const originalError = console.error;
-    console.error = () => {};
-    try {
-      const fallback = useAnnounce();
-      assert.strictEqual(typeof fallback.announce, "function");
-      assert.strictEqual(typeof fallback.clearAnnouncements, "function");
-      // Invoking fallback outside tree should not throw
-      fallback.announce("Test message", "polite");
-      fallback.announce("Urgent warning", "assertive");
-    } finally {
-      console.error = originalError;
-    }
+    const fallback = useAnnounce();
+    assert.strictEqual(typeof fallback.announce, "function");
+    assert.strictEqual(typeof fallback.clearAnnouncements, "function");
+    // Invoking fallback outside tree should not throw
+    fallback.announce("Test message", "polite");
+    fallback.announce("Urgent warning", "assertive");
   });
 
   // -------------------------------------------------------------------------
@@ -114,28 +103,28 @@ async function runTests() {
   // -------------------------------------------------------------------------
   it("WCAG 2.1 AA: normal text contrast meets or exceeds 4.5:1 ratio", () => {
     // Light mode text tokens
-    const bodyContrast = calculateContrastRatio(neutralColors.ink, neutralColors.paper);
+    const bodyContrast = getContrastRatio(AYURSETU_LIGHT_TOKENS.ink, AYURSETU_LIGHT_TOKENS.paper);
     assert.ok(bodyContrast >= 4.5, `Body text contrast ${bodyContrast} must be >= 4.5:1`);
 
-    const mutedContrast = calculateContrastRatio(neutralColors.mute, neutralColors.paper);
+    const mutedContrast = getContrastRatio(AYURSETU_LIGHT_TOKENS.mute, AYURSETU_LIGHT_TOKENS.paper);
     assert.ok(mutedContrast >= 4.5, `Muted text contrast ${mutedContrast} must be >= 4.5:1`);
 
-    const buttonContrast = calculateContrastRatio("#ffffff", brandColors.forest.DEFAULT);
+    const buttonContrast = getContrastRatio("#ffffff", AYURSETU_LIGHT_TOKENS.forest);
     assert.ok(buttonContrast >= 4.5, `Button text contrast ${buttonContrast} must be >= 4.5:1`);
 
     // Dark mode text tokens
-    const darkBodyContrast = calculateContrastRatio(neutralColors.inkDark, neutralColors.surfaceDark);
+    const darkBodyContrast = getContrastRatio(AYURSETU_DARK_TOKENS.ink, AYURSETU_DARK_TOKENS.canvas);
     assert.ok(darkBodyContrast >= 4.5, `Dark mode body contrast ${darkBodyContrast} must be >= 4.5:1`);
   });
 
   it("WCAG 2.1 AA: UI components and badges meet or exceed 3.0:1 ratio", () => {
-    const iconContrast = calculateContrastRatio(brandColors.leaf.DEFAULT, neutralColors.paper);
+    const iconContrast = getContrastRatio(AYURSETU_LIGHT_TOKENS.leaf, AYURSETU_LIGHT_TOKENS.paper);
     assert.ok(iconContrast >= 3.0, `Graphical element contrast ${iconContrast} must be >= 3.0:1`);
 
-    const verifiedContrast = calculateContrastRatio(semanticStatusColors.verified.text, semanticStatusColors.verified.background);
+    const verifiedContrast = getContrastRatio(AYURSETU_LIGHT_TOKENS.verifiedText, AYURSETU_LIGHT_TOKENS.verifiedBg);
     assert.ok(verifiedContrast >= 4.5, `Verified badge contrast ${verifiedContrast} must be >= 4.5:1`);
 
-    const e1Contrast = calculateContrastRatio(semanticStatusColors.scheduleE1.text, semanticStatusColors.scheduleE1.background);
+    const e1Contrast = getContrastRatio(AYURSETU_LIGHT_TOKENS.scheduleE1Text, AYURSETU_LIGHT_TOKENS.scheduleE1Bg);
     assert.ok(e1Contrast >= 4.5, `Schedule E1 warning contrast ${e1Contrast} must be >= 4.5:1`);
   });
 
@@ -180,3 +169,4 @@ runTests().catch((err) => {
   console.error("Test runner threw unhandled exception:", err);
   process.exit(1);
 });
+
