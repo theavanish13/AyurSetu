@@ -2,7 +2,7 @@
 
 **Phase:** Phase 05 – Backend Architecture & API Design  
 **Task ID:** `AYU-BE-010`  
-**Status:** `BACKLOG`  
+**Status:** `COMPLETED`  
 **Priority:** `HIGH`  
 **Lead Workstream:** Backend Engineering Team  
 **Primary Deliverables:** Audit logging module in apps/api/src/modules/audit/  
@@ -89,13 +89,13 @@ The following repository files and directories are directly touched or created b
 
 ## 6. Acceptance Criteria Checklist
 
-- [ ] All privileged mutations (user edits, verification approvals, case updates, order refunds) recorded in audit log
-- [ ] Zero sensitive credentials logged
-- [ ] `AYU-BE-010-01`: Implement @AuditLog({ action, resource }) custom method decorator fully implemented and verified
-- [ ] `AYU-BE-010-02`: Implement AuditLogInterceptor extracting HTTP metadata, caller identity, and entity changes fully implemented and verified
-- [ ] `AYU-BE-010-03`: Implement AuditLogService writing immutable records to audit_logs PostgreSQL table fully implemented and verified
-- [ ] `AYU-BE-010-04`: Ensure audit logging runs asynchronously without delaying user request response time fully implemented and verified
-- [ ] `AYU-BE-010-05`: Write tests verifying that sensitive data (passwords, card numbers) are redacted before persisting fully implemented and verified
+- [x] All privileged mutations (user edits, verification approvals, case updates, order refunds) recorded in audit log
+- [x] Zero sensitive credentials logged
+- [x] `AYU-BE-010-01`: Implement @AuditLog({ action, resource }) custom method decorator fully implemented and verified
+- [x] `AYU-BE-010-02`: Implement AuditLogInterceptor extracting HTTP metadata, caller identity, and entity changes fully implemented and verified
+- [x] `AYU-BE-010-03`: Implement AuditLogService writing immutable records to audit_logs PostgreSQL table fully implemented and verified
+- [x] `AYU-BE-010-04`: Ensure audit logging runs asynchronously without delaying user request response time fully implemented and verified
+- [x] `AYU-BE-010-05`: Write tests verifying that sensitive data (passwords, card numbers) are redacted before persisting fully implemented and verified
 
 ---
 
