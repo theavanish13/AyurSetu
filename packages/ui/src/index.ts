@@ -26,5 +26,8 @@ export * from "./components/file-upload-zone";
 export * from "./components/stat-card";
 export * from "./components/gatekeeper";
 
+// Form Architecture & Validation Components (AYU-FE-009)
+export * from "./components/form";
+
 // Design Tokens & Utilities
 export * from "./styles/tokens";
