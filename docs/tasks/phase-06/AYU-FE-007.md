@@ -2,7 +2,7 @@
 
 **Phase:** Phase 06 – Frontend Architecture & Design System  
 **Task ID:** `AYU-FE-007`  
-**Status:** `BACKLOG`  
+**Status:** `COMPLETED`  
 **Priority:** `HIGH`  
 **Lead Workstream:** Frontend UI Engineering Team  
 **Primary Deliverables:** Query client setup in apps/web/src/lib/react-query.ts and apps/admin/src/lib/react-query.ts  
@@ -74,7 +74,14 @@ This task is part of **Phase 06 (Frontend Architecture & Design System)** of the
 ## 4. Technical File Touchpoints
 
 The following repository files and directories are directly touched or created by this task:
+* `packages/utils/src/query-keys.ts`
+* `packages/utils/src/index.ts`
 * `apps/web/src/lib/react-query.ts`
+* `apps/web/src/lib/react-query.test.ts`
+* `apps/web/src/app/providers.tsx`
+* `apps/admin/src/lib/react-query.ts`
+* `apps/admin/src/lib/react-query.test.ts`
+* `apps/admin/src/app/providers.tsx`
 
 ---
 
@@ -88,13 +95,13 @@ The following repository files and directories are directly touched or created b
 
 ## 6. Acceptance Criteria Checklist
 
-- [ ] Data fetching is standardized with query key factories
-- [ ] Optimistic updates provide instantaneous UI feedback for cart and compare operations
-- [ ] `AYU-FE-007-01`: Configure QueryClientProvider with default staleTime (5 mins), gcTime (15 mins), and retry logic fully implemented and verified
-- [ ] `AYU-FE-007-02`: Establish query key factory pattern (queryKeys.products.list(filters), queryKeys.cases.detail(id)) fully implemented and verified
-- [ ] `AYU-FE-007-03`: Implement optimistic mutation helpers for cart quantity updates, wishlist toggling, and comparison tray items fully implemented and verified
-- [ ] `AYU-FE-007-04`: Implement prefetching for product detail pages and regulatory case detail views on hover fully implemented and verified
-- [ ] `AYU-FE-007-05`: Implement automated cache invalidation on mutations (e.g. invalidating 'cases' upon case status update) fully implemented and verified
+- [x] Data fetching is standardized with query key factories
+- [x] Optimistic updates provide instantaneous UI feedback for cart and compare operations
+- [x] `AYU-FE-007-01`: Configure QueryClientProvider with default staleTime (5 mins), gcTime (15 mins), and retry logic fully implemented and verified
+- [x] `AYU-FE-007-02`: Establish query key factory pattern (queryKeys.products.list(filters), queryKeys.cases.detail(id)) fully implemented and verified
+- [x] `AYU-FE-007-03`: Implement optimistic mutation helpers for cart quantity updates, wishlist toggling, and comparison tray items fully implemented and verified
+- [x] `AYU-FE-007-04`: Implement prefetching for product detail pages and regulatory case detail views on hover fully implemented and verified
+- [x] `AYU-FE-007-05`: Implement automated cache invalidation on mutations (e.g. invalidating 'cases' upon case status update) fully implemented and verified
 
 ---
 

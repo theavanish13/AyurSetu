@@ -59,7 +59,17 @@ export class ApiError extends Error {
   public readonly timestamp?: string;
   public readonly details?: Array<{ field?: string; message: string; code?: string }>;
 
-  constructor(envelope: ApiErrorEnvelope) {
+  constructor(envelopeOrStatus: ApiErrorEnvelope | number, message?: string) {
+    let envelope: ApiErrorEnvelope;
+    if (typeof envelopeOrStatus === "number") {
+      envelope = {
+        statusCode: envelopeOrStatus,
+        message: message || "API Error",
+      };
+    } else {
+      envelope = envelopeOrStatus;
+    }
+
     const primaryMsg = Array.isArray(envelope.message)
       ? envelope.message.join(", ")
       : envelope.message || "An unexpected API error occurred";
