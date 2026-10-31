@@ -7,6 +7,20 @@ import * as bcrypt from 'bcrypt';
 
 const prisma = new PrismaClient();
 
+function generateEan13(sku: string): string {
+  let hash = 0;
+  for (let i = 0; i < sku.length; i++) {
+    hash = (hash * 31 + sku.charCodeAt(i)) >>> 0;
+  }
+  const raw12 = `890${String(hash).padStart(9, '0').slice(0, 9)}`;
+  let sum = 0;
+  for (let i = 0; i < 12; i++) {
+    sum += parseInt(raw12[i], 10) * (i % 2 === 0 ? 1 : 3);
+  }
+  const checkDigit = (10 - (sum % 10)) % 10;
+  return `${raw12}${checkDigit}`;
+}
+
 async function main() {
   console.log('🌱 Starting AyurSetu Enterprise Database Seeding...');
   const passwordHash = await bcrypt.hash('AyurSetu@2026', 10);
@@ -830,7 +844,7 @@ async function main() {
     });
 
     for (const v of p.variants) {
-      const barcode = `890${v.sku.slice(3, 12).replace(/[^0-9]/g, '1').padEnd(10, '0')}`;
+      const barcode = generateEan13(v.sku);
       const variant = await prisma.productVariant.upsert({
         where: { sku: v.sku },
         update: {
