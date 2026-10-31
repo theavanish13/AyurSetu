@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
     '@ayursetu/validations',
     '@ayursetu/utils',
   ],
+  experimental: {
+    optimizePackageImports: ['@ayursetu/ui', 'lucide-react'],
+  },
   reactStrictMode: true,
 };
 
