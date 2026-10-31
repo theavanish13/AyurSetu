@@ -28,6 +28,7 @@ import { PaymentsController } from './modules/payments';
 import { NotificationsController } from './modules/notifications';
 import { SupportController } from './modules/support';
 import { AdminController } from './modules/admin';
+import { StorageController, StorageService } from './modules/storage';
 
 // Services
 import { PaymentsService } from './modules/payments';
@@ -84,6 +85,7 @@ describe('AyurSetu NestJS Modular Monolith Topology (AYU-BE-001)', () => {
       { name: 'NotificationsController', token: NotificationsController },
       { name: 'SupportController', token: SupportController },
       { name: 'AdminController', token: AdminController },
+      { name: 'StorageController', token: StorageController },
     ];
 
     controllers.forEach(({ name, token }) => {
@@ -110,6 +112,7 @@ describe('AyurSetu NestJS Modular Monolith Topology (AYU-BE-001)', () => {
     it('should resolve OrdersService and ProductsService', () => {
       expect(appModule.get(OrdersService)).toBeDefined();
       expect(appModule.get(ProductsService)).toBeDefined();
+      expect(appModule.get(StorageService)).toBeDefined();
     });
   });
 

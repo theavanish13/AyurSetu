@@ -24,8 +24,9 @@ import { ServiceApplicationsModule } from './modules/service-applications';
 import { CasesModule } from './modules/cases';
 import { QuotationsModule } from './modules/quotations';
 
-// Domain 3: Document Vault & Verification
+// Domain 3: Document Vault, Verification & Cloud Storage
 import { DocumentsModule } from './modules/documents';
+import { StorageModule } from './modules/storage';
 
 // Domain 4: Product Catalogue & Warehouse Inventory
 import { CategoriesModule } from './modules/categories';
@@ -71,6 +72,7 @@ import { AdminModule } from './modules/admin';
 
     // Domain 3: Document Vault & Verification
     DocumentsModule,
+    StorageModule,
 
     // Domain 4: Product Catalogue & Warehouse Inventory
     CategoriesModule,
