@@ -29,5 +29,10 @@ export * from "./components/gatekeeper";
 // Form Architecture & Validation Components (AYU-FE-009)
 export * from "./components/form";
 
+// Accessibility & Responsive Layout (AYU-FE-010)
+export * from "./components/skip-to-content";
+export * from "./components/live-region";
+export * from "./hooks/use-breakpoint";
+
 // Design Tokens & Utilities
 export * from "./styles/tokens";

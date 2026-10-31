@@ -520,3 +520,4 @@ export const regulatoryIntakeWizardSteps: WizardStepConfig[] = [
   { id: "testing-lab", title: "Quality & Testing", subtitle: "COA documents and NABL accredited lab certificates" },
   { id: "declaration", title: "Declaration & Review", subtitle: "Rule 161 compliance, Schedule E1 confirmation, and final submission" },
 ];
+

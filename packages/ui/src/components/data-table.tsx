@@ -277,15 +277,32 @@ export function DataTable<T extends Record<string, unknown>>({
                   return (
                     <th
                       key={colKey}
+                      scope="col"
                       style={{ width: col.width }}
+                      aria-sort={
+                        col.sortable
+                          ? isSorted
+                            ? sortDirection === "asc"
+                              ? "ascending"
+                              : "descending"
+                            : "none"
+                          : undefined
+                      }
+                      tabIndex={col.sortable ? 0 : undefined}
                       className={cn(
                         "px-4 py-3.5 font-semibold text-xs text-[#0d3d29] select-none",
                         col.align === "center" && "text-center",
                         col.align === "right" && "text-right",
                         col.sortable &&
-                          "cursor-pointer hover:bg-[#e2edd8] transition-colors",
+                          "cursor-pointer hover:bg-[#e2edd8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#297148] transition-colors",
                       )}
                       onClick={() => col.sortable && handleSort(colKey)}
+                      onKeyDown={(e) => {
+                        if (col.sortable && (e.key === "Enter" || e.key === " ")) {
+                          e.preventDefault();
+                          handleSort(colKey);
+                        }
+                      }}
                     >
                       <div
                         className={cn(
