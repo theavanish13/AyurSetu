@@ -27,6 +27,7 @@ import { OrdersController } from './modules/orders';
 import { PaymentsController } from './modules/payments';
 import { NotificationsController } from './modules/notifications';
 import { SupportController } from './modules/support';
+import { KnowledgeController } from './modules/knowledge';
 import { AdminController } from './modules/admin';
 import { StorageController, StorageService } from './modules/storage';
 import { QueuesService } from './queues';
@@ -85,6 +86,7 @@ describe('AyurSetu NestJS Modular Monolith Topology (AYU-BE-001)', () => {
       { name: 'PaymentsController', token: PaymentsController },
       { name: 'NotificationsController', token: NotificationsController },
       { name: 'SupportController', token: SupportController },
+      { name: 'KnowledgeController', token: KnowledgeController },
       { name: 'AdminController', token: AdminController },
       { name: 'StorageController', token: StorageController },
     ];

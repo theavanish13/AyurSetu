@@ -4,6 +4,7 @@
 
 import { PrismaClient, PlatformRole, UserStatus, BusinessConstitution, OrganizationStatus, FormulationType, ProductStatus } from '@prisma/client';
 import * as bcrypt from 'bcrypt';
+import { seedKnowledge } from './knowledge-seed';
 
 const prisma = new PrismaClient();
 
@@ -1354,6 +1355,10 @@ async function main() {
       });
     }
   }
+
+  console.log('📚 Seeding Knowledge Hub guides & checklists...');
+  const knowledgeCount = await seedKnowledge(prisma);
+  console.log(`   ${knowledgeCount} knowledge articles ensured.`);
 
   console.log('✅ AyurSetu Enterprise Database Seeding Completed Successfully with 24 Formulations & Warehouses!');
 }

@@ -4,11 +4,11 @@ import React, { useRef } from "react";
 import Link from "next/link";
 import { Icon } from "@/components/shared/icons-sprite";
 import { useAppStore } from "@/stores/app-store";
+import { LatestGuides } from "@/components/knowledge/latest-guides";
 import {
   IMG,
   CATS,
   PRODUCTS,
-  ARTICLES,
   Product,
 } from "@/lib/prototype-data";
 
@@ -469,36 +469,11 @@ export default function HomePage() {
                 Plain-language guides on licensing, labelling and classification.
               </p>
             </div>
-            <Link className="link" href="#knowledge">
+            <Link className="link" href="/knowledge">
               All guides <Icon name="arrow" />
             </Link>
           </div>
-          <div className="grid3">
-            {ARTICLES.slice(0, 3).map((art) => (
-              <Link
-                className="art-card"
-                href={`#article-${art.id}`}
-                key={art.id}
-              >
-                <div className="cover">
-                  {IMG[art.img] && (
-                    <img src={IMG[art.img]} alt="" loading="lazy" />
-                  )}
-                </div>
-                <div className="body">
-                  <span className="chip">{art.c}</span>
-                  <h3>{art.t}</h3>
-                  <p>{art.d}</p>
-                  <div className="foot">
-                    <span>{art.m} min read</span>
-                    <span className="link">
-                      Read <Icon name="arrow" />
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
+          <LatestGuides />
         </div>
       </section>
 

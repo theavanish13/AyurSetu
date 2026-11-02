@@ -16,6 +16,7 @@ import { Icon } from "@/components/shared/icons-sprite";
 import { useAppStore } from "@/stores/app-store";
 import { useAuthStore } from "@/stores/auth-store";
 import { PRODUCTS, SERVICES, ARTICLES, CATS } from "@/lib/prototype-data";
+import { knowledgeSlugForPrototypeId } from "@/lib/api/knowledge";
 
 const toSlug = (text: string) =>
   text
@@ -230,7 +231,7 @@ export function Header() {
                           <Link
                             key={a.id}
                             className="sg-i"
-                            href={`#article-${a.id}`}
+                            href={`/knowledge/${knowledgeSlugForPrototypeId(a.id)}`}
                             onClick={() => setSuggestOpen(false)}
                           >
                             <span>
@@ -425,6 +426,7 @@ export function Header() {
                 </Link>
               </div>
             </div>
+            {/* Distributors nav temporarily hidden
             <div>
               <Link
                 href="#distributors"
@@ -451,22 +453,23 @@ export function Header() {
                 </Link>
               </div>
             </div>
+            */}
             <div>
               <Link
-                href="#knowledge"
+                href="/knowledge"
                 data-r="knowledge article"
                 onClick={() => setMenuOpen(false)}
               >
                 Knowledge Hub <Icon name="down" />
               </Link>
               <div className="drop">
-                <Link href="#knowledge" onClick={() => setMenuOpen(false)}>
+                <Link href="/knowledge" onClick={() => setMenuOpen(false)}>
                   Guides &amp; Articles
                 </Link>
-                <Link href="#article-classify" onClick={() => setMenuOpen(false)}>
+                <Link href="/knowledge/drug-supplement-or-cosmetic-how-herbal-products-are-classified" onClick={() => setMenuOpen(false)}>
                   Drug, Supplement or Cosmetic?
                 </Link>
-                <Link href="#article-checklist" onClick={() => setMenuOpen(false)}>
+                <Link href="/knowledge/document-checklist-for-a-first-time-manufacturing-licence" onClick={() => setMenuOpen(false)}>
                   Licence Document Checklist
                 </Link>
               </div>

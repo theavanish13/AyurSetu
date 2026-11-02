@@ -43,6 +43,7 @@ import { PaymentsModule } from './modules/payments';
 // Communication, Operations & Admin Control
 import { NotificationsModule } from './modules/notifications';
 import { SupportModule } from './modules/support';
+import { KnowledgeModule } from './modules/knowledge';
 import { AdminModule } from './modules/admin';
 
 // Background Job Queues & Worker Service (BullMQ)
@@ -93,6 +94,7 @@ import { QueuesModule } from './queues';
     // Communication, Operations & Admin Control
     NotificationsModule,
     SupportModule,
+    KnowledgeModule,
     AdminModule,
   ],
 })

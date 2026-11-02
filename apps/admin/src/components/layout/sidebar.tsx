@@ -16,6 +16,7 @@ import {
   ChevronRight,
   Sparkles,
   Inbox,
+  BookOpen,
 } from "lucide-react";
 import { PlatformRole } from "@ayursetu/types";
 import { useAdminStore } from "@/stores/admin-store";
@@ -96,6 +97,19 @@ const NAV_ITEMS: NavItem[] = [
       PlatformRole.MARKETPLACE_ADMIN,
       PlatformRole.COMPLIANCE_OFFICER,
       PlatformRole.SENIOR_CONSULTANT,
+    ],
+  },
+  {
+    name: "Knowledge Hub",
+    href: "/knowledge",
+    icon: BookOpen,
+    roles: [
+      PlatformRole.SUPER_ADMIN,
+      PlatformRole.REGULATORY_ADMIN,
+      PlatformRole.MARKETPLACE_ADMIN,
+      PlatformRole.COMPLIANCE_OFFICER,
+      PlatformRole.SENIOR_CONSULTANT,
+      PlatformRole.VAIDYA,
     ],
   },
   {

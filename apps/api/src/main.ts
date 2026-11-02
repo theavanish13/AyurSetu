@@ -38,6 +38,7 @@ async function bootstrap() {
       // Sent on every request by @ayursetu/utils createApiClient
       'X-Client-Platform',
       'X-Client-Version',
+      'X-Client-Timestamp',
       'X-Correlation-Id',
       'X-User-Id',
     ],
