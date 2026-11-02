@@ -1,1 +1,1 @@
-﻿export class CreateDistributorsDto {}
+﻿export { CreateDistributorsDto } from './distributors.dto';

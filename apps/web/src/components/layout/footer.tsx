@@ -57,7 +57,7 @@ export function Footer() {
             <h5>Marketplace</h5>
             <Link href="/shop">Shop Products</Link>
             <Link href="/manufacturers">Become a Seller</Link>
-            <Link href="#distributors">Distributors</Link>
+            <Link href="/distributors">Distributors</Link>
             <Link href="#cart">Your Cart</Link>
             <Link href="#ordertrack">Track Order</Link>
             <Link href="/account">My Account</Link>

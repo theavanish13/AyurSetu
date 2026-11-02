@@ -262,6 +262,27 @@ enum KnowledgeArticleStatus {
   ARCHIVED
 }
 
+enum WholesaleEnquiryStatus {
+  NEW
+  FORWARDED
+  QUOTED
+  CLOSED
+}
+
+enum WholesaleQuoteStatus {
+  SUBMITTED
+  ACCEPTED
+  DECLINED
+}
+
+enum WholesaleBuyerType {
+  DISTRIBUTOR
+  RETAILER
+  WHOLESALER
+  CLINIC
+  EXPORTER
+}
+
 enum OnboardingDocumentStatus {
   PENDING
   VERIFIED
@@ -310,6 +331,8 @@ model User {
   manufacturerAppEvents  ManufacturerApplicationEvent[]
   contactEnquiries       ContactEnquiry[]               @relation("EnquiryAssignee")
   knowledgeArticles      KnowledgeArticle[]             @relation("KnowledgeAuthor")
+  wholesaleEnquiries     WholesaleEnquiry[]             @relation("WholesaleEnquiryAssignee")
+  wholesaleQuotes        WholesaleQuote[]               @relation("WholesaleQuoteCreator")
 
   @@index([email])
   @@index([phone])
@@ -345,6 +368,7 @@ model Organization {
   documents                Document[]
   verificationSubmissions  VerificationSubmission[]
   brands                   Brand[]
+  wholesaleQuotes          WholesaleQuote[]          @relation("WholesaleQuoteSupplier")
   products                 Product[]
   buyerRfqs                RFQ[]                     @relation("BuyerOrg")
   supplierQuotes           SupplierQuote[]           @relation("SupplierOrg")
@@ -921,12 +945,13 @@ model Product {
   createdAt          DateTime        @default(now()) @map("created_at") @db.Timestamptz
   updatedAt          DateTime        @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
 
-  organization   Organization           @relation(fields: [organizationId], references: [id], onDelete: Restrict)
-  brand          Brand?                 @relation(fields: [brandId], references: [id])
-  category       Category               @relation(fields: [categoryId], references: [id])
-  variants       ProductVariant[]
-  moderationLogs ProductModerationLog[]
-  reviews        Review[]
+  organization          Organization           @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  brand                 Brand?                 @relation(fields: [brandId], references: [id])
+  category              Category               @relation(fields: [categoryId], references: [id])
+  variants              ProductVariant[]
+  moderationLogs        ProductModerationLog[]
+  reviews               Review[]
+  wholesaleEnquiryItems WholesaleEnquiryItem[] @relation("WholesaleEnquiryItemProduct")
 
   @@index([organizationId, status])
   @@index([categoryId, status, verificationLevel])
@@ -1087,6 +1112,91 @@ model WholesalePriceTier {
 
   @@index([variantId])
   @@map("wholesale_price_tiers")
+}
+
+model WholesaleEnquiry {
+  id              String                 @id @default(uuid()) @db.Uuid
+  referenceNumber String                 @unique @map("reference_number") @db.VarChar(30)
+  status          WholesaleEnquiryStatus @default(NEW)
+  businessName    String                 @map("business_name") @db.VarChar(255)
+  contactPerson   String                 @map("contact_person") @db.VarChar(150)
+  mobile          String                 @db.VarChar(20)
+  email           String?                @db.VarChar(255)
+  deliveryCity    String?                @map("delivery_city") @db.VarChar(100)
+  businessType    WholesaleBuyerType     @default(DISTRIBUTOR) @map("business_type")
+  message         String?
+  assignedToId    String?                @map("assigned_to_id") @db.Uuid
+  internalNotes   String?                @map("internal_notes")
+  forwardedAt     DateTime?              @map("forwarded_at") @db.Timestamptz
+  closedAt        DateTime?              @map("closed_at") @db.Timestamptz
+  createdAt       DateTime               @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt       DateTime               @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  assignedTo User?                  @relation("WholesaleEnquiryAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  items      WholesaleEnquiryItem[]
+  quotes     WholesaleQuote[]
+
+  @@index([status, createdAt])
+  @@index([email])
+  @@index([mobile])
+  @@map("wholesale_enquiries")
+}
+
+model WholesaleEnquiryItem {
+  id          String  @id @default(uuid()) @db.Uuid
+  enquiryId   String  @map("enquiry_id") @db.Uuid
+  /// Nullable so the line survives if the product is later removed; productName is the snapshot shown to staff.
+  productId   String? @map("product_id") @db.Uuid
+  productName String  @map("product_name") @db.VarChar(255)
+  quantity    Int
+
+  quoteLines WholesaleQuoteLine[]
+  enquiry    WholesaleEnquiry     @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  product    Product?             @relation("WholesaleEnquiryItemProduct", fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([enquiryId])
+  @@index([productId])
+  @@map("wholesale_enquiry_items")
+}
+
+/// A supplier's response to a wholesale enquiry, entered by AyurSetu staff after the supplier replies.
+model WholesaleQuote {
+  id            String               @id @default(uuid()) @db.Uuid
+  quoteNumber   String               @unique @map("quote_number") @db.VarChar(30)
+  enquiryId     String               @map("enquiry_id") @db.Uuid
+  supplierName  String               @map("supplier_name") @db.VarChar(255)
+  /// Optional link when the supplier is an onboarded organisation.
+  supplierOrgId String?              @map("supplier_org_id") @db.Uuid
+  leadTimeDays  Int                  @map("lead_time_days") @db.SmallInt
+  validUntil    DateTime             @map("valid_until") @db.Date
+  paymentTerms  String?              @map("payment_terms") @db.VarChar(150)
+  notes         String?
+  status        WholesaleQuoteStatus @default(SUBMITTED)
+  respondedAt   DateTime?            @map("responded_at") @db.Timestamptz
+  createdById   String?              @map("created_by_id") @db.Uuid
+  createdAt     DateTime             @default(now()) @map("created_at") @db.Timestamptz
+
+  enquiry     WholesaleEnquiry     @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  supplierOrg Organization?        @relation("WholesaleQuoteSupplier", fields: [supplierOrgId], references: [id], onDelete: SetNull)
+  createdBy   User?                @relation("WholesaleQuoteCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  lines       WholesaleQuoteLine[]
+
+  @@index([enquiryId, status])
+  @@map("wholesale_quotes")
+}
+
+model WholesaleQuoteLine {
+  id        String  @id @default(uuid()) @db.Uuid
+  quoteId   String  @map("quote_id") @db.Uuid
+  itemId    String  @map("item_id") @db.Uuid
+  unitPrice Decimal @map("unit_price") @db.Decimal(12, 2)
+
+  quote WholesaleQuote       @relation(fields: [quoteId], references: [id], onDelete: Cascade)
+  item  WholesaleEnquiryItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@unique([quoteId, itemId])
+  @@index([itemId])
+  @@map("wholesale_quote_lines")
 }
 
 model RFQ {

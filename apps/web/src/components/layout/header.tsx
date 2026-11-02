@@ -426,34 +426,35 @@ export function Header() {
                 </Link>
               </div>
             </div>
-            {/* Distributors nav temporarily hidden
             <div>
               <Link
-                href="#distributors"
+                href="/distributors"
                 data-r="distributors"
                 onClick={() => setMenuOpen(false)}
               >
                 Distributors <Icon name="down" />
               </Link>
               <div className="drop">
-                <Link href="#distributors" onClick={() => setMenuOpen(false)}>
+                <Link href="/register" onClick={() => setMenuOpen(false)}>
                   Join Network
                 </Link>
                 <Link
-                  href="#distributors-catalogue"
+                  href="/distributors#catalogue"
                   onClick={() => setMenuOpen(false)}
                 >
                   Wholesale Catalogue
                 </Link>
                 <Link
-                  href="#distributors-quote"
+                  href="/distributors#quote"
                   onClick={() => setMenuOpen(false)}
                 >
                   Request a Quote
                 </Link>
+                <Link href="/distributors/track" onClick={() => setMenuOpen(false)}>
+                  Track an Enquiry
+                </Link>
               </div>
             </div>
-            */}
             <div>
               <Link
                 href="/knowledge"

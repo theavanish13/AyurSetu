@@ -436,7 +436,7 @@ export default function HomePage() {
               </p>
               <Link
                 className="link"
-                href="#distributors"
+                href="/distributors"
                 style={{ marginTop: "auto" }}
               >
                 Join the network <Icon name="arrow" />
@@ -491,7 +491,7 @@ export default function HomePage() {
               <Link className="btn btn-light" href="/manufacturers/register">
                 Register as Manufacturer <Icon name="arrow" />
               </Link>
-              <Link className="btn btn-ghost-light" href="#distributors">
+              <Link className="btn btn-ghost-light" href="/distributors">
                 Become a Distributor <Icon name="arrow" />
               </Link>
             </div>

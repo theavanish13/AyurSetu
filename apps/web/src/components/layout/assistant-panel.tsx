@@ -36,8 +36,8 @@ const BOT: [RegExp, string, [string, string][]][] = [
     /distribut|wholesale|bulk|moq|quote|b2b/i,
     "Distributors can build a quote list from the wholesale catalogue and get supplier replies within 2 working days.",
     [
-      ["Wholesale catalogue", "#distributors-catalogue"],
-      ["Request a quote", "#distributors-quote"],
+      ["Wholesale catalogue", "/distributors#catalogue"],
+      ["Request a quote", "/distributors#quote"],
     ],
   ],
   [

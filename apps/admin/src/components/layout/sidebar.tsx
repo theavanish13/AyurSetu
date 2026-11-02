@@ -17,6 +17,7 @@ import {
   Sparkles,
   Inbox,
   BookOpen,
+  Handshake,
 } from "lucide-react";
 import { PlatformRole } from "@ayursetu/types";
 import { useAdminStore } from "@/stores/admin-store";
@@ -95,6 +96,18 @@ const NAV_ITEMS: NavItem[] = [
       PlatformRole.SUPER_ADMIN,
       PlatformRole.REGULATORY_ADMIN,
       PlatformRole.MARKETPLACE_ADMIN,
+      PlatformRole.COMPLIANCE_OFFICER,
+      PlatformRole.SENIOR_CONSULTANT,
+    ],
+  },
+  {
+    name: "Wholesale Enquiries",
+    href: "/distributors",
+    icon: Handshake,
+    roles: [
+      PlatformRole.SUPER_ADMIN,
+      PlatformRole.MARKETPLACE_ADMIN,
+      PlatformRole.REGULATORY_ADMIN,
       PlatformRole.COMPLIANCE_OFFICER,
       PlatformRole.SENIOR_CONSULTANT,
     ],
