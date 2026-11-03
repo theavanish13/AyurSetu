@@ -187,7 +187,7 @@ export default function HomePage() {
         <div className="wrap">
           <div className="sec-head">
             <h2>Shop by Category</h2>
-            <Link className="link" href="/shop">
+            <Link className="link" href="/categories">
               View All Categories <Icon name="arrow" />
             </Link>
           </div>

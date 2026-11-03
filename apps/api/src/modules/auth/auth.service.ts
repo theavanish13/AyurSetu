@@ -16,7 +16,7 @@ import { AppConfigService } from '../../config/app-config.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { ADMIN_CONSOLE_ROLES } from './jwt-auth.guard';
 import { DLT_TEMPLATES } from '../notifications/templates/dlt-templates';
-import { LoginDto, OtpRequestPurpose, RegisterDto, RequestOtpDto, ResetPasswordDto, VerifyOtpDto } from './dto/create-auth.dto';
+import { LoginDto, OtpRequestPurpose, RegisterDto, RequestOtpDto, ResetPasswordDto, UpdateProfileDto, VerifyOtpDto } from './dto/create-auth.dto';
 import { parseDurationSeconds, sha256Hex, signJwt } from './jwt.util';
 import { isEmailIdentifier, normalizeIdentifier, normalizePhone, phoneLookupVariants } from './identity.util';
 
@@ -299,6 +299,41 @@ export class AuthService {
       throw new UnauthorizedException('Your session has expired. Please log in again.');
     }
     return this.toUserView(user);
+  }
+
+  async updateProfile(userId: string, sessionId: string, dto: UpdateProfileDto) {
+    const user = await this.prisma.user.findUnique({ where: { id: userId } });
+    if (!user || user.deletedAt) {
+      throw new UnauthorizedException('Your session has expired. Please log in again.');
+    }
+
+    const data: { firstName?: string; lastName?: string; phone?: string; phoneVerified?: boolean } = {};
+
+    if (dto.fullName !== undefined) {
+      const [firstName, ...rest] = dto.fullName.split(/\s+/).filter(Boolean);
+      if (!firstName) throw new BadRequestException('Please enter your name.');
+      data.firstName = firstName.slice(0, 100);
+      data.lastName = (rest.join(' ') || '-').slice(0, 100);
+    }
+
+    if (dto.mobile !== undefined) {
+      const phone = normalizePhone(dto.mobile);
+      const currentVariants = user.phone ? phoneLookupVariants(user.phone) : [];
+      if (!currentVariants.includes(phone) && user.phone !== phone) {
+        const taken = await this.prisma.user.findFirst({
+          where: { phone: { in: phoneLookupVariants(dto.mobile) }, deletedAt: null, NOT: { id: userId } },
+          select: { id: true },
+        });
+        if (taken) throw new ConflictException('This mobile number is already linked to another account.');
+        data.phone = phone;
+        data.phoneVerified = false;
+      }
+    }
+
+    const updated = Object.keys(data).length
+      ? await this.prisma.user.update({ where: { id: userId }, data })
+      : user;
+    return this.toUserView(updated);
   }
 
   // ==========================================================================

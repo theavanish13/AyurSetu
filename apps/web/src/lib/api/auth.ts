@@ -1,4 +1,4 @@
-import { apiGet, apiPost } from "@ayursetu/utils";
+import { apiGet, apiPatch, apiPost } from "@ayursetu/utils";
 import { webApiClient } from "./client";
 import { useAuthStore, type UserProfile } from "@/stores/auth-store";
 
@@ -97,4 +97,10 @@ export async function logout() {
 /** Only allow same-site relative redirects after login, to avoid open-redirects via ?next=. */
 export function safeNextPath(next: string | null | undefined, fallback = "/account") {
   return next && next.startsWith("/") && !next.startsWith("//") ? next : fallback;
+}
+
+export async function updateProfile(payload: { fullName?: string; mobile?: string }) {
+  const user = await apiPatch<AuthUser>(webApiClient, "/auth/me", payload);
+  useAuthStore.getState().updateUser(user);
+  return user;
 }

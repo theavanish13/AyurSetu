@@ -5,10 +5,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon } from "@/components/shared/icons-sprite";
 import { useAppStore } from "@/stores/app-store";
+import { useUnifiedCart } from "@/lib/unified-cart";
 
 export function BottomNav() {
   const pathname = usePathname();
-  const { cart, setDrawerOpen } = useAppStore();
+  const { setDrawerOpen } = useAppStore();
   const [mounted, setMounted] = useState(false);
   const [activeTab, setActiveTab] = useState("home");
 
@@ -23,9 +24,8 @@ export function BottomNav() {
     }
   }, [pathname]);
 
-  const cartCount = mounted
-    ? Object.values(cart).reduce((total, qty) => total + qty, 0)
-    : 0;
+  const unifiedCount = useUnifiedCart().count;
+  const cartCount = mounted ? unifiedCount : 0;
 
   return (
     <nav className="bnav" aria-label="Quick navigation">

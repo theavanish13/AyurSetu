@@ -1,9 +1,9 @@
-import { Body, Controller, Get, HttpCode, HttpStatus, Post, Req, Res, UseGuards } from "@nestjs/common";
+import { Body, Controller, Get, HttpCode, HttpStatus, Patch, Post, Req, Res, UseGuards } from "@nestjs/common";
 import { ApiBearerAuth, ApiOperation, ApiResponse, ApiTags } from "@nestjs/swagger";
 import type { Request, Response } from "express";
 import { AuthService, IssuedSession, RequestContext } from "./auth.service";
 import { AppConfigService } from "../../config/app-config.service";
-import { LoginDto, RegisterDto, RequestOtpDto, ResetPasswordDto, VerifyOtpDto } from "./dto/create-auth.dto";
+import { LoginDto, RegisterDto, RequestOtpDto, ResetPasswordDto, UpdateProfileDto, VerifyOtpDto } from "./dto/create-auth.dto";
 import { AuthenticatedUser, CurrentUser, JwtAuthGuard } from "./jwt-auth.guard";
 
 export const REFRESH_COOKIE = "ayursetu_rt";
@@ -98,6 +98,15 @@ export class AuthController {
   @ApiOperation({ summary: "Current user profile" })
   me(@CurrentUser() user: AuthenticatedUser) {
     return this.service.me(user.id, user.sessionId);
+  }
+
+  @Patch("me")
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Update your name and mobile number (a changed mobile must be re-verified)" })
+  @ApiResponse({ status: 409, description: "Mobile number already linked to another account" })
+  updateMe(@CurrentUser() user: AuthenticatedUser, @Body() dto: UpdateProfileDto) {
+    return this.service.updateProfile(user.id, user.sessionId, dto);
   }
 
   private isAdmin(req: Request) {

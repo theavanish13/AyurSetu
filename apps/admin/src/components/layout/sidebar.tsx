@@ -18,6 +18,7 @@ import {
   Inbox,
   BookOpen,
   Handshake,
+  Layers,
 } from "lucide-react";
 import { PlatformRole } from "@ayursetu/types";
 import { useAdminStore } from "@/stores/admin-store";
@@ -110,6 +111,19 @@ const NAV_ITEMS: NavItem[] = [
       PlatformRole.REGULATORY_ADMIN,
       PlatformRole.COMPLIANCE_OFFICER,
       PlatformRole.SENIOR_CONSULTANT,
+    ],
+  },
+  {
+    name: "Categories",
+    href: "/categories",
+    icon: Layers,
+    roles: [
+      PlatformRole.SUPER_ADMIN,
+      PlatformRole.REGULATORY_ADMIN,
+      PlatformRole.MARKETPLACE_ADMIN,
+      PlatformRole.COMPLIANCE_OFFICER,
+      PlatformRole.SENIOR_CONSULTANT,
+      PlatformRole.VAIDYA,
     ],
   },
   {

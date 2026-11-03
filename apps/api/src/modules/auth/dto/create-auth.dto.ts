@@ -134,3 +134,20 @@ export class ResetPasswordDto {
 }
 
 export class CreateAuthDto extends RegisterDto {}
+
+export class UpdateProfileDto {
+  @ApiPropertyOptional({ example: 'Sunita Chauhan' })
+  @IsOptional()
+  @IsString()
+  @MinLength(2)
+  @MaxLength(150)
+  @Sanitize()
+  @Trim()
+  fullName?: string;
+
+  @ApiPropertyOptional({ example: '+91 98765 43210', description: 'Changing the number marks it as unverified' })
+  @IsOptional()
+  @IsString()
+  @Matches(/^\+?[0-9][0-9\s-]{8,17}$/, { message: 'mobile must be a valid phone number' })
+  mobile?: string;
+}

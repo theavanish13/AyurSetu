@@ -15,6 +15,8 @@ import {
 import { Icon } from "@/components/shared/icons-sprite";
 import { useAppStore } from "@/stores/app-store";
 import { useAuthStore } from "@/stores/auth-store";
+import { UserMenu } from "@/components/layout/user-menu";
+import { useUnifiedCart } from "@/lib/unified-cart";
 import { PRODUCTS, SERVICES, ARTICLES, CATS } from "@/lib/prototype-data";
 import { knowledgeSlugForPrototypeId } from "@/lib/api/knowledge";
 
@@ -27,7 +29,6 @@ const toSlug = (text: string) =>
 export function Header() {
   const router = useRouter();
   const {
-    cart,
     wishlist,
     setDrawerOpen,
     isMenuOpen,
@@ -47,9 +48,8 @@ export function Header() {
   }, []);
 
   // Total cart count
-  const cartCount = mounted
-    ? Object.values(cart).reduce((total, qty) => total + qty, 0)
-    : 0;
+  const unifiedCount = useUnifiedCart().count;
+  const cartCount = mounted ? unifiedCount : 0;
 
   const wishCount = mounted ? wishlist.length : 0;
   // Persisted auth only exists in the browser; gate on mount to avoid a hydration mismatch.
@@ -136,6 +136,7 @@ export function Header() {
             id="hSearch"
             role="search"
             ref={searchContainerRef}
+            onMouseLeave={() => setSuggestOpen(false)}
             onSubmit={(e) => {
               e.preventDefault();
               if (searchQuery.trim()) {
@@ -273,10 +274,14 @@ export function Header() {
             <div className="h-divider" aria-hidden="true" />
 
             {/* Login Button */}
-            <Link className="h-login-btn" href={isLoggedIn ? "/account" : "/login"}>
-              <User className="h-btn-icon" strokeWidth={2} />
-              <span>{isLoggedIn ? authUser?.firstName || "My Account" : "Login"}</span>
-            </Link>
+            {isLoggedIn ? (
+              <UserMenu />
+            ) : (
+              <Link className="h-login-btn" href="/login">
+                <User className="h-btn-icon" strokeWidth={2} />
+                <span>Login</span>
+              </Link>
+            )}
 
             {/* Register Button */}
             {!isLoggedIn && (
@@ -289,7 +294,7 @@ export function Header() {
             {/* Wishlist Button */}
             <Link
               className="h-circle-btn"
-              href="#account-wishlist"
+              href={isLoggedIn ? "/account/wishlist" : "/login?next=/account/wishlist"}
               aria-label="Wishlist"
             >
               <Heart className="h-circle-icon" strokeWidth={2} />
@@ -332,7 +337,20 @@ export function Header() {
 
         {/* Primary Navigation Bar */}
         <div className="wrap">
-          <nav className={`nav ${isMenuOpen ? "open" : ""}`} id="nav">
+          <nav
+            className={`nav ${isMenuOpen ? "open" : ""}`}
+            id="nav"
+            onClick={(e) => {
+              // Hide the dropdown under the pointer after a link is chosen (hover-capable devices only).
+              if (!window.matchMedia("(hover: hover)").matches) return;
+              const item = (e.target as HTMLElement).closest(".drop")?.parentElement;
+              item?.classList.add("suppress");
+            }}
+            onMouseOut={(e) => {
+              const item = (e.target as HTMLElement).closest(".nav > div");
+              if (item && !item.contains(e.relatedTarget as Node | null)) item.classList.remove("suppress");
+            }}
+          >
             <div>
               <Link
                 href="/"
